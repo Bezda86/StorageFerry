@@ -1,0 +1,550 @@
+<!--
+  Copyright (C) 2026 Bezda86
+  SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="clr-namespace:StorageFerry.App.Controls"
+                    xmlns:m="clr-namespace:StorageFerry.Core.Models;assembly=StorageFerry.Core"
+                    xmlns:vm="clr-namespace:StorageFerry.ViewModels;assembly=StorageFerry.ViewModels">
+
+    <!--
+      Colors and styles of StorageFerry (design/vzhled.md); windows take colors and styles only from here.
+      Taken over from the reference (Themes/Styles.xaml) with the same keys, so the looks are easy to compare.
+    -->
+
+    <!-- General colors -->
+    <SolidColorBrush x:Key="Brush.WindowBackground" Color="#F5F5F3" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#D6D4CC" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="#B9B7AE" />
+    <SolidColorBrush x:Key="Brush.HeaderBackground" Color="#F1EFE8" />
+    <SolidColorBrush x:Key="Brush.Selection" Color="#E6F1FB" />
+    <SolidColorBrush x:Key="Brush.Text" Color="#1F1F1D" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#5F5E5A" />
+    <!-- Lines between the rows of a table (in the reference written directly in Grid.Base) -->
+    <SolidColorBrush x:Key="Brush.GridLine" Color="#E6E4DD" />
+
+    <!--
+      Colors of buttons by meaning: green = add / save, blue = edit (also the border of a button with keyboard focus),
+      red = delete / remove, orange = export / copy out, dark purple = send (upload to the company)
+    -->
+    <SolidColorBrush x:Key="Brush.Green" Color="#2E7D32" />
+    <SolidColorBrush x:Key="Brush.Blue" Color="#1565C0" />
+    <SolidColorBrush x:Key="Brush.Red" Color="#C62828" />
+    <SolidColorBrush x:Key="Brush.Orange" Color="#E65100" />
+    <SolidColorBrush x:Key="Brush.Purple" Color="#4A148C" />
+
+    <!-- Colors of the status badges by FileStatusKind (background / text) -->
+    <SolidColorBrush x:Key="Brush.Status.NeutralBack" Color="#F1EFE8" />
+    <SolidColorBrush x:Key="Brush.Status.NeutralText" Color="#444441" />
+    <SolidColorBrush x:Key="Brush.Status.OkBack" Color="#EAF3DE" />
+    <SolidColorBrush x:Key="Brush.Status.OkText" Color="#27500A" />
+    <SolidColorBrush x:Key="Brush.Status.InfoBack" Color="#E6F1FB" />
+    <SolidColorBrush x:Key="Brush.Status.InfoText" Color="#0C447C" />
+    <SolidColorBrush x:Key="Brush.Status.WarningBack" Color="#FAEEDA" />
+    <SolidColorBrush x:Key="Brush.Status.WarningText" Color="#633806" />
+    <SolidColorBrush x:Key="Brush.Status.ErrorBack" Color="#FCEBEB" />
+    <SolidColorBrush x:Key="Brush.Status.ErrorText" Color="#791F1F" />
+    <SolidColorBrush x:Key="Brush.Status.ErrorBorder" Color="#F09595" />
+
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+    <!--
+      Buttons. An inactive button shows its tooltip too (ShowOnDisabled), so it can tell why it does not work.
+    -->
+    <Style x:Key="Button.Base" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="MinWidth" Value="90" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.88" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.75" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Blue}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" BasedOn="{StaticResource Button.Base}" />
+
+    <Style x:Key="Button.Green" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="Background" Value="{StaticResource Brush.Green}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Green}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style x:Key="Button.Blue" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="Background" Value="{StaticResource Brush.Blue}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Blue}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style x:Key="Button.Red" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="Background" Value="{StaticResource Brush.Red}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Red}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style x:Key="Button.Orange" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="Background" Value="{StaticResource Brush.Orange}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Orange}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style x:Key="Button.Purple" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="Background" Value="{StaticResource Brush.Purple}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Purple}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Small button "…" for choosing a file or a folder; the symbol is the same in all languages -->
+    <Style x:Key="Button.Browse" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="Content" Value="…" />
+    </Style>
+
+    <!-- Tabs of the window Settings: the content on the background of the window, so the blocks stand out as elsewhere -->
+    <Style TargetType="TabControl">
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Background" Value="{StaticResource Brush.WindowBackground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+    </Style>
+
+    <Style TargetType="TabItem">
+        <Setter Property="Padding" Value="12,5" />
+    </Style>
+
+    <!-- Groups -->
+    <Style TargetType="GroupBox">
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="HeaderTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" FontWeight="SemiBold" FontSize="14" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Text fields -->
+    <Style TargetType="TextBox">
+        <Setter Property="Padding" Value="4,3" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}" />
+    </Style>
+
+    <!-- Field with a path: the whole path in the tooltip; an empty field shows no tooltip (in the reference in SettingsWindow) -->
+    <Style x:Key="PathBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="ToolTipService.IsEnabled" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+      Field with a path whose empty value has its own tooltip (Tag), e.g. the optional root folder on the NAS;
+      a filled-in field shows the whole path as PathBox does.
+    -->
+    <Style x:Key="PathBox.EmptyHint" TargetType="TextBox" BasedOn="{StaticResource PathBox}">
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="ToolTip" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
+                <Setter Property="ToolTipService.IsEnabled" Value="True" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Label before a field (in the reference in SettingsWindow) -->
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+
+    <!-- Hint next to a field or above a list: secondary text that wraps (in the reference in SettingsWindow) -->
+    <Style x:Key="Hint" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Link to a page in the browser: blue and underlined, also under the mouse (Windows would turn it red) -->
+    <Style x:Key="Link" TargetType="Hyperlink">
+        <Setter Property="Foreground" Value="{StaticResource Brush.Blue}" />
+    </Style>
+
+    <!-- Panel with errors on a red background, shown only when there are errors -->
+    <Style x:Key="ErrorPanel" TargetType="Border">
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Background" Value="{StaticResource Brush.Status.ErrorBack}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Status.ErrorBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- Tables -->
+    <Style x:Key="Grid.Base" TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="CanUserResizeRows" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="SelectionUnit" Value="FullRow" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Brush.GridLine}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="RowBackground" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="MinRowHeight" Value="32" />
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource Brush.HeaderBackground}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource Brush.Selection}" />
+                <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Cell.Text" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Text of a cell on one line, cut with … (the whole text is in the tooltip of the row), so the row stays low -->
+    <Style x:Key="Cell.SingleLine" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!--
+      The same with the whole text in its own tooltip (Details, versions of the main window, docs/rozbor_m2.md 3.3); over
+      such a cell its tooltip replaces the tooltip of the row. An empty text has no tooltip.
+    -->
+    <Style x:Key="Cell.SingleLineWithToolTip" TargetType="TextBlock" BasedOn="{StaticResource Cell.SingleLine}">
+        <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="ToolTipService.ShowDuration" Value="60000" />
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="ToolTipService.IsEnabled" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+      Text in a list edited in place (Controls.InlineTextEdit, lists of the window Settings): outside editing it wraps
+      like Cell.Text, while editing it is a field on one line (PathBox, the whole text in the tooltip). The field
+      reaches 5 px into the padding of the cell (border 1 + padding 4), so its text stays where the plain text was.
+      The transparent background takes clicks on the whole width of the cell.
+    -->
+    <Style TargetType="c:InlineTextEdit">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="c:InlineTextEdit">
+                    <Grid Background="{TemplateBinding Background}">
+                        <TextBlock x:Name="Shown" Style="{StaticResource Cell.Text}" Text="{TemplateBinding ShownText}" />
+                        <TextBox x:Name="PART_Editor"
+                                 Margin="-5,0"
+                                 Visibility="Collapsed"
+                                 Style="{StaticResource PathBox}"
+                                 Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEditing" Value="True">
+                            <Setter TargetName="Shown" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Editor" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+      Colored badge of a file status. Its colors (Brush.Status.*) are switched by FileStatusKind in the cell template
+      of the column Status.
+    -->
+    <Style x:Key="Badge" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--
+      Badge of the status of a file in the main window (reference: MainWindow.xaml, column Stav): the colors by
+      FileStatusKind, always on one line – a long text in a narrow column is cut with … and is whole in the tooltip.
+      Also the badge of a managed folder and of the files in the windows Download, Upload and Folder files: every
+      view model with StatusText and Kind.
+    -->
+    <DataTemplate x:Key="File.StatusBadge" DataType="{x:Type vm:MainRowViewModel}">
+        <Border x:Name="Badge"
+                Style="{StaticResource Badge}"
+                Background="{StaticResource Brush.Status.NeutralBack}"
+                ToolTip="{Binding StatusText, Mode=OneWay}">
+            <TextBlock x:Name="BadgeText"
+                       FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{StaticResource Brush.Status.NeutralText}"
+                       Text="{Binding StatusText, Mode=OneWay}" />
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Kind, Mode=OneWay}" Value="{x:Static m:FileStatusKind.Ok}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.OkBack}" />
+                <Setter TargetName="BadgeText" Property="Foreground" Value="{StaticResource Brush.Status.OkText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Kind, Mode=OneWay}" Value="{x:Static m:FileStatusKind.Info}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.InfoBack}" />
+                <Setter TargetName="BadgeText" Property="Foreground" Value="{StaticResource Brush.Status.InfoText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Kind, Mode=OneWay}" Value="{x:Static m:FileStatusKind.Warning}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.WarningBack}" />
+                <Setter TargetName="BadgeText" Property="Foreground" Value="{StaticResource Brush.Status.WarningText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Kind, Mode=OneWay}" Value="{x:Static m:FileStatusKind.Error}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.ErrorBack}" />
+                <Setter TargetName="BadgeText" Property="Foreground" Value="{StaticResource Brush.Status.ErrorText}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--
+      Icon of a managed folder before its name in the list of the main window (docs/rozbor_m3b.md, 16): the character
+      Folder of the font Segoe Fluent Icons (Windows 11), not a text for the user. Segoe MDL2 Assets draws the same
+      character as a sheet of paper (seen 11. 12. 2026), so it is only the fallback where Segoe Fluent Icons is missing.
+    -->
+    <Style x:Key="Glyph.Folder" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Setter Property="Text" Value="&#xE8B7;" />
+        <Setter Property="Margin" Value="0,1,6,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+    </Style>
+
+    <!--
+      A group of the files of a managed folder in the windows of the download and the upload (docs/rozbor_m3b.md, 6.1,
+      7.1 and 16): the header with the checkbox of the group (all, none, a part), each file with its checkbox and a grey
+      note; files that cannot be chosen are grey with the reason in red and the group has no checkbox. An orange sentence
+      under the files (the previous versions are not saved).
+    -->
+    <DataTemplate x:Key="FolderFiles.Group" DataType="{x:Type vm:FolderFileGroupViewModel}">
+        <StackPanel Margin="0,4,0,2">
+            <CheckBox AutomationProperties.Name="{Binding Header, Mode=OneWay}"
+                      IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                      Visibility="{Binding CanSelect, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Header, Mode=OneWay}" />
+            </CheckBox>
+            <TextBlock FontWeight="SemiBold"
+                       TextWrapping="Wrap"
+                       Foreground="{StaticResource Brush.TextSecondary}"
+                       Text="{Binding Header, Mode=OneWay}"
+                       Visibility="{Binding IsBlocked, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl Margin="20,2,0,0" Focusable="False" ItemsSource="{Binding Files, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:FolderFileChoiceViewModel}">
+                        <StackPanel Margin="0,1,0,1" ToolTip="{Binding ToolTip, Mode=OneWay}">
+                            <CheckBox AutomationProperties.Name="{Binding RelativePath, Mode=OneWay}"
+                                      IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding CanSelect, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock TextWrapping="Wrap" Text="{Binding RelativePath, Mode=OneWay}" />
+                            </CheckBox>
+                            <TextBlock TextWrapping="Wrap"
+                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                       Text="{Binding RelativePath, Mode=OneWay}"
+                                       Visibility="{Binding IsBlocked, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Margin="20,0,0,0"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                       Text="{Binding Note, Mode=OneWay}"
+                                       Visibility="{Binding HasNote, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Margin="20,0,0,0"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource Brush.Red}"
+                                       Text="{Binding Reason, Mode=OneWay}"
+                                       Visibility="{Binding IsBlocked, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Margin="20,2,0,0"
+                       TextWrapping="Wrap"
+                       Foreground="{StaticResource Brush.Orange}"
+                       Text="{Binding Warning, Mode=OneWay}"
+                       Visibility="{Binding HasWarning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <!--
+      Overview of the folders of a group in the window Settings (FolderTable): the place, the folder, the path (whole in
+      the tooltip, trimmed with … when the column is narrow) and the state of the folder as a lower badge with the colors
+      of the file statuses: exists = Ok, missing = Warning, unavailable = Error, checking and not set = Neutral.
+    -->
+    <Style x:Key="Folder.Place" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+
+    <Style x:Key="Folder.Name" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+
+    <!-- The text starts where the text of a field starts (border 1 + padding 4) -->
+    <Style x:Key="Folder.Path" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="5,1,0,1" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="ToolTipService.IsEnabled" Value="False" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="Folder.StateBadge" DataType="{x:Type vm:FolderRowViewModel}">
+        <Border x:Name="Badge"
+                Margin="12,0,0,0"
+                Padding="8,1"
+                Style="{StaticResource Badge}"
+                Background="{StaticResource Brush.Status.NeutralBack}"
+                ToolTip="{Binding StateToolTip, Mode=OneWay}">
+            <TextBlock x:Name="StateText"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource Brush.Status.NeutralText}"
+                       Text="{Binding StateText, Mode=OneWay}" />
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding State, Mode=OneWay}" Value="{x:Static vm:FolderState.Exists}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.OkBack}" />
+                <Setter TargetName="StateText" Property="Foreground" Value="{StaticResource Brush.Status.OkText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding State, Mode=OneWay}" Value="{x:Static vm:FolderState.Missing}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.WarningBack}" />
+                <Setter TargetName="StateText" Property="Foreground" Value="{StaticResource Brush.Status.WarningText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding State, Mode=OneWay}" Value="{x:Static vm:FolderState.Unavailable}">
+                <Setter TargetName="Badge" Property="Background" Value="{StaticResource Brush.Status.ErrorBack}" />
+                <Setter TargetName="StateText" Property="Foreground" Value="{StaticResource Brush.Status.ErrorText}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--
+      Splitter above the log in the main window (design/vzhled.md, LogSplitter): the gap of 10 px between the blocks, without
+      a border. A line shows up under the mouse, blue while it is dragged. The whole gap takes the mouse (Transparent).
+    -->
+    <Style x:Key="Log.Splitter" TargetType="Thumb">
+        <Setter Property="Height" Value="10" />
+        <Setter Property="Cursor" Value="SizeNS" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="Transparent">
+                        <Border x:Name="Line" Height="4" VerticalAlignment="Center" CornerRadius="2" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Line" Property="Background" Value="{StaticResource Brush.BorderStrong}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="Line" Property="Background" Value="{StaticResource Brush.Blue}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+      Log (in the reference written directly in MainWindow.xaml): Consolas 12, the newest entry on top, long messages
+      wrap instead of scrolling sideways. The template of an entry (time, marker ·, ✓, !, ✗ and the message colored
+      by the level) comes with the log entries.
+    -->
+    <Style x:Key="Log.List" TargetType="ListBox">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="4,1" />
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,37 @@
+<Project>
+
+  <!--
+    Settings shared by all projects of StorageFerry (src/ and tests/).
+    reference/ has its own Directory.Build.props, so nothing from here applies to it.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Warnings are errors: compiler, analyzers, NuGet and MSBuild. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+
+    <!-- Code style rules from .editorconfig with severity "warning" are checked by the build too. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!--
+      All security rules of the .NET analyzers (docs/bezpecnost.md, finding 7), e.g. CA5392: a library of Windows is
+      loaded only from System32. The other categories keep their defaults.
+    -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      Version of the application; it is raised when a milestone is closed (CHANGELOG.md, Číslování verzí).
+      The .NET SDK (Source Link) adds the commit to the informational version: 0.1.0+<commit hash>.
+    -->
+    <Version>0.4.3</Version>
+    <Product>StorageFerry</Product>
+    <Copyright>Copyright (C) 2026 Bezda86, GNU GPL 3.0</Copyright>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    View models (MVVM) without any dependency on WPF: windows only show their data and pass commands,
+    windows and dialogs are opened through interfaces. So the view models are tested without opening a window.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\StorageFerry.Core\StorageFerry.Core.csproj" />
+    <ProjectReference Include="..\StorageFerry.Localization\StorageFerry.Localization.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests wait for the checks of folders of the window Settings, which otherwise run in the background. -->
+    <InternalsVisibleTo Include="StorageFerry.Tests" />
+  </ItemGroup>
+
+</Project>

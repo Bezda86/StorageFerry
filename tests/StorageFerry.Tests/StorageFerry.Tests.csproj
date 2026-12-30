@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests of Core, Localization and ViewModels: xUnit v3 on Microsoft.Testing.Platform, run by dotnet test
+    (global.json) and by the Test Explorer of Visual Studio. Server, PC and NAS exist only in temporary folders.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+
+    <!-- The packages with their hashes are in packages.lock.json: a package with another content is not restored. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\StorageFerry.Core\StorageFerry.Core.csproj" />
+    <ProjectReference Include="..\..\src\StorageFerry.Localization\StorageFerry.Localization.csproj" />
+    <ProjectReference Include="..\..\src\StorageFerry.ViewModels\StorageFerry.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

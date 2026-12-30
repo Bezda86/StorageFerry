@@ -1,0 +1,222 @@
+<!--
+  Copyright (C) 2026 Bezda86
+  SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+-->
+<Window x:Class="StorageFerry.App.Views.DownloadWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:StorageFerry.Localization;assembly=StorageFerry.Localization"
+        xmlns:vm="clr-namespace:StorageFerry.ViewModels;assembly=StorageFerry.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:DownloadViewModel, IsDesignTimeCreatable=False}"
+        Title="{x:Static l:Strings.Download_Title}"
+        Width="780" Height="560"
+        MinWidth="580" MinHeight="460"
+        ShowInTaskbar="False"
+        ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource Brush.WindowBackground}"
+        Foreground="{StaticResource Brush.Text}"
+        FontFamily="Segoe UI" FontSize="13"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
+
+    <!--
+      Window Download from company – selection (docs/rozbor_m3.md, 2.1 and 15), laid out as the window of the upload:
+      DownloadHeader, DownloadItemsList and DownloadFooter. Every active file with the badge of its status, checked by
+      its status; what happens is on lines, overwriting a working copy with changes in orange, the reason why a file
+      cannot be downloaded in red (the file is grey and cannot be checked). No default button: Enter starts nothing,
+      Esc cancels.
+    -->
+    <Grid x:Name="Root" Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="DownloadHeader" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Text="{x:Static l:Strings.Download_Header}" />
+            <TextBlock Margin="0,6,0,0" Style="{StaticResource Hint}" Text="{Binding Explanation, Mode=OneWay}" />
+            <TextBlock Margin="0,4,0,0"
+                       Style="{StaticResource Hint}"
+                       Text="{Binding FoldersExplanation, Mode=OneWay}"
+                       Visibility="{Binding HasFolders, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+
+        <Border x:Name="DownloadItemsList"
+                Grid.Row="1"
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.Border}"
+                BorderThickness="1"
+                CornerRadius="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="10,4">
+                    <ItemsControl Focusable="False" ItemsSource="{Binding Items, Mode=OneWay}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:DownloadItemViewModel}">
+                                <Border BorderBrush="{StaticResource Brush.GridLine}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox x:Name="Choice"
+                                                  Margin="0,2,8,0"
+                                                  VerticalAlignment="Top"
+                                                  AutomationProperties.Name="{Binding Name, Mode=OneWay}"
+                                                  IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                  IsEnabled="{Binding CanDownload, Mode=OneWay}" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock x:Name="NameText" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Name, Mode=OneWay}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding LinesText, Mode=OneWay}"
+                                                       Visibility="{Binding HasLines, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.Orange}"
+                                                       Text="{Binding Warning, Mode=OneWay}"
+                                                       Visibility="{Binding HasWarning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.Red}"
+                                                       Text="{Binding Reason, Mode=OneWay}"
+                                                       Visibility="{Binding IsBlocked, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
+                                        <ContentControl Grid.Column="2"
+                                                        Margin="12,0,0,0"
+                                                        VerticalAlignment="Top"
+                                                        Focusable="False"
+                                                        Content="{Binding}"
+                                                        ContentTemplate="{StaticResource File.StatusBadge}" />
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CanDownload, Mode=OneWay}" Value="False">
+                                        <Setter TargetName="NameText" Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!--
+                      DownloadFoldersList: the managed folders after the files (docs/rozbor_m3b.md, 6.1 and 16), each as one item
+                      with the checkbox of the folder (all, none, a part of its files), what is copied where, in orange why the
+                      changed files are not checked (a mass change; CLAUDE.md, rule 12) and the warning without a backup, the new
+                      subfolders for the checked files, the baselines and the files in groups.
+                    -->
+                    <ItemsControl x:Name="DownloadFoldersList" Focusable="False" ItemsSource="{Binding Folders, Mode=OneWay}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:DownloadFolderItemViewModel}">
+                                <Border BorderBrush="{StaticResource Brush.GridLine}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox x:Name="FolderChoice"
+                                                  Margin="0,2,8,0"
+                                                  VerticalAlignment="Top"
+                                                  AutomationProperties.Name="{Binding Name, Mode=OneWay}"
+                                                  IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                  IsEnabled="{Binding CanDownload, Mode=OneWay}" />
+                                        <StackPanel Grid.Column="1">
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Glyph.Folder}" />
+                                                <TextBlock x:Name="FolderNameText" DockPanel.Dock="Left" FontWeight="SemiBold" Text="{Binding Name, Mode=OneWay}" />
+                                                <TextBlock Margin="8,0,0,0"
+                                                           Foreground="{StaticResource Brush.TextSecondary}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Text="{Binding GroupName, Mode=OneWay}" />
+                                            </DockPanel>
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding CopiesText, Mode=OneWay}"
+                                                       Visibility="{Binding HasCopies, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.Orange}"
+                                                       Text="{Binding MassChangeText, Mode=OneWay}"
+                                                       Visibility="{Binding HasMassChange, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.Orange}"
+                                                       Text="{Binding NoBackupText, Mode=OneWay}"
+                                                       Visibility="{Binding HasNoBackup, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding NewSubfoldersText, Mode=OneWay}"
+                                                       Visibility="{Binding HasNewSubfolders, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding BaselinesText, Mode=OneWay}"
+                                                       Visibility="{Binding HasBaselines, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                                       Text="{x:Static l:Strings.Download_Folder_Nothing}"
+                                                       Visibility="{Binding IsNothing, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Brush.Red}"
+                                                       Text="{Binding Reason, Mode=OneWay}"
+                                                       Visibility="{Binding IsBlocked, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <Expander Margin="0,6,0,0"
+                                                      IsExpanded="{Binding IsExpanded}"
+                                                      Visibility="{Binding HasFiles, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                                <Expander.Header>
+                                                    <TextBlock Text="{Binding FilesHeader, Mode=OneWay}" />
+                                                </Expander.Header>
+                                                <ItemsControl Margin="18,2,0,0"
+                                                              Focusable="False"
+                                                              ItemsSource="{Binding Groups, Mode=OneWay}"
+                                                              ItemTemplate="{StaticResource FolderFiles.Group}" />
+                                            </Expander>
+                                        </StackPanel>
+                                        <ContentControl Grid.Column="2"
+                                                        Margin="12,0,0,0"
+                                                        VerticalAlignment="Top"
+                                                        Focusable="False"
+                                                        Content="{Binding}"
+                                                        ContentTemplate="{StaticResource File.StatusBadge}" />
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CanDownload, Mode=OneWay}" Value="False">
+                                        <Setter TargetName="FolderNameText" Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <DockPanel x:Name="DownloadFooter" Grid.Row="2" Margin="0,12,0,0">
+            <Button x:Name="CancelButton"
+                    DockPanel.Dock="Right"
+                    Margin="0"
+                    Content="{x:Static l:Strings.Download_Cancel}"
+                    Command="{Binding CancelCommand}" />
+            <Button x:Name="ConfirmDownloadButton"
+                    DockPanel.Dock="Right"
+                    Content="{x:Static l:Strings.Download_Confirm}"
+                    Command="{Binding ConfirmCommand}" />
+            <TextBlock x:Name="SummaryText"
+                       VerticalAlignment="Center"
+                       FontWeight="SemiBold"
+                       TextWrapping="Wrap"
+                       Text="{Binding SummaryText, Mode=OneWay}" />
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+<!--
+  Copyright (C) 2026 Bezda86
+  SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+-->
+<Application x:Class="StorageFerry.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

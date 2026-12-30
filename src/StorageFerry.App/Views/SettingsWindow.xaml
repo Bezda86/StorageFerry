@@ -1,0 +1,766 @@
+<!--
+  Copyright (C) 2026 Bezda86
+  SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+-->
+<Window x:Class="StorageFerry.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:StorageFerry.Localization;assembly=StorageFerry.Localization"
+        xmlns:vm="clr-namespace:StorageFerry.ViewModels;assembly=StorageFerry.ViewModels"
+        xmlns:c="clr-namespace:StorageFerry.App.Controls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel, IsDesignTimeCreatable=False}"
+        Title="{x:Static l:Strings.Settings_Title}"
+        Width="1180" Height="660"
+        MinWidth="1000" MinHeight="645"
+        ShowInTaskbar="False"
+        ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource Brush.WindowBackground}"
+        Foreground="{StaticResource Brush.Text}"
+        FontFamily="Segoe UI" FontSize="13"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />
+    </Window.InputBindings>
+
+    <!--
+      Window Settings of M1b (docs/rozbor_m1b.md, 5; design/vzhled.md): five tabs – GroupsTab (FolderGroupsSection and
+      GroupFoldersSection), FilesTab (FileGroupsSection and TrackedFilesSection), ManagedFoldersTab of M3b
+      (ManagedFolderGroupsSection and ManagedFoldersSection with ManagedFolderOverview, docs/rozbor_m3b.md), FolderNamesAndSyncTab
+      (FolderNamesSection, PcAndNasSection with the temporary mode of M1c, docs/rozbor_m1c.md) and LanguageAndUpdatesTab
+      (LanguageSection; on its own tab since the trial of the user on 29 November 2026; UpdatesSection and AboutSection
+      since M5, docs/rozbor_m5.md, 6.2 and 6.5) – and under them ErrorPanel and SettingsFooter, visible on every tab. The footer has its own
+      row, so it is never cut off. The default size 1180 × 660 and the smallest 1000 × 645 fit the work area 1280 × 672
+      of a notebook at 150 % with the worst case (German, ten errors). The window opens over the main window and moves
+      and shrinks to lie whole on the work area of its monitor (WindowPlacement). Texts in the lists (the name of
+      a group, the name and the file of a managed file) are edited in place (InlineTextEdit).
+    -->
+    <Grid x:Name="Root" Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="SettingsTabs" Grid.Row="0">
+
+            <!-- Tab 1: folder groups – the list on the left, the folders of the selected group on the right -->
+            <TabItem x:Name="GroupsTab" Header="{x:Static l:Strings.Settings_GroupsTab}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox x:Name="FolderGroupsSection" Grid.Column="0" Header="{x:Static l:Strings.Settings_FolderGroupsSection}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top"
+                                       Margin="0,0,0,8"
+                                       Style="{StaticResource Hint}"
+                                       Text="{x:Static l:Strings.Settings_FolderGroupsSection_Hint}" />
+
+                            <WrapPanel x:Name="GroupButtons" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                                <Button x:Name="AddGroupButton"
+                                        Margin="0,0,8,8"
+                                        Style="{StaticResource Button.Green}"
+                                        Content="{x:Static l:Strings.Settings_AddGroup}"
+                                        Command="{Binding AddGroupCommand}"
+                                        ToolTip="{x:Static l:Strings.Settings_AddGroup_ToolTip}" />
+                                <Button x:Name="RemoveGroupButton"
+                                        Style="{StaticResource Button.Red}"
+                                        Content="{x:Static l:Strings.Settings_RemoveGroup}"
+                                        Command="{Binding RemoveGroupCommand}"
+                                        ToolTip="{x:Static l:Strings.Settings_RemoveGroup_ToolTip}" />
+                            </WrapPanel>
+
+                            <!--
+                              The name is edited right in the list (as the name and the file of a managed file): outside
+                              editing it wraps as in the list of the tab Managed files, while editing it is a field on one
+                              line with the whole name in the tooltip. Double-click or F2 starts editing; Enter or a click
+                              anywhere outside the field ends it, Esc puts back the name from before.
+                            -->
+                            <DataGrid x:Name="FolderGroupsGrid"
+                                      Style="{StaticResource Grid.Base}"
+                                      ItemsSource="{Binding Groups, Mode=OneWay}"
+                                      SelectedItem="{Binding SelectedGroup, Mode=TwoWay}"
+                                      MinRowHeight="36"
+                                      PreviewKeyDown="OnListPreviewKeyDown">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Name}" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                                <c:InlineTextEdit Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                                                  DisplayText="{Binding DisplayName, Mode=OneWay}"
+                                                                  ToolTip="{x:Static l:Strings.Settings_EditInList_ToolTip}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Files}" Width="Auto">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                                <TextBlock HorizontalAlignment="Right"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{StaticResource Brush.TextSecondary}"
+                                                           Text="{Binding FileCount, Mode=OneWay}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </GroupBox>
+
+                    <GroupBox x:Name="GroupFoldersSection" Grid.Column="2" Header="{Binding GroupFoldersHeader, Mode=OneWay}">
+                        <Grid>
+                            <TextBlock Style="{StaticResource Hint}"
+                                       VerticalAlignment="Top"
+                                       Text="{x:Static l:Strings.Settings_NoGroupSelected}"
+                                       Visibility="{Binding HasNoGroupSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                            <DockPanel x:Name="GroupFoldersContent"
+                                       Visibility="{Binding HasSelectedGroup, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <DockPanel x:Name="FolderHintRow" DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                                    <Button x:Name="CheckFoldersButton"
+                                            DockPanel.Dock="Right"
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Content="{x:Static l:Strings.Settings_CheckFolders}"
+                                            Command="{Binding CheckFoldersCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_CheckFolders_ToolTip}" />
+                                    <TextBlock x:Name="FolderHint"
+                                               Style="{StaticResource Hint}"
+                                               Text="{Binding FolderHint, Mode=OneWay}" />
+                                </DockPanel>
+
+                                <!--
+                                  Place (only at the first folder of a place), folder, path – a field with … for the root
+                                  folders – and the state. Without a header row: the place and the folder say what a row is.
+                                -->
+                                <Grid x:Name="FolderTable" VerticalAlignment="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" MinWidth="200" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" MinWidth="132" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="6" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="6" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Server: main folder (field) and Backup -->
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding Overview.ServerMain.PlaceText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.ServerMain.FolderText, Mode=OneWay}" />
+                                    <TextBox x:Name="ServerRootBox" Grid.Row="0" Grid.Column="2" Margin="0,2" Style="{StaticResource PathBox}"
+                                             Text="{Binding SelectedGroup.ServerRoot, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Button Grid.Row="0" Grid.Column="3" Style="{StaticResource Button.Browse}"
+                                            Command="{Binding BrowseServerRootCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_BrowseServerRoot_ToolTip}" />
+                                    <ContentControl Grid.Row="0" Grid.Column="4" Focusable="False" Content="{Binding Overview.ServerMain, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.ServerBackup.FolderText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.ServerBackup.Path, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="1" Grid.Column="4" Focusable="False" Content="{Binding Overview.ServerBackup, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <!-- Working folders: root folder (field), Current, Working, Backup, Archive – on the PC, in the temporary mode on the NAS -->
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding Overview.PcRoot.PlaceText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.PcRoot.FolderText, Mode=OneWay}" />
+                                    <TextBox x:Name="PcRootBox" Grid.Row="3" Grid.Column="2" Margin="0,2" Style="{StaticResource PathBox}"
+                                             Text="{Binding SelectedGroup.PcRoot, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Button Grid.Row="3" Grid.Column="3" Style="{StaticResource Button.Browse}"
+                                            Command="{Binding BrowsePcRootCommand}"
+                                            ToolTip="{Binding BrowsePcRootToolTip, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="3" Grid.Column="4" Focusable="False" Content="{Binding Overview.PcRoot, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.PcCurrent.FolderText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.PcCurrent.Path, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="4" Grid.Column="4" Focusable="False" Content="{Binding Overview.PcCurrent, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.PcWorking.FolderText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.PcWorking.Path, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="5" Grid.Column="4" Focusable="False" Content="{Binding Overview.PcWorking, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.PcBackup.FolderText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="6" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.PcBackup.Path, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="6" Grid.Column="4" Focusable="False" Content="{Binding Overview.PcBackup, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.PcArchive.FolderText, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="7" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.PcArchive.Path, Mode=OneWay}" />
+                                    <ContentControl Grid.Row="7" Grid.Column="4" Focusable="False" Content="{Binding Overview.PcArchive, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                    <!--
+                                      NAS as a mirror: root folder (optional field), Current, Working, Backup, Archive. In the
+                                      temporary mode (docs/rozbor_m1c.md, 4.2) these rows are hidden and the row Mirror below
+                                      stands for them; the working folders above are then on the NAS.
+                                    -->
+                                    <TextBlock Grid.Row="9" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding Overview.NasRoot.PlaceText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasRoot.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBox x:Name="NasRootBox" Grid.Row="9" Grid.Column="2" Margin="0,2" Style="{StaticResource PathBox.EmptyHint}"
+                                             Tag="{x:Static l:Strings.Settings_NasRoot_ToolTip}"
+                                             Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                             Text="{Binding SelectedGroup.NasRoot, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Button Grid.Row="9" Grid.Column="3" Style="{StaticResource Button.Browse}"
+                                            Command="{Binding BrowseNasRootCommand}"
+                                            Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                            ToolTip="{x:Static l:Strings.Settings_BrowseNasRoot_ToolTip}" />
+                                    <ContentControl Grid.Row="9" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasRoot, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <TextBlock Grid.Row="10" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasCurrent.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="10" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.NasCurrent.Path, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl Grid.Row="10" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasCurrent, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <TextBlock Grid.Row="11" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasWorking.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="11" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.NasWorking.Path, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl Grid.Row="11" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasWorking, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <TextBlock Grid.Row="12" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasBackup.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="12" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.NasBackup.Path, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl Grid.Row="12" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasBackup, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <TextBlock Grid.Row="13" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasArchive.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="13" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource Folder.Path}" Text="{Binding Overview.NasArchive.Path, Mode=OneWay}"
+                                               Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl Grid.Row="13" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasArchive, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <!--
+                                      Temporary mode: the row Mirror – the NAS as a mirror is not used. Its field (the root
+                                      folder on the NAS) is active only while it holds a value, so that it can be cleared;
+                                      Save reports a filled one.
+                                    -->
+                                    <TextBlock Grid.Row="14" Grid.Column="1" Style="{StaticResource Folder.Name}" Text="{Binding Overview.NasMirror.FolderText, Mode=OneWay}"
+                                               Visibility="{Binding ShowsMirrorRow, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBox x:Name="NasMirrorBox" Grid.Row="14" Grid.Column="2" Margin="0,2" Style="{StaticResource PathBox.EmptyHint}"
+                                             Tag="{x:Static l:Strings.Settings_NasMirror_ToolTip}"
+                                             IsEnabled="{Binding MirrorFieldEnabled, Mode=OneWay}"
+                                             Visibility="{Binding ShowsMirrorRow, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                             Text="{Binding SelectedGroup.NasRoot, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Button Grid.Row="14" Grid.Column="3" Style="{StaticResource Button.Browse}"
+                                            IsEnabled="False"
+                                            Visibility="{Binding ShowsMirrorRow, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                            ToolTip="{x:Static l:Strings.Settings_NasMirror_ToolTip}" />
+                                    <ContentControl Grid.Row="14" Grid.Column="4" Focusable="False" Content="{Binding Overview.NasMirror, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                    Visibility="{Binding ShowsMirrorRow, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </DockPanel>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: managed files of the selected group (the same selection of the group as on the first tab) -->
+            <TabItem x:Name="FilesTab" Header="{x:Static l:Strings.Settings_FilesTab}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox x:Name="FileGroupsSection" Grid.Column="0" Header="{x:Static l:Strings.Settings_FolderGroupsSection}">
+                        <DataGrid x:Name="FileGroupsGrid"
+                                  Style="{StaticResource Grid.Base}"
+                                  ItemsSource="{Binding Groups, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedGroup, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Name}" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                            <TextBlock Style="{StaticResource Cell.Text}" Text="{Binding DisplayName, Mode=OneWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Files}" Width="Auto">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                            <TextBlock HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                                       Text="{Binding FileCount, Mode=OneWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
+                    <GroupBox x:Name="TrackedFilesSection" Grid.Column="2" Header="{Binding TrackedFilesHeader, Mode=OneWay}">
+                        <Grid>
+                            <TextBlock Style="{StaticResource Hint}"
+                                       VerticalAlignment="Top"
+                                       Text="{x:Static l:Strings.Settings_NoGroupSelected}"
+                                       Visibility="{Binding HasNoGroupSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                            <DockPanel Visibility="{Binding HasSelectedGroup, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock DockPanel.Dock="Top"
+                                           Margin="0,0,0,8"
+                                           Style="{StaticResource Hint}"
+                                           Text="{x:Static l:Strings.Settings_TrackedFilesSection_Hint}" />
+
+                                <WrapPanel x:Name="FileButtons" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                                    <Button x:Name="AddFromServerButton"
+                                            Style="{StaticResource Button.Green}"
+                                            Content="{x:Static l:Strings.Settings_AddFromServer}"
+                                            Command="{Binding AddFromServerCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_AddFromServer_ToolTip}" />
+                                    <Button x:Name="AddEmptyRowButton"
+                                            Style="{StaticResource Button.Green}"
+                                            Content="{x:Static l:Strings.Settings_AddEmptyRow}"
+                                            Command="{Binding AddEmptyCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_AddEmptyRow_ToolTip}" />
+                                    <Button x:Name="RemoveSelectedButton"
+                                            Style="{StaticResource Button.Red}"
+                                            Content="{x:Static l:Strings.Settings_RemoveSelected}"
+                                            Command="{Binding RemoveCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_RemoveSelected_ToolTip}" />
+                                </WrapPanel>
+
+                                <!-- The name and the file are edited in place as the name of a group (FolderGroupsGrid). -->
+                                <DataGrid x:Name="TrackedFilesGrid"
+                                          Style="{StaticResource Grid.Base}"
+                                          ItemsSource="{Binding SelectedGroup.Files, Mode=OneWay}"
+                                          SelectedItem="{Binding SelectedFile, Mode=TwoWay}"
+                                          MinRowHeight="36"
+                                          PreviewKeyDown="OnListPreviewKeyDown">
+                                    <DataGrid.RowStyle>
+                                        <Style TargetType="DataGridRow">
+                                            <!-- Clicking or tabbing into the check box of a row selects the row too (for Remove selected). -->
+                                            <EventSetter Event="PreviewGotKeyboardFocus" Handler="OnRowGotKeyboardFocus" />
+                                        </Style>
+                                    </DataGrid.RowStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_TrackedFilesGrid_Active}" Width="Auto" MinWidth="62">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type vm:TrackedFileRowViewModel}">
+                                                    <CheckBox HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              IsChecked="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_TrackedFilesGrid_Name}" Width="*" MinWidth="150">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type vm:TrackedFileRowViewModel}">
+                                                    <c:InlineTextEdit Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}">
+                                                        <c:InlineTextEdit.ToolTip>
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static l:Strings.Settings_TrackedFilesGrid_Name_ToolTip}" />
+                                                                <TextBlock Margin="0,4,0,0"
+                                                                           Foreground="{StaticResource Brush.TextSecondary}"
+                                                                           Text="{x:Static l:Strings.Settings_EditInList_ToolTip}" />
+                                                            </StackPanel>
+                                                        </c:InlineTextEdit.ToolTip>
+                                                    </c:InlineTextEdit>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn x:Name="FileColumn" Header="{x:Static l:Strings.Settings_TrackedFilesGrid_File}" Width="*" MinWidth="180">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type vm:TrackedFileRowViewModel}">
+                                                    <c:InlineTextEdit Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}">
+                                                        <c:InlineTextEdit.ToolTip>
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static l:Strings.Settings_TrackedFilesGrid_File_ToolTip}" />
+                                                                <TextBlock Margin="0,4,0,0"
+                                                                           Foreground="{StaticResource Brush.TextSecondary}"
+                                                                           Text="{x:Static l:Strings.Settings_EditInList_ToolTip}" />
+                                                            </StackPanel>
+                                                        </c:InlineTextEdit.ToolTip>
+                                                    </c:InlineTextEdit>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!--
+              Tab 3: managed folders of the selected group (M3b, docs/rozbor_m3b.md 3.2) – the groups with the number of
+              their folders on the left (the same selection as on the other tabs); the folders of the group, their buttons
+              and the overview of the selected folder on the server, the PC and the NAS on the right.
+            -->
+            <TabItem x:Name="ManagedFoldersTab" Header="{x:Static l:Strings.Settings_ManagedFoldersTab}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox x:Name="ManagedFolderGroupsSection" Grid.Column="0" Header="{x:Static l:Strings.Settings_FolderGroupsSection}">
+                        <DataGrid x:Name="ManagedFolderGroupsGrid"
+                                  Style="{StaticResource Grid.Base}"
+                                  ItemsSource="{Binding Groups, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedGroup, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Name}" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                            <TextBlock Style="{StaticResource Cell.Text}" Text="{Binding DisplayName, Mode=OneWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_FolderGroupsGrid_Folders}" Width="Auto">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate DataType="{x:Type vm:FolderGroupViewModel}">
+                                            <TextBlock HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                                       Text="{Binding ManagedFolderCount, Mode=OneWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
+                    <GroupBox x:Name="ManagedFoldersSection" Grid.Column="2" Header="{Binding ManagedFoldersHeader, Mode=OneWay}">
+                        <Grid>
+                            <TextBlock Style="{StaticResource Hint}"
+                                       VerticalAlignment="Top"
+                                       Text="{x:Static l:Strings.Settings_NoGroupSelected}"
+                                       Visibility="{Binding HasNoGroupSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+                            <DockPanel Visibility="{Binding HasSelectedGroup, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock DockPanel.Dock="Top"
+                                           Margin="0,0,0,8"
+                                           Style="{StaticResource Hint}"
+                                           Text="{x:Static l:Strings.Settings_ManagedFoldersSection_Hint}" />
+
+                                <!--
+                                  ManagedFolderOverview: the selected folder on the server, the PC and the NAS with full paths
+                                  and states (docs/rozbor_m3b.md, 3.4). In the temporary mode the row of the PC is shown as
+                                  the NAS and the row of the NAS as a mirror is hidden. Nothing is created.
+                                -->
+                                <StackPanel x:Name="ManagedFolderOverview" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                                    <TextBlock Style="{StaticResource Hint}"
+                                               Text="{x:Static l:Strings.Settings_NoManagedFolderSelected}"
+                                               Visibility="{Binding HasNoManagedFolderSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                    <StackPanel Visibility="{Binding HasSelectedManagedFolder, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                        <TextBlock x:Name="ManagedFolderOverviewHeader"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Text="{Binding ManagedFolderOverviewHeader, Mode=OneWay}" />
+                                        <Grid x:Name="ManagedFolderTable" Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" MinWidth="200" />
+                                                <ColumnDefinition Width="Auto" MinWidth="132" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding ManagedFolderOverview.Server.PlaceText, Mode=OneWay}" />
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource Folder.Path}" Text="{Binding ManagedFolderOverview.Server.Path, Mode=OneWay}" />
+                                            <ContentControl Grid.Row="0" Grid.Column="2" Focusable="False" Content="{Binding ManagedFolderOverview.Server, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding ManagedFolderOverview.Pc.PlaceText, Mode=OneWay}" />
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Folder.Path}" Text="{Binding ManagedFolderOverview.Pc.Path, Mode=OneWay}" />
+                                            <ContentControl Grid.Row="1" Grid.Column="2" Focusable="False" Content="{Binding ManagedFolderOverview.Pc, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}" />
+
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding ManagedFolderOverview.Nas.PlaceText, Mode=OneWay}"
+                                                       Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Folder.Path}" Text="{Binding ManagedFolderOverview.Nas.Path, Mode=OneWay}"
+                                                       Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <ContentControl Grid.Row="2" Grid.Column="2" Focusable="False" Content="{Binding ManagedFolderOverview.Nas, Mode=OneWay}" ContentTemplate="{StaticResource Folder.StateBadge}"
+                                                            Visibility="{Binding ShowsNasMirror, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                        </Grid>
+                                        <DockPanel x:Name="ManagedFolderHintRow" Margin="0,8,0,0">
+                                            <Button x:Name="CheckManagedFolderButton"
+                                                    DockPanel.Dock="Right"
+                                                    Margin="12,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static l:Strings.Settings_CheckFolders}"
+                                                    Command="{Binding CheckManagedFolderCommand}"
+                                                    ToolTip="{x:Static l:Strings.Settings_CheckFolders_ToolTip}" />
+                                            <TextBlock x:Name="ManagedFolderHint"
+                                                       Style="{StaticResource Hint}"
+                                                       Text="{Binding ManagedFolderHint, Mode=OneWay}" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <WrapPanel x:Name="ManagedFolderButtons" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                                    <Button x:Name="AddManagedFolderButton"
+                                            Style="{StaticResource Button.Green}"
+                                            Content="{x:Static l:Strings.Settings_AddManagedFolder}"
+                                            Command="{Binding AddManagedFolderCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_AddManagedFolder_ToolTip}" />
+                                    <Button x:Name="AddEmptyManagedFolderButton"
+                                            Style="{StaticResource Button.Green}"
+                                            Content="{x:Static l:Strings.Settings_AddEmptyRow}"
+                                            Command="{Binding AddEmptyManagedFolderCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_AddEmptyManagedFolder_ToolTip}" />
+                                    <Button x:Name="RemoveManagedFolderButton"
+                                            Style="{StaticResource Button.Red}"
+                                            Content="{x:Static l:Strings.Settings_RemoveManagedFolder}"
+                                            Command="{Binding RemoveManagedFolderCommand}"
+                                            ToolTip="{x:Static l:Strings.Settings_RemoveManagedFolder_ToolTip}" />
+                                </WrapPanel>
+
+                                <!-- The name is edited in place as the name of a group (FolderGroupsGrid). -->
+                                <DataGrid x:Name="ManagedFoldersGrid"
+                                          Style="{StaticResource Grid.Base}"
+                                          ItemsSource="{Binding SelectedGroup.ManagedFolders, Mode=OneWay}"
+                                          SelectedItem="{Binding SelectedManagedFolder, Mode=TwoWay}"
+                                          MinRowHeight="36"
+                                          PreviewKeyDown="OnListPreviewKeyDown">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="{x:Static l:Strings.Settings_ManagedFoldersGrid_Folder}" Width="*" MinWidth="150">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type vm:ManagedFolderSettingsRow}">
+                                                    <c:InlineTextEdit Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                                                      ToolTip="{x:Static l:Strings.Settings_EditInList_ToolTip}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 4: folder names (the same for all groups) and automatic synchronization -->
+            <TabItem x:Name="FolderNamesAndSyncTab" Header="{x:Static l:Strings.Settings_FolderNamesAndSyncTab}">
+                <StackPanel x:Name="FolderNamesAndSyncContent">
+                    <GroupBox x:Name="FolderNamesSection" Header="{x:Static l:Strings.Settings_FolderNamesSection}">
+                        <Grid x:Name="FolderNamesGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="6" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="6" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="6" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="6" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,8" Style="{StaticResource Hint}"
+                                       Text="{x:Static l:Strings.Settings_FolderNamesSection_Hint}" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{x:Static l:Strings.Settings_FolderName_ServerBackup}" />
+                            <TextBox x:Name="ServerBackupNameBox" Grid.Row="1" Grid.Column="1" Text="{Binding FolderNameServerBackup, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_FolderName_ServerBackup_Hint}" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{x:Static l:Strings.Settings_FolderName_Current}" />
+                            <TextBox x:Name="CurrentNameBox" Grid.Row="3" Grid.Column="1" Text="{Binding FolderNameCurrent, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_FolderName_Current_Hint}" />
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{x:Static l:Strings.Settings_FolderName_Working}" />
+                            <TextBox x:Name="WorkingNameBox" Grid.Row="5" Grid.Column="1" Text="{Binding FolderNameWorking, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Row="5" Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_FolderName_Working_Hint}" />
+
+                            <TextBlock Grid.Row="7" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{x:Static l:Strings.Settings_FolderName_Backup}" />
+                            <TextBox x:Name="BackupNameBox" Grid.Row="7" Grid.Column="1" Text="{Binding FolderNameBackup, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Row="7" Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_FolderName_Backup_Hint}" />
+
+                            <TextBlock Grid.Row="9" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{x:Static l:Strings.Settings_FolderName_Archive}" />
+                            <TextBox x:Name="ArchiveNameBox" Grid.Row="9" Grid.Column="1" Text="{Binding FolderNameArchive, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Row="9" Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_FolderName_Archive_Hint}" />
+                        </Grid>
+                    </GroupBox>
+
+                    <!--
+                      PC and NAS (docs/rozbor_m1c.md, 4.1): the temporary mode for the whole application with its hint (the
+                      folder names as set) and the automatic synchronization; the text of the minutes stands only after
+                      the field. In the temporary mode the synchronization is inactive unless it is on, so it can be
+                      switched off (Save reports it).
+                    -->
+                    <GroupBox x:Name="PcAndNasSection" Margin="0,10,0,0" Header="{x:Static l:Strings.Settings_PcAndNasSection}">
+                        <StackPanel>
+                            <CheckBox x:Name="WorkingFoldersOnNasBox"
+                                      Content="{x:Static l:Strings.Settings_WorkingFoldersOnNas}"
+                                      IsChecked="{Binding WorkingFoldersOnNas, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock x:Name="WorkingFoldersOnNasHint"
+                                       Margin="20,2,0,0"
+                                       Style="{StaticResource Hint}"
+                                       Text="{Binding WorkingFoldersOnNasHint, Mode=OneWay}" />
+                            <WrapPanel x:Name="AutoSyncRow" Margin="0,10,0,0" Orientation="Horizontal" IsEnabled="{Binding AutoSyncAvailable, Mode=OneWay}">
+                                <CheckBox x:Name="AutoSyncToNasBox"
+                                          VerticalAlignment="Center"
+                                          Content="{x:Static l:Strings.Settings_AutoSyncToNas}"
+                                          IsChecked="{Binding AutoSyncToNas, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox x:Name="AutoSyncDelayBox" Width="60" Margin="12,0,8,0" TextAlignment="Right"
+                                         IsEnabled="{Binding AutoSyncToNas, Mode=OneWay}"
+                                         Text="{Binding AutoSyncDelayText, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_AutoSyncDelayMinutes_After}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Tab 5: language; it applies after a restart (the window offers the restart after saving). Updates and the application under it -->
+            <TabItem x:Name="LanguageAndUpdatesTab" Header="{x:Static l:Strings.Settings_LanguageAndUpdatesTab}">
+                <!-- Everything fits; only in German with three lines of errors in the smallest window it scrolls by a few pixels -->
+                <ScrollViewer x:Name="LanguageAndUpdatesScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel x:Name="LanguageAndUpdatesContent">
+                        <GroupBox x:Name="LanguageSection" Header="{x:Static l:Strings.Settings_LanguageSection}">
+                            <DockPanel>
+                                <ItemsControl x:Name="LanguageChoice" DockPanel.Dock="Left" VerticalAlignment="Center" Focusable="False"
+                                              ItemsSource="{Binding Languages, Mode=OneWay}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:LanguageOptionViewModel}">
+                                            <RadioButton Margin="0,0,24,0"
+                                                         VerticalAlignment="Center"
+                                                         GroupName="Language"
+                                                         Content="{Binding Name, Mode=OneWay}"
+                                                         IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Margin="8,0,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.Settings_LanguageSection_Hint}" />
+                            </DockPanel>
+                        </GroupBox>
+
+                        <!-- Where the application cannot be updated, the block is inactive and the reason stands next to the button -->
+                        <GroupBox x:Name="UpdatesSection" Margin="0,10,0,0" Header="{x:Static l:Strings.Settings_UpdatesSection}">
+                            <StackPanel>
+                                <CheckBox x:Name="CheckForUpdatesBox"
+                                          IsEnabled="{Binding Updates.IsAvailable, Mode=OneWay}"
+                                          IsChecked="{Binding CheckForUpdates}"
+                                          Content="{x:Static l:Strings.Settings_CheckForUpdates}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource Hint}" Text="{Binding CheckForUpdatesHint, Mode=OneWay}" />
+                                <DockPanel Margin="0,12,0,0">
+                                    <Button x:Name="CheckNowButton"
+                                            DockPanel.Dock="Left"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource Button.Base}"
+                                            Content="{x:Static l:Strings.Settings_CheckNow}"
+                                            Command="{Binding Updates.CheckNowCommand}" />
+                                    <TextBlock x:Name="UpdateResultText"
+                                               Margin="12,0,0,0"
+                                               VerticalAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Text="{Binding Updates.Text, Mode=OneWay}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Updates.IsProblem, Mode=OneWay}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource Brush.Status.ErrorText}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DockPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- What runs, its author and license, and its source code; the page opens in the browser -->
+                        <GroupBox x:Name="AboutSection" Margin="0,10,0,0" Header="{x:Static l:Strings.Settings_AboutSection}">
+                            <StackPanel>
+                                <TextBlock x:Name="AboutVersionText" Text="{Binding About.VersionText, Mode=OneWay}" />
+                                <TextBlock x:Name="AboutCopyrightText" Margin="0,2,0,0" Text="{Binding About.Copyright, Mode=OneWay}" />
+                                <TextBlock x:Name="AboutLicenseText" Margin="0,6,0,0" Style="{StaticResource Hint}" Text="{x:Static l:Strings.About_License}" />
+                                <TextBlock Margin="0,6,0,0" HorizontalAlignment="Left">
+                                    <Hyperlink x:Name="SourceCodeLink"
+                                               Style="{StaticResource Link}"
+                                               Command="{Binding About.OpenSourceCodeCommand, Mode=OneWay}"
+                                               ToolTip="{Binding About.SourceCodeAddress, Mode=OneWay}">
+                                        <Run Text="{x:Static l:Strings.About_SourceCode}" />
+                                    </Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Errors: at most three lines (3 × 18 px), more lines scroll; visible on every tab -->
+        <Border x:Name="ErrorPanel"
+                Grid.Row="1"
+                Margin="0,10,0,0"
+                Style="{StaticResource ErrorPanel}"
+                Visibility="{Binding HasErrors, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+            <ScrollViewer x:Name="ErrorScroll" MaxHeight="54" VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="ErrorText"
+                           TextWrapping="Wrap"
+                           LineHeight="18"
+                           LineStackingStrategy="BlockLineHeight"
+                           Foreground="{StaticResource Brush.Status.ErrorText}"
+                           Text="{Binding ErrorText, Mode=OneWay}" />
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer: where the settings are saved, Save and Cancel; its own row, so it is never cut off -->
+        <DockPanel x:Name="SettingsFooter" Grid.Row="2" Margin="0,12,0,0">
+            <Button x:Name="CancelButton"
+                    DockPanel.Dock="Right"
+                    Margin="0"
+                    Content="{x:Static l:Strings.Settings_Cancel}"
+                    Command="{Binding CancelCommand}"
+                    ToolTip="{x:Static l:Strings.Settings_Cancel_ToolTip}" />
+            <Button x:Name="SaveButton"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource Button.Green}"
+                    Content="{x:Static l:Strings.Settings_Save}"
+                    Command="{Binding SaveCommand}"
+                    ToolTip="{x:Static l:Strings.Settings_Save_ToolTip}" />
+            <TextBlock x:Name="SettingsFileText"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{StaticResource Brush.TextSecondary}"
+                       ToolTip="{Binding SettingsFilePath, Mode=OneWay}"
+                       Text="{Binding SavedToText, Mode=OneWay}" />
+        </DockPanel>
+    </Grid>
+</Window>

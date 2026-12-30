@@ -1,0 +1,28 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+*.binlog
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.rsuser
+*.DotSettings.user
+
+# Tests
+[Tt]est[Rr]esults/
+*.trx
+coverage*.xml
+
+# Python (tools/)
+__pycache__/
+
+# Other
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

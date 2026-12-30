@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WPF application StorageFerry.exe: windows, styles and the WPF implementations of the interfaces
+    of the view models. Logic belongs to Core and ViewModels; this project only shows it.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>StorageFerry</AssemblyName>
+    <RootNamespace>StorageFerry.App</RootNamespace>
+
+    <!-- Own Main instead of the one WPF makes from App.xaml: Velopack goes before everything else (Program.cs). -->
+    <StartupObject>StorageFerry.App.Program</StartupObject>
+
+    <!--
+      The packages with their hashes are in packages.lock.json: a package with another content is not restored. The file
+      covers the publish for 64-bit Windows too.
+    -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+
+    <!--
+      Icon of StorageFerry.exe straight from design/ikona/ (tools/ikona.py makes it from the SVG); it is not copied into
+      src/. A WPF window without its own Icon takes the icon of the exe, so the title bar and the taskbar show it too.
+    -->
+    <ApplicationIcon>..\..\design\ikona\StorageFerry.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+
+  <!--
+    Only tools/vydani.ps1 -Zkouska sets StorageFerryTrial: the trial has another name, a folder instead of GitHub and keys
+    of its own, all in Distribution.Trial.cs. Every other build has Distribution.cs and nothing of the trial.
+  -->
+  <ItemGroup Condition="'$(StorageFerryTrial)' != 'true'">
+    <Compile Remove="Distribution.Trial.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StorageFerryTrial)' == 'true'">
+    <Compile Remove="Distribution.cs" />
+    <AssemblyMetadata Include="TrialReleases" Value="$(TrialReleases)" />
+    <AssemblyMetadata Include="TrialKeyMain" Value="$(TrialKeyMain)" />
+    <AssemblyMetadata Include="TrialKeyBackup" Value="$(TrialKeyBackup)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StorageFerry.Core\StorageFerry.Core.csproj" />
+    <ProjectReference Include="..\StorageFerry.Localization\StorageFerry.Localization.csproj" />
+    <ProjectReference Include="..\StorageFerry.ViewModels\StorageFerry.ViewModels.csproj" />
+  </ItemGroup>
+
+  <!--
+    The license of the application and those of Velopack and .NET go to the published folder (docs/rozbor_m5.md, 8.1;
+    NOTICE.txt). The files of .NET are the ones of the runtime that is published with the application; its libraries for
+    WPF have the .NET Library License, which comes with the SDK. A missing file stops the publish.
+  -->
+  <Target Name="AddLicensesToPublish" AfterTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="ResolveFrameworkReferences">
+    <ItemGroup>
+      <_RuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_RuntimePackFolder>@(_RuntimePack->'%(PackageDirectory)')</_RuntimePackFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <_License Include="..\..\LICENSE" RelativePath="LICENSE" />
+      <_License Include="..\..\NOTICE.txt" RelativePath="NOTICE.txt" />
+      <_License Include="Licenses\Velopack.txt" RelativePath="licenses\Velopack.txt" />
+      <_License Include="$(_RuntimePackFolder)\LICENSE.TXT" RelativePath="licenses\dotnet.txt" Condition="'$(SelfContained)' == 'true'" />
+      <_License Include="$(_RuntimePackFolder)\THIRD-PARTY-NOTICES.TXT" RelativePath="licenses\dotnet-third-party-notices.txt" Condition="'$(SelfContained)' == 'true'" />
+      <_License Include="$(NetCoreRoot)\LICENSE.txt" RelativePath="licenses\dotnet-library-license.txt" Condition="'$(SelfContained)' == 'true'" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(_License.FullPath)')" Text="The license %(_License.FullPath) is missing, the application cannot be published without it." />
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(_License->'%(FullPath)')" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

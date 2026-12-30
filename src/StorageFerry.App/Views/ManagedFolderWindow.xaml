@@ -1,0 +1,171 @@
+<!--
+  Copyright (C) 2026 Bezda86
+  SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+-->
+<Window x:Class="StorageFerry.App.Views.ManagedFolderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:StorageFerry.Localization;assembly=StorageFerry.Localization"
+        xmlns:vm="clr-namespace:StorageFerry.ViewModels;assembly=StorageFerry.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:ManagedFolderViewModel, IsDesignTimeCreatable=False}"
+        Title="{Binding Title, Mode=OneWay}"
+        Width="900" Height="600"
+        MinWidth="640" MinHeight="460"
+        ShowInTaskbar="False"
+        ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource Brush.WindowBackground}"
+        Foreground="{StaticResource Brush.Text}"
+        FontFamily="Segoe UI" FontSize="13"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <!-- Check server also here: the window then shows the new result (docs/rozbor_m3b.md, 5.3) -->
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding CheckServerCommand}" />
+    </Window.InputBindings>
+
+    <!--
+      Window Folder files (docs/rozbor_m3b.md, 5.3), only for reading: FolderHeader (the folder, its group and its paths),
+      FolderSummary (badge and numbers as in the main window), FolderFilter, FolderFilesGrid and FolderFooter. The files
+      are sorted by their status and path; the sentence of each file is grey under its row. Esc and Close close the window.
+    -->
+    <Grid x:Name="Root" Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="FolderHeader" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Header, Mode=OneWay}" />
+            <ItemsControl Margin="0,6,0,0" Focusable="False" Grid.IsSharedSizeScope="True" ItemsSource="{Binding Paths, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:FolderLineViewModel}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Place" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Style="{StaticResource Folder.Place}" Text="{Binding PlaceText, Mode=OneWay}" />
+                            <TextBlock Grid.Column="1"
+                                       Style="{StaticResource Cell.SingleLineWithToolTip}"
+                                       Foreground="{StaticResource Brush.TextSecondary}"
+                                       Text="{Binding Path, Mode=OneWay}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <DockPanel x:Name="FolderSummary" Grid.Row="1" Margin="0,0,0,10">
+            <ContentControl DockPanel.Dock="Left"
+                            VerticalAlignment="Top"
+                            Focusable="False"
+                            Content="{Binding}"
+                            ContentTemplate="{StaticResource File.StatusBadge}" />
+            <TextBlock x:Name="SummaryText"
+                       Margin="10,2,0,0"
+                       VerticalAlignment="Top"
+                       TextWrapping="Wrap"
+                       Text="{Binding Detail, Mode=OneWay}" />
+        </DockPanel>
+
+        <DockPanel x:Name="FolderFilter" Grid.Row="2" Margin="0,0,0,8">
+            <CheckBox x:Name="OnlyChangesCheckBox"
+                      DockPanel.Dock="Left"
+                      VerticalAlignment="Center"
+                      Content="{x:Static l:Strings.FolderWindow_OnlyChanges}"
+                      IsChecked="{Binding OnlyChanges, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock x:Name="SkippedText"
+                       Margin="24,0,0,0"
+                       Style="{StaticResource Hint}"
+                       Text="{Binding SkippedText, Mode=OneWay}"
+                       Visibility="{Binding ShowsSkipped, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+        </DockPanel>
+
+        <!--
+          Without a horizontal scroll bar, so the sentences under the rows wrap in the width of the list. The minimal widths
+          (145 + 150 + 140 + 140 = 575) fit into the smallest window 640 × 460 next to the vertical scroll bar (577 px at
+          150 %, measured 11. 12. 2026; with 150 for the file the last column lost 3 px); a status, time and size that does
+          not fit is cut with … and is whole in its tooltip.
+        -->
+        <DataGrid x:Name="FolderFilesGrid"
+                  Grid.Row="3"
+                  Style="{StaticResource Grid.Base}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  RowDetailsVisibilityMode="Visible"
+                  ItemsSource="{Binding Files, Mode=OneWay}"
+                  SelectedItem="{Binding SelectedFile, Mode=TwoWay}">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{x:Static l:Strings.Main_FilesGrid_File}" Width="2*" MinWidth="145">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type vm:FolderFileRowViewModel}">
+                            <TextBlock Style="{StaticResource Cell.Text}" Text="{Binding RelativePath, Mode=OneWay}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{x:Static l:Strings.Main_FilesGrid_Status}"
+                                        Width="170" MinWidth="150"
+                                        CellTemplate="{StaticResource File.StatusBadge}" />
+                <DataGridTemplateColumn Header="{x:Static l:Strings.FolderWindow_ColumnServer}" Width="*" MinWidth="140">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type vm:FolderFileRowViewModel}">
+                            <TextBlock Style="{StaticResource Cell.SingleLineWithToolTip}" Text="{Binding ServerText, Mode=OneWay}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <!-- On the PC, in the temporary mode On the NAS: a column is outside the tree, so the header binds through the grid -->
+                <DataGridTemplateColumn Width="*" MinWidth="140">
+                    <DataGridTemplateColumn.Header>
+                        <TextBlock x:Name="ColumnPcHeader" Text="{Binding DataContext.ColumnPcHeader, RelativeSource={RelativeSource AncestorType=DataGrid}, Mode=OneWay}" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type vm:FolderFileRowViewModel}">
+                            <TextBlock Style="{StaticResource Cell.SingleLineWithToolTip}" Text="{Binding PcText, Mode=OneWay}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate DataType="{x:Type vm:FolderFileRowViewModel}">
+                    <!--
+                      The space below is Padding, not Margin: at 150 % the grid line under the details is 1.5 px, the text
+                      gets one pixel less than it needs and that pixel must not be the bottom of the letters.
+                    -->
+                    <TextBlock x:Name="DetailText"
+                               Margin="8,0"
+                               Padding="0,0,0,6"
+                               TextWrapping="Wrap"
+                               Foreground="{StaticResource Brush.TextSecondary}"
+                               Text="{Binding Detail, Mode=OneWay}" />
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Detail, Mode=OneWay}" Value="">
+                            <Setter TargetName="DetailText" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
+        </DataGrid>
+
+        <DockPanel x:Name="FolderFooter" Grid.Row="4" Margin="0,12,0,0" LastChildFill="False">
+            <Button x:Name="OpenOnServerButton"
+                    DockPanel.Dock="Left"
+                    Content="{x:Static l:Strings.FolderWindow_OpenOnServer}"
+                    Command="{Binding OpenOnServerCommand}" />
+            <Button x:Name="OpenOnPcButton"
+                    DockPanel.Dock="Left"
+                    Content="{Binding OpenOnPcText, Mode=OneWay}"
+                    Command="{Binding OpenOnPcCommand}" />
+            <Button x:Name="CloseButton"
+                    DockPanel.Dock="Right"
+                    Margin="0"
+                    IsCancel="True"
+                    Content="{x:Static l:Strings.FolderWindow_Close}" />
+        </DockPanel>
+    </Grid>
+</Window>

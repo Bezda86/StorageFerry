@@ -1,0 +1,2400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    English texts of the user interface – the source for Strings.de.resx and Strings.cs.resx.
+    Keys: English, PascalCase with an area prefix (Main_CheckServer, Settings_ArchiveFolder_Hint).
+    Variable parts: placeholders {0}, {1}. Terms: docs/slovnicek.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About_License" xml:space="preserve">
+    <value>Free software under the GNU General Public License, version 3, with an additional permission. You may pass it on and change it under the terms of this license. There is no warranty. The full texts are in the files LICENSE and NOTICE.txt in the folder of the application.</value>
+    <comment>The notice about the license, which the GNU GPL asks for in the windows (section 5): keep the name of the license, its version, the additional permission, the right to pass it on and change it, no warranty and where the texts are. LICENSE and NOTICE.txt are names of files.</comment>
+  </data>
+  <data name="About_SourceCode" xml:space="preserve">
+    <value>Source code on GitHub</value>
+    <comment>Link in the block About the application; opens the page of the source code in the browser.</comment>
+  </data>
+  <data name="AppData_ConvertCopyFailed" xml:space="preserve">
+    <value>{0} will be converted to version 3 at the next save; a copy of the previous file could not be kept ({1}).</value>
+    <comment>Error at the start: the copy of settings.json or state.json of version 2 could not be made. {0} = name of the file, {1} = the reason.</comment>
+  </data>
+  <data name="AppData_ConvertedToVersion3" xml:space="preserve">
+    <value>{0} was converted to version 3; the previous file was kept as {1}.</value>
+    <comment>Log, at the start: settings.json or state.json of version 2 was converted. {0} = name of the file, {1} = full path of the copy.</comment>
+  </data>
+  <data name="AppData_FileDamaged" xml:space="preserve">
+    <value>The file {0} is damaged ({1}).</value>
+    <comment>Log and dialog: settings.json or state.json is damaged and could not be set aside. {0} = name of the file, {1} = technical reason (in English).</comment>
+  </data>
+  <data name="AppData_FileDamagedSaved" xml:space="preserve">
+    <value>The file {0} is damaged ({1}). Its original content was saved as {2}.</value>
+    <comment>Log and dialog: settings.json or state.json is damaged; the application starts without it. {0} = name of the file, {1} = technical reason (in English), {2} = full path of the copy with the original content.</comment>
+  </data>
+  <data name="AppData_NewerVersion" xml:space="preserve">
+    <value>{0} was saved by a newer version of StorageFerry than this one ({1}). StorageFerry closes now and leaves the file as it is. Start the newer version, or download it from {2}.</value>
+    <comment>Log and dialog at the start: settings.json or state.json was saved by a newer version of the application; then the application closes. {0} = full path of the file, {1} = the version that runs, {2} = address of the page with the versions.</comment>
+  </data>
+  <data name="AppData_NotReadable" xml:space="preserve">
+    <value>{0} cannot be opened ({1}). Another program is probably using it. StorageFerry closes now, so that it does not overwrite the file with empty data. Close the other program and start StorageFerry again.</value>
+    <comment>Log and dialog at the start: settings.json or state.json could not be opened for several seconds; then the application closes. {0} = full path of the file, {1} = the reason (in English, ends with a full stop).</comment>
+  </data>
+  <data name="AppData_SetAsideFailed" xml:space="preserve">
+    <value>{0} from another version could not be set aside ({1}). StorageFerry starts without it and overwrites it at the next save.</value>
+    <comment>Log and dialog at the start: settings.json or state.json of another version could not be renamed. {0} = name of the file, {1} = technical reason (in English).</comment>
+  </data>
+  <data name="AppData_UnknownVersionSetAside" xml:space="preserve">
+    <value>{0} has the unknown version {1}. The file was saved as {2} and StorageFerry starts without it.</value>
+    <comment>Log at the start: settings.json or state.json has a version of the schema that never was (e.g. edited by hand). {0} = name of the file, {1} = the version, {2} = full path of the set-aside copy.</comment>
+  </data>
+  <data name="AppData_Version1SetAside" xml:space="preserve">
+    <value>{0} from version 0.1.0 is no longer used – StorageFerry now works with folder groups. The file was saved as {1}.</value>
+    <comment>Log at the start: settings.json or state.json of version 0.1.0 was set aside. {0} = name of the file, {1} = full path of the set-aside copy.</comment>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>{0} is already running.</value>
+    <comment>Message when the application is started a second time. {0} = name of the application.</comment>
+  </data>
+  <data name="App_DataFolderInProgram" xml:space="preserve">
+    <value>The folder given with {0} lies in the folder of the application ({1}). An update or uninstalling would delete the data there. Choose another folder.</value>
+    <comment>Error at the start. {0} = the parameter --data, {1} = the folder with Update.exe.</comment>
+  </data>
+  <data name="App_DataFolderInvalid" xml:space="preserve">
+    <value>The parameter {0} needs the full path of a folder (given: {1}).</value>
+    <comment>Message at the start when the parameter --data has no full path; the application ends. {0} = the parameter (--data), {1} = the given value.</comment>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>StorageFerry</value>
+    <comment>Do not translate.</comment>
+  </data>
+  <data name="App_RestartFailed" xml:space="preserve">
+    <value>The restart failed: {0}
+
+The new language takes effect at the next start.</value>
+    <comment>Message when the new instance could not be started; the application keeps running. {0} = technical reason (in English), after it two line breaks.</comment>
+  </data>
+  <data name="App_UnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred:
+
+{0}</value>
+    <comment>Message after an unexpected error. {0} = text of the error, after two line breaks.</comment>
+  </data>
+  <data name="App_Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>Version of a build without a known commit. {0} = version, e.g. 0.1.0.</comment>
+  </data>
+  <data name="App_VersionWithCommit" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+    <comment>{0} = version, e.g. 0.1.0; {1} = code of the commit the application was built from, e.g. 1a2b3c4.</comment>
+  </data>
+  <data name="Check_ChangedOnServer" xml:space="preserve">
+    <value>Saved on the server on {0} – download the fresh version.</value>
+    <comment>Details of the status Changed on server. {0} = date and time the file was saved on the server.</comment>
+  </data>
+  <data name="Check_Conflict" xml:space="preserve">
+    <value>Saved on the server on {0} and the working copy has changes that are not uploaded yet. Download the fresh version (the working copy is saved to the Backup first) and carry the changes over.</value>
+    <comment>Details of the status Conflict. {0} = date and time the file was saved on the server.</comment>
+  </data>
+  <data name="Check_CurrentLocked" xml:space="preserve">
+    <value>The copy in the folder {0} is open – {1}. Edit the working copy instead.</value>
+    <comment>Details: the copy in the folder Current has a lock. {0} = name of the folder Current from the settings, {1} = who has it open (Lock_*).</comment>
+  </data>
+  <data name="Check_CurrentModified" xml:space="preserve">
+    <value>The copy in the folder {0} differs from the downloaded version – the folder {0} is not for editing; the next download saves this copy to the folder {1}.</value>
+    <comment>Details: the copy in the folder Current differs from the baseline. {0} = name of the folder Current, {1} = name of the folder Backup, both from the settings.</comment>
+  </data>
+  <data name="Check_Error" xml:space="preserve">
+    <value>The check failed: {0}</value>
+    <comment>Details of the status Error. {0} = technical reason (in the language of Windows).</comment>
+  </data>
+  <data name="Check_FolderIsLink" xml:space="preserve">
+    <value>The folder {0} is a link and may lead elsewhere – StorageFerry does not write there.</value>
+    <comment>Details and the windows of the download and the upload; {0} = full path of the folder in whose place is a link</comment>
+  </data>
+  <data name="Check_FolderNotCreatedYet" xml:space="preserve">
+    <value>The folder {0} does not exist yet – the first download creates it.</value>
+    <comment>Details and log: the folder Working does not exist yet. {0} = full path of the folder.</comment>
+  </data>
+  <data name="Check_FoldersInvalid" xml:space="preserve">
+    <value>The folders of the group cannot be derived – check Settings.</value>
+    <comment>Details of the status Error: the paths in a hand-edited settings.json are not valid.</comment>
+  </data>
+  <data name="Check_ManagedFolderMissing" xml:space="preserve">
+    <value>The folder {0} is missing on the server – StorageFerry never creates it there. Check the settings.</value>
+    <comment>Details of the status Missing on server of a managed folder. {0} = name of the folder.</comment>
+  </data>
+  <data name="Check_ModifiedNotChecked" xml:space="preserve">
+    <value>The working copy was modified; the server has not been checked yet.</value>
+    <comment>Details after the start: the working copy differs from the baseline, the server was not checked.</comment>
+  </data>
+  <data name="Check_ModifiedOnPc" xml:space="preserve">
+    <value>The working copy was modified, the file on the server is unchanged – ready to upload.</value>
+    <comment>Details of the status Ready to upload.</comment>
+  </data>
+  <data name="Check_NewOnPc" xml:space="preserve">
+    <value>So far the file exists only as a working copy – the upload creates it on the server.</value>
+    <comment>Details of the status New – PC only.</comment>
+  </data>
+  <data name="Check_NotChecked" xml:space="preserve">
+    <value>The working copy is unchanged; the server has not been checked yet.</value>
+    <comment>Details after the start: the working copy matches the baseline, the server was not checked.</comment>
+  </data>
+  <data name="Check_NotDownloaded" xml:space="preserve">
+    <value>Not downloaded yet – use Download from company.</value>
+    <comment>Details of the status Not downloaded when there is no working copy.</comment>
+  </data>
+  <data name="Check_NotDownloaded_WorkingExists" xml:space="preserve">
+    <value>A working copy exists, but it was not downloaded by the application – use Download from company.</value>
+    <comment>Details of the status Not downloaded when a working copy exists (copied by hand).</comment>
+  </data>
+  <data name="Check_NotUploadedChanges" xml:space="preserve">
+    <value>The working copy has changes that are not uploaded yet.</value>
+    <comment>Added to the details (server unavailable, file missing or open on the server) when the working copy was modified.</comment>
+  </data>
+  <data name="Check_Ok" xml:space="preserve">
+    <value>The working copy matches the file on the server.</value>
+    <comment>Details of the status Unchanged.</comment>
+  </data>
+  <data name="Check_PcFileMissing" xml:space="preserve">
+    <value>The working copy is missing – download the file again.</value>
+    <comment>Details of the status Missing on PC (on NAS).</comment>
+  </data>
+  <data name="Check_ServerFileMissing" xml:space="preserve">
+    <value>The file is not on the server – has someone renamed or moved it? Check the name in Settings.</value>
+    <comment>Details of the status Missing on server.</comment>
+  </data>
+  <data name="Check_ServerLocked" xml:space="preserve">
+    <value>The file on the server is open – {0}.</value>
+    <comment>Details of the status In use. {0} = who has it open (Lock_*).</comment>
+  </data>
+  <data name="Check_ServerMainFolderMissing" xml:space="preserve">
+    <value>The main folder of the group does not exist on the server ({0}) – check the path in Settings.</value>
+    <comment>Details and log: the server answers, but the main folder of the group is not there. {0} = full path of the main folder.</comment>
+  </data>
+  <data name="Check_ServerUnavailable" xml:space="preserve">
+    <value>The server does not answer within {0} s – is the VPN connected?</value>
+    <comment>Details of the status Server unavailable. {0} = seconds of the time limit.</comment>
+  </data>
+  <data name="Check_StoppedAnswering" xml:space="preserve">
+    <value>No answer during the check (within {1} s): {0}</value>
+    <comment>Details and log: the server or the NAS stopped answering while a file was read (VPN or NAS gone during the check). {0} = path, {1} = seconds of the time limit of a read.</comment>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>The working folders ({0}) do not answer within {1} s – is the drive connected?</value>
+    <comment>Details and log of the status Drive unavailable (not in the temporary mode). {0} = root folder of the working folders, {1} = seconds of the time limit.</comment>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>The working folders on the NAS ({0}) do not answer within {1} s – is the NAS on and reachable in the network?</value>
+    <comment>Details and log of the status NAS unavailable (temporary mode). {0} = root folder of the working folders on the NAS, {1} = seconds of the time limit.</comment>
+  </data>
+  <data name="Check_WorkingLocked" xml:space="preserve">
+    <value>The working copy is open – {0}.</value>
+    <comment>Added to the details when the working copy has a lock. {0} = who has it open (Lock_*).</comment>
+  </data>
+  <data name="Download_Blocked_CurrentLocked" xml:space="preserve">
+    <value>The copy in the folder {0} is open – {1}. Close it and download again.</value>
+    <comment>Reason (red) why a file cannot be downloaded. {0} = name of the folder Current, {1} = who, where and since when.</comment>
+  </data>
+  <data name="Download_Blocked_WorkingLocked" xml:space="preserve">
+    <value>The working copy is open – {0}. Close it and download again.</value>
+    <comment>Reason (red) why a file cannot be downloaded. {0} = who, where and since when (Lock_*).</comment>
+  </data>
+  <data name="Download_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Button of the window of the download; Esc does the same.</comment>
+  </data>
+  <data name="Download_Confirm" xml:space="preserve">
+    <value>Download selected</value>
+    <comment>Button of the window of the download.</comment>
+  </data>
+  <data name="Download_Explanation" xml:space="preserve">
+    <value>The version from the server is saved to the folder {0} and copied to the folders {1} and {2}. A working copy with changes is overwritten only when you check it, and it is saved to the folder {0} first. Files that cannot be downloaded are grey with the reason.</value>
+    <comment>Explanation under the heading of the window of the download. {0} = name of the folder Backup, {1} = of Current, {2} = of Working.</comment>
+  </data>
+  <data name="Download_Folder_Baselines" xml:space="preserve">
+    <value>The baseline is saved for files that are the same on both sides: {0}.</value>
+    <comment>Window Download from company, a managed folder. {0} = number of files that only get their baseline.</comment>
+  </data>
+  <data name="Download_Folder_Copies" xml:space="preserve">
+    <value>From the server to {0}: new files: {1}, changed: {2}.</value>
+    <comment>Window Download from company, a managed folder. {0} = the managed folder on the PC, {1} = new files, {2} = changed files.</comment>
+  </data>
+  <data name="Download_Folder_GroupBlocked" xml:space="preserve">
+    <value>Cannot be downloaded ({0})</value>
+    <comment>Window Download from company: group of the files that cannot be downloaded, each with its reason. {0} = number of files.</comment>
+  </data>
+  <data name="Download_Folder_GroupChanged" xml:space="preserve">
+    <value>Changed ({0})</value>
+    <comment>Window Download from company: group of the files changed on the server. {0} = number of files.</comment>
+  </data>
+  <data name="Download_Folder_GroupNew" xml:space="preserve">
+    <value>New ({0})</value>
+    <comment>Window Download from company: group of the files new on the server. {0} = number of files.</comment>
+  </data>
+  <data name="Download_Folder_GroupReturn" xml:space="preserve">
+    <value>Deleted on the PC – return ({0})</value>
+    <comment>Window Download from company: group of the files deleted on the PC; checked ones are copied back. {0} = number of files.</comment>
+  </data>
+  <data name="Download_Folder_GroupReturn_OnNas" xml:space="preserve">
+    <value>Deleted on the NAS – return ({0})</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Download_Folder_InUseOnPc" xml:space="preserve">
+    <value>The copy on the PC is open – {0}. Close it and download again.</value>
+    <comment>Reason why a file of a managed folder cannot be downloaded. {0} = who has it open (Lock_* texts).</comment>
+  </data>
+  <data name="Download_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>The copy on the NAS is open – {0}. Close it and download again.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Download_Folder_NewSubfolders" xml:space="preserve">
+    <value>New subfolders on the PC: {0}</value>
+    <comment>Window Download from company, a managed folder. {0} = paths of the subfolders the download creates for the checked files.</comment>
+  </data>
+  <data name="Download_Folder_NewSubfolders_OnNas" xml:space="preserve">
+    <value>New subfolders on the NAS: {0}</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Download_Folder_NoBackup" xml:space="preserve">
+    <value>Changed files overwrite the copies on the PC that have not changed since the last download or upload – without a backup.</value>
+    <comment>Window Download from company, a managed folder with changed files (orange).</comment>
+  </data>
+  <data name="Download_Folder_NoBackup_OnNas" xml:space="preserve">
+    <value>Changed files overwrite the copies on the NAS that have not changed since the last download or upload – without a backup.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Download_Folder_Nothing" xml:space="preserve">
+    <value>Nothing new on the server.</value>
+    <comment>Window Download from company, a managed folder with nothing to download (grey).</comment>
+  </data>
+  <data name="Download_FoldersExplanation" xml:space="preserve">
+    <value>Files in managed folders are copied to the PC without backups; a copy on the PC that has changed is never overwritten.</value>
+    <comment>Window Download from company: the sentence of the header when managed folders are in the window.</comment>
+  </data>
+  <data name="Download_FoldersExplanation_OnNas" xml:space="preserve">
+    <value>Files in managed folders are copied to the NAS without backups; a copy on the NAS that has changed is never overwritten.</value>
+    <comment>The same in the temporary mode (working folders on the NAS).</comment>
+  </data>
+  <data name="Download_Header" xml:space="preserve">
+    <value>The checked files will be downloaded from the company server.</value>
+    <comment>Heading of the window of the download.</comment>
+  </data>
+  <data name="Download_Item_CurrentBackup" xml:space="preserve">
+    <value>The copy in the folder {0} differs from the downloaded version; it is saved to the folder {1} first.</value>
+    <comment>Line of a file whose copy in Current differs. {0} = name of the folder Current, {1} = of the folder Backup.</comment>
+  </data>
+  <data name="Download_Item_NotDownloadedDiffers" xml:space="preserve">
+    <value>The working copy was not downloaded by the application and differs from the version on the server. If you check it, it is saved to the folder {0} as “{1}” and then overwritten.</value>
+    <comment>Warning (orange) of a file without a baseline whose working copy differs from the server. {0} = name of the folder Backup, {1} = name of the backup.</comment>
+  </data>
+  <data name="Download_Item_NothingNew" xml:space="preserve">
+    <value>The working copy matches the file on the server – nothing new to download.</value>
+    <comment>Line of a file whose working copy and server match the baseline.</comment>
+  </data>
+  <data name="Download_Item_OverwritesChanges" xml:space="preserve">
+    <value>The working copy has changes that are not on the server. If you check it, it is saved to the folder {0} as “{1}” and then overwritten.</value>
+    <comment>Warning (orange) of a file whose working copy would be overwritten. {0} = name of the folder Backup, {1} = name of the backup.</comment>
+  </data>
+  <data name="Download_Item_SameAsServer" xml:space="preserve">
+    <value>The working copy has the same content as the version on the server; it is not backed up.</value>
+    <comment>Line of a file whose working copy has the same SHA-256 as the file on the server.</comment>
+  </data>
+  <data name="Download_Item_SavedOnServer" xml:space="preserve">
+    <value>Saved on the server on {0}.</value>
+    <comment>Line of a file in the window of the download. {0} = date and time of the last save on the server.</comment>
+  </data>
+  <data name="Download_Item_ServerLocked" xml:space="preserve">
+    <value>The file on the server is open – {0}. The last saved version is downloaded.</value>
+    <comment>Line of a file that a colleague has open on the server. {0} = who, where and since when (Lock_*).</comment>
+  </data>
+  <data name="Download_OverwriteQuestion" xml:space="preserve">
+    <value>The working copies of these files have changes that are not on the server: {0}. They are saved to the folder {1} first. Overwrite them with the version from the server?</value>
+    <comment>Question (Yes / No, default No) after Download selected when checked files overwrite working copies with changes. {0} = names of the files, {1} = name of the folder Backup.</comment>
+  </data>
+  <data name="Download_Summary" xml:space="preserve">
+    <value>Selected for download: {0}, cannot be downloaded: {1}</value>
+    <comment>Summary at the bottom of the window of the download. {0} = checked files, {1} = files that cannot be downloaded.</comment>
+  </data>
+  <data name="Download_Title" xml:space="preserve">
+    <value>Download from company – selection</value>
+    <comment>Title of the window to choose the files of the download.</comment>
+  </data>
+  <data name="FolderDetails_Conflicts" xml:space="preserve">
+    <value>conflicts: {0}</value>
+    <comment>Details of a managed folder: files changed on both sides. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_Deleted" xml:space="preserve">
+    <value>deleted: {0}</value>
+    <comment>Details of a managed folder: files deleted on one side. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_Errors" xml:space="preserve">
+    <value>errors: {0}</value>
+    <comment>Details of a managed folder: files that could not be read. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_Files" xml:space="preserve">
+    <value>Files: {0}</value>
+    <comment>Details of a managed folder, first part; the parts are joined with ·. {0} = number of files.</comment>
+  </data>
+  <data name="FolderDetails_FromPc" xml:space="preserve">
+    <value>from the PC: {0}</value>
+    <comment>Details of a managed folder: files new or changed on the PC. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_FromPc_OnNas" xml:space="preserve">
+    <value>from the NAS: {0}</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderDetails_FromServer" xml:space="preserve">
+    <value>from the server: {0}</value>
+    <comment>Details of a managed folder: files new or changed on the server, or to compare. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_InUse" xml:space="preserve">
+    <value>in use: {0}</value>
+    <comment>Details of a managed folder: files with a lock. {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_MassChange" xml:space="preserve">
+    <value>mass change: {0}</value>
+    <comment>Part of the details of a managed folder: too many of its files changed at once. {0} = where: Server, PC or NAS, or both separated by a comma.</comment>
+  </data>
+  <data name="FolderDetails_NotTransferred" xml:space="preserve">
+    <value>not transferred: {0}</value>
+    <comment>Details of a managed folder after Check server: files that StorageFerry never transfers (programs, scripts, shortcuts, disk images, names with a character that changes the direction of writing). {0} = number.</comment>
+  </data>
+  <data name="FolderDetails_PcOnly" xml:space="preserve">
+    <value>On the PC: new {0}, changed {1}, deleted {2} – check the server (F5).</value>
+    <comment>Details of a managed folder after the check of the working folders only (after the start). {0}, {1}, {2} = numbers.</comment>
+  </data>
+  <data name="FolderDetails_PcOnly_OnNas" xml:space="preserve">
+    <value>On the NAS: new {0}, changed {1}, deleted {2} – check the server (F5).</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderDetails_Skipped" xml:space="preserve">
+    <value>skipped: {0}</value>
+    <comment>Details of a managed folder, only in the tooltip: skipped system, temporary and hidden files. {0} = number.</comment>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc" xml:space="preserve">
+    <value>Changed on PC</value>
+    <comment>Badge of a file in a managed folder: changed on the PC since its baseline.</comment>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Changed on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc" xml:space="preserve">
+    <value>Deleted on PC</value>
+    <comment>Badge of a file in a managed folder: deleted on the PC since its baseline.</comment>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Deleted on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFileStatus_DeletedOnServer" xml:space="preserve">
+    <value>Deleted on server</value>
+    <comment>Badge of a file in a managed folder: deleted on the server since its baseline.</comment>
+  </data>
+  <data name="FolderFileStatus_NewOnPc" xml:space="preserve">
+    <value>New on PC</value>
+    <comment>Badge of a file in a managed folder: only on the PC, without a baseline.</comment>
+  </data>
+  <data name="FolderFileStatus_NewOnPc_OnNas" xml:space="preserve">
+    <value>New on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFileStatus_NewOnServer" xml:space="preserve">
+    <value>New on server</value>
+    <comment>Badge of a file in a managed folder: only on the server, without a baseline.</comment>
+  </data>
+  <data name="FolderFileStatus_NotCompared" xml:space="preserve">
+    <value>Not compared</value>
+    <comment>Badge of a file in a managed folder: the same size on both sides, another time; the download compares the content.</comment>
+  </data>
+  <data name="FolderFileStatus_NotTransferred" xml:space="preserve">
+    <value>Not transferred</value>
+    <comment>Grey status of a file in a managed folder that StorageFerry never transfers; the reason is in the details (FolderFile_BlockedType, FolderFile_BlockedName).</comment>
+  </data>
+  <data name="FolderFile_BlockedName" xml:space="preserve">
+    <value>The name contains an invisible character that changes the direction of writing ({0}), so a program can look like a document. StorageFerry transfers the file only after it is renamed.</value>
+    <comment>Why a file of a managed folder is not transferred. The character may also be in the name of a subfolder. {0} = its code, e.g. U+202E.</comment>
+  </data>
+  <data name="FolderFile_BlockedType" xml:space="preserve">
+    <value>StorageFerry does not transfer programs, scripts, shortcuts or disk images ({0}); the list is in the README.</value>
+    <comment>Why a file of a managed folder is not transferred. {0} = its extension, e.g. .exe.</comment>
+  </data>
+  <data name="FolderFile_ChangedOnOtherSide" xml:space="preserve">
+    <value>It has been saved again on the other side since then.</value>
+    <comment>Sentence after the details Deleted on server or Deleted on PC when the remaining copy was saved again since the baseline.</comment>
+  </data>
+  <data name="FolderFile_ChangedOnPc" xml:space="preserve">
+    <value>Changed on the PC since the last download or upload – the upload overwrites the file on the server after your confirmation (without a backup).</value>
+    <comment>Details of a file in a managed folder, status Changed on PC.</comment>
+  </data>
+  <data name="FolderFile_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Changed on the NAS since the last download or upload – the upload overwrites the file on the server after your confirmation (without a backup).</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_ChangedOnServer" xml:space="preserve">
+    <value>Saved on the server since the last download or upload – the download overwrites the copy on the PC (without a backup).</value>
+    <comment>Details of a file in a managed folder, status Changed on server.</comment>
+  </data>
+  <data name="FolderFile_ChangedOnServer_OnNas" xml:space="preserve">
+    <value>Saved on the server since the last download or upload – the download overwrites the copy on the NAS (without a backup).</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_Conflict" xml:space="preserve">
+    <value>Changed on the server and on the PC – StorageFerry overwrites neither copy. Make both copies the same by hand (README).</value>
+    <comment>Details of a file in a managed folder, status Conflict with a baseline.</comment>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline" xml:space="preserve">
+    <value>Different content on the server and on the PC, never downloaded – StorageFerry overwrites neither copy.</value>
+    <comment>Details of a file in a managed folder, status Conflict without a baseline (another size on each side).</comment>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline_OnNas" xml:space="preserve">
+    <value>Different content on the server and on the NAS, never downloaded – StorageFerry overwrites neither copy.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_Conflict_OnNas" xml:space="preserve">
+    <value>Changed on the server and on the NAS – StorageFerry overwrites neither copy. Make both copies the same by hand (README).</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_DeletedOnPc" xml:space="preserve">
+    <value>Deleted on the PC since the last download or upload – the file on the server stays. Delete it there by hand, or return it to the PC when downloading.</value>
+    <comment>Details of a file in a managed folder, status Deleted on PC.</comment>
+  </data>
+  <data name="FolderFile_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Deleted on the NAS since the last download or upload – the file on the server stays. Delete it there by hand, or return it to the NAS when downloading.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_DeletedOnServer" xml:space="preserve">
+    <value>Deleted on the server since the last download or upload – the copy on the PC stays. Delete it by hand, or return the file to the server when uploading.</value>
+    <comment>Details of a file in a managed folder, status Deleted on server.</comment>
+  </data>
+  <data name="FolderFile_DeletedOnServer_OnNas" xml:space="preserve">
+    <value>Deleted on the server since the last download or upload – the copy on the NAS stays. Delete it by hand, or return the file to the server when uploading.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_InUseOnPc" xml:space="preserve">
+    <value>The copy on the PC is open – {0}.</value>
+    <comment>Details of the status In use of a file in a managed folder with a lock on the PC. {0} = who has it open (Lock_*).</comment>
+  </data>
+  <data name="FolderFile_InUseOnPc_OnNas" xml:space="preserve">
+    <value>The copy on the NAS is open – {0}.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_NewOnPc" xml:space="preserve">
+    <value>Only on the PC – the upload creates it on the server after your confirmation.</value>
+    <comment>Details of a file in a managed folder, status New on PC.</comment>
+  </data>
+  <data name="FolderFile_NewOnPc_OnNas" xml:space="preserve">
+    <value>Only on the NAS – the upload creates it on the server after your confirmation.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_NewOnServer" xml:space="preserve">
+    <value>Only on the server – the download copies it to the PC.</value>
+    <comment>Details of a file in a managed folder, status New on server.</comment>
+  </data>
+  <data name="FolderFile_NewOnServer_OnNas" xml:space="preserve">
+    <value>Only on the server – the download copies it to the NAS.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_NotCompared" xml:space="preserve">
+    <value>Same size on the server and on the PC, but a different time – the download compares the content.</value>
+    <comment>Details of a file in a managed folder, status Not compared.</comment>
+  </data>
+  <data name="FolderFile_NotCompared_OnNas" xml:space="preserve">
+    <value>Same size on the server and on the NAS, but a different time – the download compares the content.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_SkippedOnPc" xml:space="preserve">
+    <value>On the PC, {0} is a link or a hidden or system item – StorageFerry does not write there.</value>
+    <comment>{0} = full path of the item on the PC in place of the file or of a folder above it</comment>
+  </data>
+  <data name="FolderFile_SkippedOnPc_OnNas" xml:space="preserve">
+    <value>On the NAS, {0} is a link or a hidden or system item – StorageFerry does not write there.</value>
+    <comment>{0} = full path of the item on the NAS in place of the file or of a folder above it (temporary mode)</comment>
+  </data>
+  <data name="FolderFile_SkippedOnServer" xml:space="preserve">
+    <value>On the server, {0} is a link or a hidden or system item – StorageFerry does not write there.</value>
+    <comment>{0} = full path of the item on the server in place of the file or of a folder above it</comment>
+  </data>
+  <data name="FolderFile_Unchanged" xml:space="preserve">
+    <value>The same on the server and on the PC.</value>
+    <comment>Details of a file in a managed folder, status Unchanged with its baseline.</comment>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline" xml:space="preserve">
+    <value>Same size and time on the server and on the PC; the next download or upload saves its baseline.</value>
+    <comment>Details of a file in a managed folder, status Unchanged without a baseline (taken over).</comment>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline_OnNas" xml:space="preserve">
+    <value>Same size and time on the server and on the NAS; the next download or upload saves its baseline.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderFile_Unchanged_OnNas" xml:space="preserve">
+    <value>The same on the server and on the NAS.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderStatus_Deleted" xml:space="preserve">
+    <value>Deleted files</value>
+    <comment>Badge of a managed folder: only files deleted on one side.</comment>
+  </data>
+  <data name="FolderStatus_DownloadAndUpload" xml:space="preserve">
+    <value>Download and upload</value>
+    <comment>Badge of a managed folder: files to download and files to upload.</comment>
+  </data>
+  <data name="FolderStatus_ToDownload" xml:space="preserve">
+    <value>To download</value>
+    <comment>Badge of a managed folder: files new or changed on the server, or to compare.</comment>
+  </data>
+  <data name="FolderStatus_ToUpload" xml:space="preserve">
+    <value>To upload</value>
+    <comment>Badge of a managed folder: files new or changed on the PC.</comment>
+  </data>
+  <data name="FolderWindow_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Window Folder files, button; Esc does the same.</comment>
+  </data>
+  <data name="FolderWindow_ColumnPc" xml:space="preserve">
+    <value>On the PC</value>
+    <comment>Window Folder files, header of the column with the time and size on the PC.</comment>
+  </data>
+  <data name="FolderWindow_ColumnPc_OnNas" xml:space="preserve">
+    <value>On the NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderWindow_ColumnServer" xml:space="preserve">
+    <value>On the server</value>
+    <comment>Window Folder files, header of the column with the time and size on the server.</comment>
+  </data>
+  <data name="FolderWindow_Header" xml:space="preserve">
+    <value>Managed folder {0} of the group {1}</value>
+    <comment>Window Folder files, header. {0} = folder, {1} = group.</comment>
+  </data>
+  <data name="FolderWindow_NotChecked" xml:space="preserve">
+    <value>The server has not been checked yet – check the server (F5).</value>
+    <comment>Window Folder files and details of the managed folder in the main window before Check server.</comment>
+  </data>
+  <data name="FolderWindow_OnlyChanges" xml:space="preserve">
+    <value>Only files with changes</value>
+    <comment>Window Folder files, check box (on by default): hides the unchanged files.</comment>
+  </data>
+  <data name="FolderWindow_OpenOnPc" xml:space="preserve">
+    <value>Open folder on PC</value>
+    <comment>Window Folder files, button: Explorer with the selected file (if it is there); nothing is created.</comment>
+  </data>
+  <data name="FolderWindow_OpenOnPc_OnNas" xml:space="preserve">
+    <value>Open folder on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="FolderWindow_OpenOnServer" xml:space="preserve">
+    <value>Open folder on server</value>
+    <comment>Window Folder files, button: Explorer with the selected file (if it is there); nothing is created.</comment>
+  </data>
+  <data name="FolderWindow_Skipped" xml:space="preserve">
+    <value>Skipped: {0} – system, temporary and hidden files</value>
+    <comment>Window Folder files, next to the check box: what the folder leaves out. {0} = number.</comment>
+  </data>
+  <data name="FolderWindow_Title" xml:space="preserve">
+    <value>Files of the folder {0}</value>
+    <comment>Title of the window Folder files (ManagedFolderWindow). {0} = name of the managed folder.</comment>
+  </data>
+  <data name="Folder_Archive" xml:space="preserve">
+    <value>Archive</value>
+    <comment>Folder Archive on the PC and the NAS (older years in subfolders by year). Also the default name of the folder.</comment>
+  </data>
+  <data name="Folder_Backup" xml:space="preserve">
+    <value>Backup</value>
+    <comment>Folder Backup on the PC and the NAS (backups of the files of the newest year). Also the default name of the folder. Not the block Local backups of the main window.</comment>
+  </data>
+  <data name="Folder_Current" xml:space="preserve">
+    <value>Current</value>
+    <comment>Folder Current on the PC and the NAS (copy of the latest version from the server). Also the default name of the folder.</comment>
+  </data>
+  <data name="Folder_Files" xml:space="preserve">
+    <value>Files ({0})</value>
+    <comment>Windows of the download and the upload: the expandable list of the files of a managed folder. {0} = number of files.</comment>
+  </data>
+  <data name="Folder_MassChange" xml:space="preserve">
+    <value>{0} of {1} files have changed at once, so they are not checked. If you do not know why, leave them unchecked and open a few of them first: ransomware may have overwritten them.</value>
+    <comment>Orange text at a managed folder in the windows of the download and the upload. {0} = changed files, {1} = files StorageFerry knows on both sides.</comment>
+  </data>
+  <data name="Folder_NasMirror" xml:space="preserve">
+    <value>Mirror</value>
+    <comment>Settings, overview of the folders in the temporary mode: the row of the root folder on the NAS as a mirror, which is not used then.</comment>
+  </data>
+  <data name="Folder_Place_Nas" xml:space="preserve">
+    <value>NAS</value>
+    <comment>Place of folders: the NAS. The same in all languages.</comment>
+  </data>
+  <data name="Folder_Place_Pc" xml:space="preserve">
+    <value>PC</value>
+    <comment>Place of folders: this PC. The same in all languages.</comment>
+  </data>
+  <data name="Folder_Place_Server" xml:space="preserve">
+    <value>Server</value>
+    <comment>Place of folders: the company server. The same in all languages.</comment>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>Root folder</value>
+    <comment>Root folder of the group on the PC or on the NAS; the folders Current, Working, Backup and Archive lie in it.</comment>
+  </data>
+  <data name="Folder_ServerBackup" xml:space="preserve">
+    <value>Backup</value>
+    <comment>Folder Backup on the server (previous versions before each upload). Also the default name of the folder (docs/slozky.md).</comment>
+  </data>
+  <data name="Folder_ServerBackupOnServer" xml:space="preserve">
+    <value>Backup on the server</value>
+    <comment>Name of the folder Backup on the server in the errors of the folder names, so it is not mixed up with Backup on the PC and the NAS.</comment>
+  </data>
+  <data name="Folder_ServerMain" xml:space="preserve">
+    <value>Main folder</value>
+    <comment>Folder on the server where the managed files of the group lie (its root folder on the server).</comment>
+  </data>
+  <data name="Folder_State_Checking" xml:space="preserve">
+    <value>checking…</value>
+    <comment>State of a folder (badge): the answer has not come yet.</comment>
+  </data>
+  <data name="Folder_State_Exists" xml:space="preserve">
+    <value>exists</value>
+    <comment>State of a folder (badge): the folder is there.</comment>
+  </data>
+  <data name="Folder_State_Missing" xml:space="preserve">
+    <value>missing</value>
+    <comment>State of a folder (badge): the disk or the shared folder answered, the folder is not there.</comment>
+  </data>
+  <data name="Folder_State_NotSet" xml:space="preserve">
+    <value>not set</value>
+    <comment>State of a folder (badge): the root folder is empty or not a full path.</comment>
+  </data>
+  <data name="Folder_State_NotUsed" xml:space="preserve">
+    <value>not used</value>
+    <comment>State of a folder (badge): the NAS as a mirror in the temporary mode.</comment>
+  </data>
+  <data name="Folder_State_Unavailable" xml:space="preserve">
+    <value>unavailable</value>
+    <comment>State of a folder (badge): no answer within the time limit.</comment>
+  </data>
+  <data name="Folder_Working" xml:space="preserve">
+    <value>Working</value>
+    <comment>Folder Working on the PC and the NAS (the copy the user edits). Also the default name of the folder.</comment>
+  </data>
+  <data name="Language_Czech" xml:space="preserve">
+    <value>Čeština</value>
+    <comment>Settings, LanguageSection: name of the language in this language. Do not translate.</comment>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+    <comment>Settings, LanguageSection: name of the language in this language. Do not translate.</comment>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Deutsch</value>
+    <comment>Settings, LanguageSection: name of the language in this language. Do not translate.</comment>
+  </data>
+  <data name="Lock_App_LibreOffice" xml:space="preserve">
+    <value>LibreOffice</value>
+    <comment>Name of the program that left a lock file. Do not translate.</comment>
+  </data>
+  <data name="Lock_App_MicrosoftOffice" xml:space="preserve">
+    <value>Microsoft Office</value>
+    <comment>Name of the program that left a lock file. Do not translate.</comment>
+  </data>
+  <data name="Lock_ByUser" xml:space="preserve">
+    <value>{0} ({1}), since {2}</value>
+    <comment>Part of a sentence in Details: who has the file open, when the computer is not known (Microsoft Office). {0} = user, {1} = program, {2} = date and time. No full stop.</comment>
+  </data>
+  <data name="Lock_ByUserOnComputer" xml:space="preserve">
+    <value>{0} on the computer {1} ({2}), since {3}</value>
+    <comment>Part of a sentence in Details: who has the file open (LibreOffice). {0} = user, {1} = name of the computer, {2} = program, {3} = date and time. No full stop.</comment>
+  </data>
+  <data name="Lock_LeftAfterCrash" xml:space="preserve">
+    <value>{0} is not running on this computer, so the lock was probably left behind by a crash. If nobody has the file open, delete the lock file {1}.</value>
+    <comment>Details: a lock of this computer while its program does not run here. {0} = program, {1} = name of the lock file (.~lock.name#). The application never deletes it.</comment>
+  </data>
+  <data name="Lock_Old" xml:space="preserve">
+    <value>The lock is older than a day; if nobody has the file open, it was left behind by a crash – then delete the lock file {0}.</value>
+    <comment>Details: a lock older than a day (another computer, or Microsoft Office). {0} = name of the lock file. The application never deletes it.</comment>
+  </data>
+  <data name="Lock_OnThisComputer" xml:space="preserve">
+    <value>on this computer ({0}), since {1}</value>
+    <comment>Part of a sentence in Details: the file is open on this computer. {0} = program, {1} = date and time. Starts with a small letter, no full stop.</comment>
+  </data>
+  <data name="Lock_UnknownUser" xml:space="preserve">
+    <value>unknown user</value>
+    <comment>Instead of the user in the description of a lock that cannot be read.</comment>
+  </data>
+  <data name="Log_AppStarted" xml:space="preserve">
+    <value>Application started: {0}.</value>
+    <comment>Log, first entry of every start. {0} = version of the application, e.g. Version 0.1.0 (1a2b3c4).</comment>
+  </data>
+  <data name="Log_BackupAlreadyThere" xml:space="preserve">
+    <value>{0}: a backup with the same content is already there, no new copy: {1}</value>
+    <comment>Log when the same backup exists. {0} = name of the file, {1} = full path of the backup.</comment>
+  </data>
+  <data name="Log_CheckFailed" xml:space="preserve">
+    <value>{0}: the check failed – {1}</value>
+    <comment>Log of the check. {0} = name of the file, {1} = technical reason.</comment>
+  </data>
+  <data name="Log_CheckServerDone" xml:space="preserve">
+    <value>Server check: {0}.</value>
+    <comment>Log after Check server. {0} = the statuses with their numbers (Log_CheckSummaryItem, separated by commas).</comment>
+  </data>
+  <data name="Log_CheckSummaryItem" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>One status in the summary of the check. {0} = the status, {1} = number of files. The same in all languages.</comment>
+  </data>
+  <data name="Log_CurrentBackedUp" xml:space="preserve">
+    <value>{0}: the copy in the folder {1} differed from the downloaded version and was saved as “{2}” in {3}.</value>
+    <comment>Log of a backup of the copy in Current. {0} = name of the file, {1} = name of the folder Current, {2} = name of the backup, {3} = folder of the backup.</comment>
+  </data>
+  <data name="Log_CurrentNotUpdated" xml:space="preserve">
+    <value>{0}: the copy in the folder {1} was not updated – {2}</value>
+    <comment>Warning after the upload. {0} = name, {1} = name of the folder Current, {2} = reason.</comment>
+  </data>
+  <data name="Log_CurrentUpdated" xml:space="preserve">
+    <value>{0}: the uploaded version is in {1}.</value>
+    <comment>Log after the upload: Current has the uploaded version. {0} = name, {1} = path in Current.</comment>
+  </data>
+  <data name="Log_DownloadDone" xml:space="preserve">
+    <value>Download from company: {0}.</value>
+    <comment>Summary of the download. {0} = done 3, skipped 1 … (Log_Summary_*).</comment>
+  </data>
+  <data name="Log_Download_Cancelled" xml:space="preserve">
+    <value>The download was cancelled – nothing was written.</value>
+    <comment>Log when the window of the download is cancelled.</comment>
+  </data>
+  <data name="Log_Download_CurrentAlreadyNew" xml:space="preserve">
+    <value>{0}: the copy in the folder {1} already has the version from the server.</value>
+    <comment>Log after a failed download when Current was already replaced. {0} = name, {1} = name of the folder Current.</comment>
+  </data>
+  <data name="Log_Download_Failed" xml:space="preserve">
+    <value>{0}: the download failed – {1}. The working copy stayed as it was.</value>
+    <comment>Log of an error during the download. {0} = name, {1} = error.</comment>
+  </data>
+  <data name="Log_Download_Kept" xml:space="preserve">
+    <value>{0}: the working copy with changes was kept, not downloaded.</value>
+    <comment>Log when the user answered No to the question about overwriting. {0} = name.</comment>
+  </data>
+  <data name="Log_Download_NoAnswer" xml:space="preserve">
+    <value>{0}: not downloaded (files: {1}) – {2}</value>
+    <comment>Log of the managed folders left out because the server or the working folders do not answer, one line for the whole download. {0} = names of the folders, {1} = number of files, {2} = what does not answer.</comment>
+  </data>
+  <data name="Log_Download_ServerLocked" xml:space="preserve">
+    <value>{0}: the file on the server is open – {1}; the last saved version was downloaded.</value>
+    <comment>Log of a download of a file a colleague has open. {0} = name, {1} = who, where and since when.</comment>
+  </data>
+  <data name="Log_Download_Skipped" xml:space="preserve">
+    <value>{0}: not downloaded – {1}</value>
+    <comment>Log of a skipped file. {0} = name, {1} = reason.</comment>
+  </data>
+  <data name="Log_Downloaded" xml:space="preserve">
+    <value>Downloaded: {0} → {1} and {2}</value>
+    <comment>Log of a downloaded file. {0} = name, {1} = path in Current, {2} = path in Working.</comment>
+  </data>
+  <data name="Log_FilesAndFoldersLoaded" xml:space="preserve">
+    <value>Files loaded: {0}, managed folders: {1}. Check the server with Check server (F5).</value>
+    <comment>Log after the start when managed folders are set up. {0} = number of active files, {1} = number of managed folders.</comment>
+  </data>
+  <data name="Log_FilesLoaded" xml:space="preserve">
+    <value>Files loaded: {0}. Check the server with Check server (F5).</value>
+    <comment>Log after the start. {0} = number of active managed files.</comment>
+  </data>
+  <data name="Log_FolderBaselines" xml:space="preserve">
+    <value>{0}: same content on both sides, baseline saved: {1}</value>
+    <comment>Log. {0} = managed folder, {1} = number of files that only got their baseline.</comment>
+  </data>
+  <data name="Log_FolderCreated" xml:space="preserve">
+    <value>Folder created: {0}</value>
+    <comment>Log of every folder the download or the upload created. {0} = full path.</comment>
+  </data>
+  <data name="Log_FolderCreatedOnPc" xml:space="preserve">
+    <value>{0}: folders created on the PC: {1}</value>
+    <comment>Log. {0} = managed folder, {1} = paths of the created subfolders (at most 10, then Log_Unmanaged_More).</comment>
+  </data>
+  <data name="Log_FolderCreatedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: folders created on the NAS: {1}</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Log_FolderDeletedOnPc" xml:space="preserve">
+    <value>{0}: deleted on the PC: {1} – the files on the server stay (Folder files…).</value>
+    <comment>Log. {0} = managed folder, {1} = number of files deleted on the PC and not returned. The text in brackets is Main_FolderFiles.</comment>
+  </data>
+  <data name="Log_FolderDeletedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: deleted on the NAS: {1} – the files on the server stay (Folder files…).</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Log_FolderDeletedOnServer" xml:space="preserve">
+    <value>{0}: deleted on the server: {1} – the copies on the PC stay (Folder files…).</value>
+    <comment>Log. {0} = managed folder, {1} = number of files deleted on the server. The text in brackets is Main_FolderFiles.</comment>
+  </data>
+  <data name="Log_FolderDeletedOnServer_OnNas" xml:space="preserve">
+    <value>{0}: deleted on the server: {1} – the copies on the NAS stay (Folder files…).</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Log_FolderDownloaded" xml:space="preserve">
+    <value>{0}: downloaded – {1} → {2}</value>
+    <comment>Log, summary of a managed folder after the download. {0} = folder, {1} = Log_Part_* joined by commas, {2} = the folder on the PC.</comment>
+  </data>
+  <data name="Log_FolderFileDownloaded" xml:space="preserve">
+    <value>{0}: downloaded {1} → {2}</value>
+    <comment>Only in log.txt, one line per file. {0} = managed folder, {1} = path of the file in the folder, {2} = full path on the PC.</comment>
+  </data>
+  <data name="Log_FolderFileUploaded" xml:space="preserve">
+    <value>{0}: uploaded {1} → {2} ({3})</value>
+    <comment>Only in log.txt, one line per file. {0} = managed folder, {1} = path of the file in the folder, {2} = full path on the server, {3} = Log_FolderFile_New or Log_FolderFile_Overwritten.</comment>
+  </data>
+  <data name="Log_FolderFile_New" xml:space="preserve">
+    <value>new</value>
+    <comment>Part of Log_FolderFileUploaded: the file was created on the server.</comment>
+  </data>
+  <data name="Log_FolderFile_Overwritten" xml:space="preserve">
+    <value>overwritten without a backup</value>
+    <comment>Part of Log_FolderFileUploaded: the file on the server was overwritten.</comment>
+  </data>
+  <data name="Log_FolderInvalidNames" xml:space="preserve">
+    <value>{0}: items with an invalid name are skipped ({1}): {2}.</value>
+    <comment>Warning of the check: files and folders in a managed folder whose name is not valid in Windows, e.g. with .. or a separator in it; the same list only once per run. {0} = folder, {1} = number, {2} = their full paths.</comment>
+  </data>
+  <data name="Log_FolderIsLink" xml:space="preserve">
+    <value>{0}: the folder {1} is a link and may lead elsewhere – StorageFerry does not write there.</value>
+    <comment>{0} = folder group or managed folder, {1} = full path of the folder in whose place is a link</comment>
+  </data>
+  <data name="Log_FolderLinkSkipped" xml:space="preserve">
+    <value>{0}: the link {1} is skipped – StorageFerry does not follow links.</value>
+    <comment>Log, once per run for each link in a managed folder. {0} = folder, {1} = full path of the link.</comment>
+  </data>
+  <data name="Log_FolderMassChange" xml:space="preserve">
+    <value>{0}: mass change ({1}) – {2} of {3} files have changed since the last download or upload. Before you transfer them, find out why (README).</value>
+    <comment>Warning in the log after a check. {0} = managed folder, {1} = where: Server, PC or NAS, {2} = changed files, {3} = files StorageFerry knows on both sides.</comment>
+  </data>
+  <data name="Log_FolderMore" xml:space="preserve">
+    <value>{0}: … and {1} more (all in log.txt)</value>
+    <comment>Log after the first 10 problems of a managed folder. {0} = folder, {1} = number of the other problems.</comment>
+  </data>
+  <data name="Log_FolderNotDownloaded" xml:space="preserve">
+    <value>{0}: not downloaded – {1}: {2}</value>
+    <comment>Log. {0} = managed folder, {1} = path of the file in the folder, {2} = reason.</comment>
+  </data>
+  <data name="Log_FolderNotTransferred" xml:space="preserve">
+    <value>{0}: programs, scripts, shortcuts, disk images and names with an invisible character are not transferred ({1}): {2}.</value>
+    <comment>Warning of the check and of the sync to the NAS: files of a managed folder that StorageFerry never transfers; the same list only once per run, after Sync now always. {0} = folder, {1} = number, {2} = their paths in the folder.</comment>
+  </data>
+  <data name="Log_FolderNotUploaded" xml:space="preserve">
+    <value>{0}: not uploaded – {1}: {2}</value>
+    <comment>Log. {0} = managed folder, {1} = path of the file in the folder, {2} = reason.</comment>
+  </data>
+  <data name="Log_FolderPathChanged" xml:space="preserve">
+    <value>{0}: the folder moved in the settings – the baselines of its files were discarded; the next check compares the files anew.</value>
+    <comment>Log, after saving settings that change the path of a managed folder on the server or the PC. {0} = name of the folder.</comment>
+  </data>
+  <data name="Log_FolderUnavailable" xml:space="preserve">
+    <value>The folder does not answer within {1} s: {0}</value>
+    <comment>Log of Open both folders. {0} = full path of the folder, {1} = seconds of the time limit.</comment>
+  </data>
+  <data name="Log_FolderUploaded" xml:space="preserve">
+    <value>{0}: uploaded – {1} → {2}</value>
+    <comment>Log, summary of a managed folder after the upload. {0} = folder, {1} = Log_Part_* joined by commas, {2} = the folder on the server.</comment>
+  </data>
+  <data name="Log_InternetMarkLost" xml:space="preserve">
+    <value>{0}: the mark “file from the internet” cannot be saved there ({1}); the copies are without it.</value>
+    <comment>Only in log.txt, once per folder and operation: the target of the copies cannot keep the mark of Windows Zone.Identifier (FAT, exFAT, some NAS). {0} = folder, {1} = reason</comment>
+  </data>
+  <data name="Log_InternetMarkNotRead" xml:space="preserve">
+    <value>{0}: the mark “file from the internet” cannot be read there ({1}); the copies are without it.</value>
+    <comment>Only in log.txt, once per drive or server and operation: reading the mark of Windows Zone.Identifier failed although the file itself can be read. {0} = drive or shared folder, {1} = reason</comment>
+  </data>
+  <data name="Log_MassChangeNotConfirmed" xml:space="preserve">
+    <value>{0}: changed files were left out ({1}) – the overwriting was not confirmed.</value>
+    <comment>Log of a download or an upload after the answer No to the question about a mass change. {0} = managed folder, {1} = files that were left out.</comment>
+  </data>
+  <data name="Log_MovedToArchive" xml:space="preserve">
+    <value>Moved to the archive: {0} → {1}</value>
+    <comment>Log of the yearly move from Backup to Archive. {0} = old path, {1} = new path.</comment>
+  </data>
+  <data name="Log_NasAutoSyncDone" xml:space="preserve">
+    <value>Automatic sync to the NAS: {0}.</value>
+    <comment>{0} = summary, e.g. "done 5, skipped 2"</comment>
+  </data>
+  <data name="Log_NasCopied" xml:space="preserve">
+    <value>{0}: copied to the NAS – {1} → {2}</value>
+    <comment>{0} = file or managed folder, {1} = what was copied (Working, Current, backups: 1), {2} = folder on the NAS</comment>
+  </data>
+  <data name="Log_NasCopyKept_Changed" xml:space="preserve">
+    <value>{0}: the copy in the folder {1} on the NAS was changed by something else (saved {2}); before being overwritten, it was saved as {3}</value>
+    <comment>{0} = file, {1} = folder (Working, Current), {2} = date and time of the save on the NAS, {3} = path of the backup on the NAS</comment>
+  </data>
+  <data name="Log_NasCopyKept_Unknown" xml:space="preserve">
+    <value>{0}: the copy in the folder {1} on the NAS was different and had not been synced yet (saved {2}); before being overwritten, it was saved as {3}</value>
+    <comment>{0} = file, {1} = folder (Working, Current), {2} = date and time of the save on the NAS, {3} = path of the backup on the NAS</comment>
+  </data>
+  <data name="Log_NasFolderFileCopied" xml:space="preserve">
+    <value>{0}: copied to the NAS {1} → {2} ({3})</value>
+    <comment>Only in log.txt; {0} = managed folder, {1} = file, {2} = path on the NAS, {3} = new or overwritten without a backup</comment>
+  </data>
+  <data name="Log_NasMassChange" xml:space="preserve">
+    <value>{0}: nothing was copied to the NAS – {1} of {2} files have changed on the PC since the last sync. If you know why, use Sync now and confirm it.</value>
+    <comment>Warning in the log: a synchronization left a managed folder out as a whole. {0} = managed folder, {1} = files whose copies on the NAS would be overwritten, {2} = files StorageFerry knows on both sides.</comment>
+  </data>
+  <data name="Log_NasMissingOnPc" xml:space="preserve">
+    <value>Missing on the PC, the copies on the NAS stay: {0}</value>
+    <comment>{0} = names of files and managed folders</comment>
+  </data>
+  <data name="Log_NasNotCopied" xml:space="preserve">
+    <value>{0}: not copied to the NAS ({1}) – {2}</value>
+    <comment>{0} = file, managed folder or group, {1} = folder or file in it, {2} = reason</comment>
+  </data>
+  <data name="Log_NasOnlyOnNas" xml:space="preserve">
+    <value>{0}: only on the NAS, not on the PC: {1} – {2}</value>
+    <comment>{0} = managed folder, {1} = number of files, {2} = their names</comment>
+  </data>
+  <data name="Log_NasParentMissing" xml:space="preserve">
+    <value>{0}: the folder {1} does not exist, so the root folder on the NAS was not created – check it in Settings.</value>
+    <comment>{0} = group, {1} = folder above the root folder on the NAS</comment>
+  </data>
+  <data name="Log_NasPart_Backups" xml:space="preserve">
+    <value>backups: {0}</value>
+    <comment>{0} = number of backups</comment>
+  </data>
+  <data name="Log_NasStoppedAnswering" xml:space="preserve">
+    <value>The NAS ({0}) stopped answering; the next sync copies the rest.</value>
+    <comment>{0} = root on the NAS</comment>
+  </data>
+  <data name="Log_NasSyncDone" xml:space="preserve">
+    <value>Sync to the NAS: {0}.</value>
+    <comment>{0} = summary, e.g. "done 5, skipped 2"</comment>
+  </data>
+  <data name="Log_NasUnavailable" xml:space="preserve">
+    <value>The NAS ({0}) does not answer within {1} s; the next sync copies what is missing.</value>
+    <comment>{0} = root on the NAS, {1} = seconds</comment>
+  </data>
+  <data name="Log_NasUpToDate" xml:space="preserve">
+    <value>Sync to the NAS: everything is the same as on the PC.</value>
+    <comment>After Sync now when there was nothing to copy</comment>
+  </data>
+  <data name="Log_NasWatchFailed" xml:space="preserve">
+    <value>Saves in {0} cannot be watched ({1}) – the automatic sync will not start after a save; use Sync now.</value>
+    <comment>{0} = folder on the PC, {1} = error</comment>
+  </data>
+  <data name="Log_NoFiles" xml:space="preserve">
+    <value>No files set up yet – add them in Settings.</value>
+    <comment>Log after the start when no active file is set up.</comment>
+  </data>
+  <data name="Log_NotMovedToArchive" xml:space="preserve">
+    <value>Not moved to the archive, it moves next time: {0} – {1}</value>
+    <comment>Warning of the yearly move: the item is open. {0} = path, {1} = error of Windows.</comment>
+  </data>
+  <data name="Log_OperationNotStarted" xml:space="preserve">
+    <value>{0} The operation did not start – nothing was written.</value>
+    <comment>Error when the working folders fail the check before the first write (docs/rozbor_m3.md, 10.1). {0} = the error of the settings.</comment>
+  </data>
+  <data name="Log_OperationRunning" xml:space="preserve">
+    <value>Another operation is running – try again in a moment.</value>
+    <comment>Log when an operation is started while another one runs (only one at a time).</comment>
+  </data>
+  <data name="Log_Part_Changed" xml:space="preserve">
+    <value>changed: {0}</value>
+    <comment>Part of Log_FolderDownloaded. {0} = number of changed files.</comment>
+  </data>
+  <data name="Log_Part_New" xml:space="preserve">
+    <value>new: {0}</value>
+    <comment>Part of Log_FolderDownloaded and Log_FolderUploaded. {0} = number of new files.</comment>
+  </data>
+  <data name="Log_Part_Overwritten" xml:space="preserve">
+    <value>overwritten without a backup: {0}</value>
+    <comment>Part of Log_FolderUploaded. {0} = number of files overwritten on the server.</comment>
+  </data>
+  <data name="Log_Part_Returned" xml:space="preserve">
+    <value>returned: {0}</value>
+    <comment>Part of Log_FolderDownloaded and Log_FolderUploaded. {0} = number of deleted files copied back.</comment>
+  </data>
+  <data name="Log_PathChanged" xml:space="preserve">
+    <value>{0}: the path has changed – download the file again.</value>
+    <comment>Log after saving the settings: the path of the file on the server or in the folder Working on the PC changed (main folder, root folder on the PC, name of the file or of the folder Working), so the baseline of the file was dropped. {0} = name of the file.</comment>
+  </data>
+  <data name="Log_ServerBackupSaved" xml:space="preserve">
+    <value>{0}: the previous version was saved on the server as “{1}” in {2}.</value>
+    <comment>Log of the backup of the previous version on the server before the upload. {0} = name of the file, {1} = name of the backup, {2} = folder Backup on the server.</comment>
+  </data>
+  <data name="Log_ServerUnavailable" xml:space="preserve">
+    <value>The server {0} does not answer within {1} s – is the VPN connected?</value>
+    <comment>Log of the check, once per shared folder of the server that does not answer. {0} = \\server\share\ or the drive, {1} = seconds of the time limit.</comment>
+  </data>
+  <data name="Log_ServerVersionBackedUp" xml:space="preserve">
+    <value>{0}: the version from the server was saved as “{1}” in {2}.</value>
+    <comment>Log of the backup of the downloaded version. {0} = name of the file, {1} = name of the backup, {2} = folder of the backup.</comment>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>The settings contain errors. Until you correct them in Settings and save, nothing is downloaded, uploaded or synchronized.</value>
+    <comment>Log after the start, after the errors of the settings (Settings_Error_…): settings.json was damaged or edited by hand.</comment>
+  </data>
+  <data name="Log_SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+    <comment>Log after the settings were saved.</comment>
+  </data>
+  <data name="Log_StateSaveFailed" xml:space="preserve">
+    <value>The state of the files could not be saved: {0}</value>
+    <comment>Log: state.json could not be written. {0} = technical reason (in English).</comment>
+  </data>
+  <data name="Log_Summary_Done" xml:space="preserve">
+    <value>done {0}</value>
+    <comment>Part of the summary of an operation. {0} = number of files.</comment>
+  </data>
+  <data name="Log_Summary_Failed" xml:space="preserve">
+    <value>errors {0}</value>
+    <comment>Part of the summary of an operation. {0} = number of files.</comment>
+  </data>
+  <data name="Log_Summary_Skipped" xml:space="preserve">
+    <value>skipped {0}</value>
+    <comment>Part of the summary of an operation. {0} = number of files.</comment>
+  </data>
+  <data name="Log_TempLeftover" xml:space="preserve">
+    <value>Temporary files of {2} were left in {0} after an interrupted operation: {1}. Their content is incomplete or unused – you can delete them.</value>
+    <comment>Warning once per run about old temporary files of the application. {0} = folder, {1} = names, {2} = StorageFerry.</comment>
+  </data>
+  <data name="Log_TempNotDeleted" xml:space="preserve">
+    <value>The temporary file could not be deleted – you can delete it: {0}</value>
+    <comment>Warning when a temporary file of the application could not be deleted after an error. {0} = full path.</comment>
+  </data>
+  <data name="Log_UnexpectedError" xml:space="preserve">
+    <value>Unexpected error: {0}</value>
+    <comment>Log: an operation stopped with an unexpected error. {0} = technical reason (in English).</comment>
+  </data>
+  <data name="Log_Unmanaged" xml:space="preserve">
+    <value>{0}, folder {1}: unmanaged files ({2}): {3}.</value>
+    <comment>Log of the check: files in Current or Working that belong to no managed file; the same list only once per run. {0} = group, {1} = folder, {2} = number, {3} = names.</comment>
+  </data>
+  <data name="Log_Unmanaged_More" xml:space="preserve">
+    <value>and {0} more</value>
+    <comment>After the first ten names in Log_Unmanaged. {0} = number of the other files.</comment>
+  </data>
+  <data name="Log_UpdateAvailable" xml:space="preserve">
+    <value>Version {0} is available. Install it with Update to {0}… at the bottom right.</value>
+    <comment>Log, and the result of Check now in the window Settings. {0} = new version; the button is Main_Update.</comment>
+  </data>
+  <data name="Log_UpdateCheckFailed" xml:space="preserve">
+    <value>It could not be found out whether there is a new version: {0}</value>
+    <comment>Log, and the result of Check now in the window Settings. {0} = reason.</comment>
+  </data>
+  <data name="Log_UpdateFailed" xml:space="preserve">
+    <value>Version {0} was not installed: {1}</value>
+    <comment>Log after Update to …. {0} = new version, {1} = reason.</comment>
+  </data>
+  <data name="Log_UpdateNotInstalled" xml:space="preserve">
+    <value>Version {0} was not installed, version {1} is still running. Another program probably had a file of the application open. Try it again; the details are in {2}.</value>
+    <comment>Log at the start after an update that did not happen. {0} = new version, {1} = version that runs, {2} = path of the log of the installer.</comment>
+  </data>
+  <data name="Log_Updated" xml:space="preserve">
+    <value>Updated from {0} to {1}.</value>
+    <comment>Log at the first start of the new version. {0} = previous version, {1} = version that runs.</comment>
+  </data>
+  <data name="Log_UploadDone" xml:space="preserve">
+    <value>Upload to company: {0}.</value>
+    <comment>Summary of the upload. {0} = done 1, skipped 1 … (Log_Summary_*).</comment>
+  </data>
+  <data name="Log_Upload_Cancelled" xml:space="preserve">
+    <value>The upload was cancelled – nothing was written to the server.</value>
+    <comment>Log when the window of the upload is cancelled.</comment>
+  </data>
+  <data name="Log_Upload_Failed" xml:space="preserve">
+    <value>{0}: the upload failed – {1}. The file on the server stayed unchanged.</value>
+    <comment>Log of an error during the upload before the rename. {0} = name, {1} = error.</comment>
+  </data>
+  <data name="Log_Upload_HashMismatch" xml:space="preserve">
+    <value>{0}: the check of the copy on the server does not match – the upload was cancelled, the file on the server stayed unchanged.</value>
+    <comment>Log when the SHA-256 of the temporary file on the server does not match. {0} = name.</comment>
+  </data>
+  <data name="Log_Upload_NoAnswer" xml:space="preserve">
+    <value>{0}: not uploaded (files: {1}) – {2}</value>
+    <comment>Log of the managed folders left out because the server or the working folders do not answer, one line for the whole upload. {0} = names of the folders, {1} = number of files, {2} = what does not answer.</comment>
+  </data>
+  <data name="Log_Upload_Skipped" xml:space="preserve">
+    <value>{0}: not uploaded – {1}</value>
+    <comment>Log of a file not uploaded after the check right before the write. {0} = name, {1} = reason.</comment>
+  </data>
+  <data name="Log_Upload_StateNotSaved" xml:space="preserve">
+    <value>{0}: the file is uploaded, but its baseline could not be saved ({1}). Check the server (F5).</value>
+    <comment>Log after the rename when the baseline could not be recorded. {0} = name, {1} = error.</comment>
+  </data>
+  <data name="Log_Uploaded" xml:space="preserve">
+    <value>Uploaded: {0} → {1}</value>
+    <comment>Log of an uploaded file. {0} = name, {1} = path on the server.</comment>
+  </data>
+  <data name="Log_UploadedNew" xml:space="preserve">
+    <value>Uploaded as a new file: {0} → {1}</value>
+    <comment>Log of a file created on the server. {0} = name, {1} = path on the server.</comment>
+  </data>
+  <data name="Log_WorkingBackedUp" xml:space="preserve">
+    <value>{0}: the working copy was saved as “{1}” in {2}.</value>
+    <comment>Log of a backup. {0} = name of the file, {1} = name of the backup, {2} = folder of the backup.</comment>
+  </data>
+  <data name="Main_AvailableFromMilestone" xml:space="preserve">
+    <value>Available from milestone {0}.</value>
+    <comment>Main window, tooltip of an inactive button whose function comes in a later milestone of the development (temporary). {0} = milestone, e.g. M1.</comment>
+  </data>
+  <data name="Main_Backup" xml:space="preserve">
+    <value>Back up</value>
+    <comment>Main window, BackupButton in BackupSection.</comment>
+  </data>
+  <data name="Main_BackupSection" xml:space="preserve">
+    <value>Local backups</value>
+    <comment>Main window, header of BackupSection (local backups of other files, M6). Not the folder Backup of the groups.</comment>
+  </data>
+  <data name="Main_BackupSection_Inactive" xml:space="preserve">
+    <value>Not active yet – local backups of other files will be added later.</value>
+    <comment>Main window, text in BackupSection while the local backups do not work yet.</comment>
+  </data>
+  <data name="Main_Busy_CheckingLocal" xml:space="preserve">
+    <value>Checking the working folders… {0} of {1}</value>
+    <comment>Progress in the bottom bar during the check after the start. {0} = number of the file, {1} = all files.</comment>
+  </data>
+  <data name="Main_Busy_CheckingServer" xml:space="preserve">
+    <value>Checking the server… {0} of {1}</value>
+    <comment>Progress in the bottom bar during Check server. {0} = number of the file, {1} = all files.</comment>
+  </data>
+  <data name="Main_Busy_CheckingUpdate" xml:space="preserve">
+    <value>Looking for a new version…</value>
+    <comment>Bottom bar after Update to …, and next to Check now in the window Settings.</comment>
+  </data>
+  <data name="Main_Busy_ComparingNas" xml:space="preserve">
+    <value>Comparing with the NAS… {0} of {1}</value>
+    <comment>Progress in the bottom bar during the synchronization PC → NAS, before anything is written. {0} = number of the managed file or folder, {1} = all of them.</comment>
+  </data>
+  <data name="Main_Busy_Downloading" xml:space="preserve">
+    <value>Downloading… {0} of {1}</value>
+    <comment>Progress in the bottom bar during the download. {0} = number of the file, {1} = number of the chosen files.</comment>
+  </data>
+  <data name="Main_Busy_DownloadingUpdate" xml:space="preserve">
+    <value>Downloading version {0}… {1} of {2} MB</value>
+    <comment>Bottom bar. {0} = version, {1} = downloaded MB, {2} = all MB.</comment>
+  </data>
+  <data name="Main_Busy_FinalCheck" xml:space="preserve">
+    <value>Checking right before writing…</value>
+    <comment>Progress in the bottom bar while the upload waits for the check right before the write to the server (docs/rozbor_m3.md, 5.2).</comment>
+  </data>
+  <data name="Main_Busy_PreparingDownload" xml:space="preserve">
+    <value>Preparing the download… {0} of {1}</value>
+    <comment>Progress in the bottom bar while the download reads the server and the working folders. {0} = number of the file, {1} = number of files.</comment>
+  </data>
+  <data name="Main_Busy_PreparingUpload" xml:space="preserve">
+    <value>Preparing the upload… {0} of {1}</value>
+    <comment>Progress in the bottom bar while the upload reads the server and the working folders. {0} = number of the file, {1} = number of files.</comment>
+  </data>
+  <data name="Main_Busy_SavingSettings" xml:space="preserve">
+    <value>Saving settings…</value>
+    <comment>Main window, BottomBar: text next to the progress bar while the settings are saved.</comment>
+  </data>
+  <data name="Main_Busy_SyncingNas" xml:space="preserve">
+    <value>Syncing to the NAS… {0} of {1}</value>
+    <comment>Progress in the bottom bar while the managed files and backups are copied to the NAS. {0} = number of the copy, {1} = all copies.</comment>
+  </data>
+  <data name="Main_Busy_Uploading" xml:space="preserve">
+    <value>Uploading… {0} of {1}</value>
+    <comment>Progress in the bottom bar during the upload. {0} = number of the file, {1} = number of the checked files.</comment>
+  </data>
+  <data name="Main_Busy_WaitingForFile" xml:space="preserve">
+    <value>Waiting for {0}, another program is using it…</value>
+    <comment>Progress in the bottom bar at the start while settings.json or state.json cannot be opened. {0} = name of the file.</comment>
+  </data>
+  <data name="Main_CheckServer" xml:space="preserve">
+    <value>Check server</value>
+    <comment>Main window, CheckServerButton in ServerToolbar.</comment>
+  </data>
+  <data name="Main_CheckServer_ToolTip" xml:space="preserve">
+    <value>Compares every file on the server with its working copy and finds out who has it open (F5). Nothing is changed.</value>
+    <comment>Tooltip of the button Check server.</comment>
+  </data>
+  <data name="Main_CloseDuringOperation" xml:space="preserve">
+    <value>An operation with files is running. Close {0} anyway? The operation will be interrupted.</value>
+    <comment>Question when the main window is closed while an operation runs. {0} = name of the application.</comment>
+  </data>
+  <data name="Main_Download" xml:space="preserve">
+    <value>Download from company</value>
+    <comment>Main window, DownloadButton in ServerToolbar.</comment>
+  </data>
+  <data name="Main_Download_ToolTip" xml:space="preserve">
+    <value>Downloads the files you check from the company server to the folders {0} and {1}; the version from the server is also saved to the folder {2}. A window to choose the files opens first.</value>
+    <comment>Tooltip of the button Download from company. {0} = name of the folder Current, {1} = of the folder Working, {2} = of the folder Backup (from the settings).</comment>
+  </data>
+  <data name="Main_DownloadingFolder" xml:space="preserve">
+    <value>Downloading… {0} {1} of {2}</value>
+    <comment>Bottom bar during the download of a managed folder. {0} = folder, {1} = number of the file in the operation, {2} = all files of the operation.</comment>
+  </data>
+  <data name="Main_EmptyHint" xml:space="preserve">
+    <value>No files set up yet. In Settings (button at the bottom left), create a folder group with its folders on the server, on the PC and on the NAS and add the files to it.</value>
+    <comment>Main window, EmptyHint in ServerSection, shown while no files are set up.</comment>
+  </data>
+  <data name="Main_FileFolders_Header" xml:space="preserve">
+    <value>{0} in the group {1}</value>
+    <comment>Main window, first line of the tooltip of a row of FilesGrid. {0} = name of the file with its extension, {1} = name of the group.</comment>
+  </data>
+  <data name="Main_FileFolders_NasNotSet" xml:space="preserve">
+    <value>NAS: the group has no root folder on the NAS.</value>
+    <comment>Main window, tooltip of a row of FilesGrid instead of the folders on the NAS.</comment>
+  </data>
+  <data name="Main_FilesGrid_Details" xml:space="preserve">
+    <value>Details</value>
+    <comment>Main window, header of a column of FilesGrid: what the status of the file means.</comment>
+  </data>
+  <data name="Main_FilesGrid_File" xml:space="preserve">
+    <value>File</value>
+    <comment>Main window, header of a column of FilesGrid: name of the file.</comment>
+  </data>
+  <data name="Main_FilesGrid_Group" xml:space="preserve">
+    <value>Group</value>
+    <comment>Main window, header of a column of FilesGrid: the folder group of the file.</comment>
+  </data>
+  <data name="Main_FilesGrid_LastSync" xml:space="preserve">
+    <value>Last sync</value>
+    <comment>Main window, header of a column of FilesGrid: time of the last download or upload.</comment>
+  </data>
+  <data name="Main_FilesGrid_Status" xml:space="preserve">
+    <value>Status</value>
+    <comment>Main window, header of a column of FilesGrid: colored badge with the status of the file.</comment>
+  </data>
+  <data name="Main_FilesGrid_Versions" xml:space="preserve">
+    <value>Version PC / company</value>
+    <comment>Main window, header of a column of FilesGrid: version of the document (property Subject) on the PC and on the company server.</comment>
+  </data>
+  <data name="Main_FilesGrid_Versions_OnNas" xml:space="preserve">
+    <value>Version NAS / company</value>
+    <comment>Main window, header of the column of versions of FilesGrid in the temporary mode (instead of Main_FilesGrid_Versions): version of the document on the NAS and on the company server.</comment>
+  </data>
+  <data name="Main_FinalCheckFolder" xml:space="preserve">
+    <value>Checking right before writing… {0} {1} of {2}</value>
+    <comment>Bottom bar during the check right before the write of a file of a managed folder to the server. {0} = folder, {1} = number of the file, {2} = all files of the operation.</comment>
+  </data>
+  <data name="Main_FolderFiles" xml:space="preserve">
+    <value>Folder files…</value>
+    <comment>Main window, FolderFilesButton in ServerToolbar: opens the window Folder files of the managed folder selected in the list.</comment>
+  </data>
+  <data name="Main_FolderFiles_ToolTip" xml:space="preserve">
+    <value>Shows all files of the managed folder selected in the list with their status (also a double-click on the row). Nothing is changed.</value>
+    <comment>Tooltip of FolderFilesButton (also when it is inactive because no managed folder is selected).</comment>
+  </data>
+  <data name="Main_FolderRow_ToolTip" xml:space="preserve">
+    <value>Managed folder {0} in the group {1}</value>
+    <comment>First line of the tooltip of the row of a managed folder in FilesGrid; the folders with their paths follow. {0} = folder, {1} = group.</comment>
+  </data>
+  <data name="Main_LastSync_Downloaded" xml:space="preserve">
+    <value>Downloaded {0}</value>
+    <comment>Tooltip of the column Last sync. {0} = date and time of the last download.</comment>
+  </data>
+  <data name="Main_LastSync_Uploaded" xml:space="preserve">
+    <value>Uploaded {0}</value>
+    <comment>Tooltip of the column Last sync. {0} = date and time of the last upload.</comment>
+  </data>
+  <data name="Main_LogSection" xml:space="preserve">
+    <value>Log</value>
+    <comment>Main window, header of LogSection.</comment>
+  </data>
+  <data name="Main_NasLastSync" xml:space="preserve">
+    <value>Last sync: {0}</value>
+    <comment>Main window, NasSection: time of the last synchronization PC → NAS. {0} = date and time in the format of the language.</comment>
+  </data>
+  <data name="Main_NasLastSync_Never" xml:space="preserve">
+    <value>Not synced yet.</value>
+    <comment>Main window, NasSection: no synchronization PC → NAS has run yet.</comment>
+  </data>
+  <data name="Main_NasLastSync_NeverUnavailable" xml:space="preserve">
+    <value>Not synced yet – NAS unavailable ({0}).</value>
+    <comment>Main window, NasSection, second line (orange): no synchronization has finished yet and the NAS does not answer. {0} = since when (date and time).</comment>
+  </data>
+  <data name="Main_NasLastSync_NotCopied" xml:space="preserve">
+    <value>Last sync: {0}, not copied: {1} (see the log)</value>
+    <comment>Main window, NasSection, second line (orange): the last synchronization skipped something. {0} = date and time, {1} = number of files, after a non-breaking space.</comment>
+  </data>
+  <data name="Main_NasLastSync_Unavailable" xml:space="preserve">
+    <value>Last sync: {0} – NAS unavailable ({1}), the rest follows next time.</value>
+    <comment>Main window, NasSection, second line (orange): the NAS did not answer. {0} = date and time of the last finished synchronization, {1} = since when the NAS does not answer (time, on another day with the date).</comment>
+  </data>
+  <data name="Main_NasSection" xml:space="preserve">
+    <value>PC and NAS</value>
+    <comment>Main window, header of NasSection.</comment>
+  </data>
+  <data name="Main_NasSection_TemporaryMode" xml:space="preserve">
+    <value>Temporary mode</value>
+    <comment>Main window, header of NasSection in the temporary mode (instead of Main_NasSection).</comment>
+  </data>
+  <data name="Main_NasStatus_AutoOff" xml:space="preserve">
+    <value>Automatic sync off, files: {0}.</value>
+    <comment>Main window, NasSection: the automatic synchronization PC → NAS is switched off. {0} = number of active files in the groups with a root folder on the NAS, after a non-breaking space.</comment>
+  </data>
+  <data name="Main_NasStatus_AutoOff_Folders" xml:space="preserve">
+    <value>Automatic sync off, files: {0}, folders: {1}.</value>
+    <comment>Main window, NasSection: Main_NasStatus_AutoOff with managed folders. {0} = number of active files, {1} = number of managed folders in the groups with a root folder on the NAS, after non-breaking spaces.</comment>
+  </data>
+  <data name="Main_NasStatus_AutoOn" xml:space="preserve">
+    <value>Automatic sync on ({0} min after saving), files: {1}.</value>
+    <comment>Main window, NasSection: the automatic synchronization PC → NAS is switched on. {0} = minutes after saving, {1} = number of active files in the groups with a root folder on the NAS. Before both numbers are non-breaking spaces, so a number stays with its word.</comment>
+  </data>
+  <data name="Main_NasStatus_AutoOn_Folders" xml:space="preserve">
+    <value>Automatic sync on ({0} min after saving), files: {1}, folders: {2}.</value>
+    <comment>Main window, NasSection: Main_NasStatus_AutoOn with managed folders. {0} = minutes after saving, {1} = number of active files, {2} = number of managed folders in the groups with a root folder on the NAS. Before the numbers are non-breaking spaces.</comment>
+  </data>
+  <data name="Main_NasStatus_Next" xml:space="preserve">
+    <value>Next automatic sync: {0}.</value>
+    <comment>Main window, NasSection, first line after a document was saved. {0} = time (hours and minutes), after a non-breaking space.</comment>
+  </data>
+  <data name="Main_NasStatus_NoGroups" xml:space="preserve">
+    <value>No folder group has a root folder on the NAS.</value>
+    <comment>Main window, NasSection: no group has a root folder on the NAS, so nothing is synchronized.</comment>
+  </data>
+  <data name="Main_NasStatus_SettingsInvalid" xml:space="preserve">
+    <value>The settings contain errors (see the log) – nothing is synchronized.</value>
+    <comment>Main window, NasSection, first line: settings.json was damaged or edited by hand and the window Settings would refuse it.</comment>
+  </data>
+  <data name="Main_NasStatus_SyncNotUsed" xml:space="preserve">
+    <value>The synchronization PC → NAS is not used.</value>
+    <comment>Main window, NasSection in the temporary mode, second line (gray).</comment>
+  </data>
+  <data name="Main_NasStatus_WorkingOnNas" xml:space="preserve">
+    <value>The working folders are on the NAS; the files are opened right from there.</value>
+    <comment>Main window, NasSection in the temporary mode, first line.</comment>
+  </data>
+  <data name="Main_NothingToUpload" xml:space="preserve">
+    <value>The working copies and managed folders have no changes to upload.</value>
+    <comment>Message and log: Upload to company found nothing to upload (docs/rozbor_m3b.md, 7.1).</comment>
+  </data>
+  <data name="Main_OpenFolders" xml:space="preserve">
+    <value>Open both folders</value>
+    <comment>Main window, OpenFoldersButton in ServerToolbar: opens the folder of the selected file on the server and on the PC.</comment>
+  </data>
+  <data name="Main_OpenFolders_ToolTip" xml:space="preserve">
+    <value>Opens in Explorer the main folder on the server and the folder {0} of the file selected in the list.</value>
+    <comment>Tooltip of the button Open both folders (also when it is inactive because no file is selected). {0} = name of the folder Working from the settings.</comment>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder" xml:space="preserve">
+    <value>For a managed folder it opens the folder on the server and on the PC.</value>
+    <comment>Second sentence of the tooltip of the button Open both folders, after Main_OpenFolders_ToolTip.</comment>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder_OnNas" xml:space="preserve">
+    <value>For a managed folder it opens the folder on the server and on the NAS.</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="Main_RestartForLanguage" xml:space="preserve">
+    <value>The language changes after {0} restarts. Restart {0} now?</value>
+    <comment>Question after saving the settings with another language. {0} = name of the application.</comment>
+  </data>
+  <data name="Main_ServerSection" xml:space="preserve">
+    <value>Company server and PC</value>
+    <comment>Main window, header of ServerSection.</comment>
+  </data>
+  <data name="Main_ServerSection_OnNas" xml:space="preserve">
+    <value>Company server and NAS</value>
+    <comment>Main window, header of ServerSection in the temporary mode (instead of Main_ServerSection): the working folders are on the NAS.</comment>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Main window, SettingsButton in BottomBar.</comment>
+  </data>
+  <data name="Main_Settings_ToolTip" xml:space="preserve">
+    <value>Folder groups, managed files and folders, folder names, synchronization, language and updates.</value>
+    <comment>Tooltip of the button Settings in the main window: what the window holds (since M3b also the managed folders).</comment>
+  </data>
+  <data name="Main_SyncNas" xml:space="preserve">
+    <value>Sync now</value>
+    <comment>Main window, SyncNasButton in NasSection: copies the changed files from the PC to the NAS.</comment>
+  </data>
+  <data name="Main_SyncNas_ToolTip" xml:space="preserve">
+    <value>Copies to the NAS what is different on the PC: {0}, {1}, missing backups and managed folders. Nothing is deleted on the NAS.</value>
+    <comment>Main window, tooltip of SyncNasButton. {0} = name of the folder Current, {1} = name of the folder Working.</comment>
+  </data>
+  <data name="Main_SyncingNasFolder" xml:space="preserve">
+    <value>Syncing to the NAS… {0} {1} of {2}</value>
+    <comment>Bottom bar while a managed folder is copied to the NAS. {0} = folder, {1} = number of the file, {2} = all files of the folder that are copied.</comment>
+  </data>
+  <data name="Main_Title_DataFolder" xml:space="preserve">
+    <value>{0} – {1}</value>
+    <comment>Title of the main window when the application runs with a data folder for trials (--data). {0} = name of the application, {1} = full path of the folder.</comment>
+  </data>
+  <data name="Main_Update" xml:space="preserve">
+    <value>Update to {0}…</value>
+    <comment>Button at the bottom right of the main window, visible only when there is a new version. {0} = version.</comment>
+  </data>
+  <data name="Main_Update_ToolTip" xml:space="preserve">
+    <value>Downloads the new version and checks its signature. Then {0} closes and the new version starts. You are asked before the download.</value>
+    <comment>{0} = name of the application.</comment>
+  </data>
+  <data name="Main_Upload" xml:space="preserve">
+    <value>Upload to company</value>
+    <comment>Main window, UploadButton in ServerToolbar.</comment>
+  </data>
+  <data name="Main_Upload_ToolTip" xml:space="preserve">
+    <value>Uploads the working copies with changes to the company server after your confirmation; the previous version is saved to the folder {0} on the server first.</value>
+    <comment>Tooltip of the button Upload to company. {0} = name of the folder Backup on the server (from the settings).</comment>
+  </data>
+  <data name="Main_UploadingFolder" xml:space="preserve">
+    <value>Uploading… {0} {1} of {2}</value>
+    <comment>Bottom bar during the upload of a managed folder. {0} = folder, {1} = number of the file in the operation, {2} = all files of the operation.</comment>
+  </data>
+  <data name="MassChange_Question" xml:space="preserve">
+    <value>Folder {0}: {1} of {2} files are about to be overwritten at once, without a backup.
+Where: {3}
+
+If you do not know why they have changed, choose No and open a few of them first. Ransomware may have overwritten them.
+
+Overwrite them?</value>
+    <comment>Question (Yes / No, default No) before so many files of a managed folder are overwritten in one download, upload or synchronization. {0} = managed folder, {1} = files to be overwritten, {2} = files StorageFerry knows on both sides, {3} = full path of the folder where they are overwritten.</comment>
+  </data>
+  <data name="Reason_AppearedOnPc" xml:space="preserve">
+    <value>a file with the same name has appeared on the PC in the meantime.</value>
+    <comment>Reason in the log why a new file of a managed folder was not downloaded.</comment>
+  </data>
+  <data name="Reason_AppearedOnPc_OnNas" xml:space="preserve">
+    <value>a file with the same name has appeared on the NAS in the meantime.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Reason_AppearedOnServer" xml:space="preserve">
+    <value>a file with the same name has appeared on the server in the meantime.</value>
+    <comment>Reason in the log: a new file of a managed folder was not uploaded – a file of the same name appeared on the server; it is never overwritten.</comment>
+  </data>
+  <data name="Reason_ChangedMeanwhile" xml:space="preserve">
+    <value>the file changed on the server meanwhile (saved on {0}) – download the fresh version.</value>
+    <comment>Reason after the check right before the write. {0} = date and time of the last save on the server.</comment>
+  </data>
+  <data name="Reason_ChangedWhileReading" xml:space="preserve">
+    <value>the file changed on the server during the download – download it again.</value>
+    <comment>Reason: the time or the size on the server differed before and after reading.</comment>
+  </data>
+  <data name="Reason_Conflict" xml:space="preserve">
+    <value>changed on the server and on the PC, nothing was overwritten.</value>
+    <comment>Reason in the log why a file of a managed folder was skipped (conflict).</comment>
+  </data>
+  <data name="Reason_Conflict_OnNas" xml:space="preserve">
+    <value>changed on the server and on the NAS, nothing was overwritten.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Reason_FileAppeared" xml:space="preserve">
+    <value>a file of the same name appeared on the server meanwhile – download it first.</value>
+    <comment>Reason: a new file was going to be created, but the server has one now.</comment>
+  </data>
+  <data name="Reason_FileDisappeared" xml:space="preserve">
+    <value>the file disappeared from the server meanwhile.</value>
+    <comment>Reason: the file on the server is gone.</comment>
+  </data>
+  <data name="Reason_FolderIsLink" xml:space="preserve">
+    <value>the folder {0} is a link that may lead elsewhere; StorageFerry does not write there.</value>
+    <comment>Reason why a file was not downloaded, uploaded or copied to the NAS (also in Log_CurrentNotUpdated, Log_NotMovedToArchive and Reason_NasBackupFailed). {0} = full path of the folder.</comment>
+  </data>
+  <data name="Reason_HashMismatch" xml:space="preserve">
+    <value>the SHA-256 of the copy does not match the source.</value>
+    <comment>Reason: the copy read back is not what was written.</comment>
+  </data>
+  <data name="Reason_InvalidName" xml:space="preserve">
+    <value>its name is not a valid name of a file or a folder in Windows.</value>
+    <comment>Reason in Log_NasNotCopied for a managed folder; {1} there is the path of the item on the PC.</comment>
+  </data>
+  <data name="Reason_NasBackupFailed" xml:space="preserve">
+    <value>the different copy on the NAS could not be saved to {0}, so it was not overwritten: {1}</value>
+    <comment>{0} = folder Backup on the NAS, {1} = error</comment>
+  </data>
+  <data name="Reason_NasCopyChangedElsewhere" xml:space="preserve">
+    <value>the copy on the NAS was changed by something else (saved {0}) and was not overwritten; what to do is in the README.</value>
+    <comment>{0} = date and time of the save on the NAS</comment>
+  </data>
+  <data name="Reason_NasCopyLocked" xml:space="preserve">
+    <value>the copy on the NAS is open (lock {0}); it follows next time.</value>
+    <comment>{0} = name of the lock file</comment>
+  </data>
+  <data name="Reason_NasItemSkipped" xml:space="preserve">
+    <value>there is a link or a hidden or system item in that place on the NAS; StorageFerry does not write there.</value>
+    <comment>Reason in Log_NasNotCopied for a managed folder; {1} there is the path of the item on the NAS.</comment>
+  </data>
+  <data name="Reason_NoProgress" xml:space="preserve">
+    <value>no answer for {0} s.</value>
+    <comment>Reason: a copy transferred nothing for the time limit. {0} = seconds.</comment>
+  </data>
+  <data name="Reason_NothingToUpload" xml:space="preserve">
+    <value>the working copy has no changes to upload.</value>
+    <comment>Reason: the working copy is the same as the baseline again.</comment>
+  </data>
+  <data name="Reason_PcCopyChanged" xml:space="preserve">
+    <value>the copy on the PC has changed in the meantime.</value>
+    <comment>Reason in the log why a file of a managed folder was not downloaded or uploaded.</comment>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading" xml:space="preserve">
+    <value>the copy on the PC changed while it was being read.</value>
+    <comment>Reason in the log why a file of a managed folder was not uploaded or got no baseline.</comment>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading_OnNas" xml:space="preserve">
+    <value>the copy on the NAS changed while it was being read.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Reason_PcCopyChanged_OnNas" xml:space="preserve">
+    <value>the copy on the NAS has changed in the meantime.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Reason_PcCopyInUse" xml:space="preserve">
+    <value>the copy on the PC is open in another program.</value>
+    <comment>Reason in the log: the copy on the PC could not be replaced, another program holds it open.</comment>
+  </data>
+  <data name="Reason_PcCopyInUse_OnNas" xml:space="preserve">
+    <value>the copy on the NAS is open in another program.</value>
+    <comment>The same in the temporary mode.</comment>
+  </data>
+  <data name="Reason_PcCopyMissing" xml:space="preserve">
+    <value>the copy on the PC has disappeared in the meantime.</value>
+    <comment>Reason in the log: a file of a managed folder was not uploaded – its copy on the PC is gone.</comment>
+  </data>
+  <data name="Reason_PcCopyMissing_OnNas" xml:space="preserve">
+    <value>the copy on the NAS has disappeared in the meantime.</value>
+    <comment>Temporary mode variant of Reason_PcCopyMissing.</comment>
+  </data>
+  <data name="Reason_ServerChangedMeanwhile" xml:space="preserve">
+    <value>the file on the server has changed in the meantime (saved on {0}).</value>
+    <comment>Reason in the log: a changed file of a managed folder was not uploaded – the file on the server no longer matches its baseline right before the write. {0} = date and time of the file on the server.</comment>
+  </data>
+  <data name="Reason_ServerFolderMissing" xml:space="preserve">
+    <value>the folder {0} has disappeared from the server in the meantime.</value>
+    <comment>Reason in the log: a file of a managed folder was not uploaded – a folder on its path is missing on the server and was not shown in the window, so it is not created. {0} = full path.</comment>
+  </data>
+  <data name="Reason_TargetInUse" xml:space="preserve">
+    <value>the file is open in another program and cannot be replaced.</value>
+    <comment>Reason: the rename onto the target failed because another program holds it open.</comment>
+  </data>
+  <data name="Reason_WorkingChangedMeanwhile" xml:space="preserve">
+    <value>the working copy changed after the window was opened – download again.</value>
+    <comment>Reason: the working copy would be overwritten without the question.</comment>
+  </data>
+  <data name="Reason_WorkingChangedWhileReading" xml:space="preserve">
+    <value>the working copy changed while it was being read – upload again.</value>
+    <comment>Reason: the working copy was saved during its snapshot.</comment>
+  </data>
+  <data name="Settings_AboutSection" xml:space="preserve">
+    <value>About the application</value>
+    <comment>Block on the tab Language and updates of the window Settings (docs/rozbor_m5.md, 6.5).</comment>
+  </data>
+  <data name="Settings_AddEmptyManagedFolder_ToolTip" xml:space="preserve">
+    <value>For typing the name of a folder that lies in the main folder on the server.</value>
+    <comment>Settings, tooltip of AddEmptyManagedFolderButton (its text is Settings_AddEmptyRow).</comment>
+  </data>
+  <data name="Settings_AddEmptyRow" xml:space="preserve">
+    <value>Add empty row</value>
+    <comment>Settings, AddEmptyRowButton in TrackedFilesSection.</comment>
+  </data>
+  <data name="Settings_AddEmptyRow_ToolTip" xml:space="preserve">
+    <value>For a file that is not on the server yet – the first upload creates it.</value>
+    <comment>Settings, tooltip of AddEmptyRowButton.</comment>
+  </data>
+  <data name="Settings_AddFromServer" xml:space="preserve">
+    <value>Add files from server…</value>
+    <comment>Settings, AddFromServerButton in TrackedFilesSection.</comment>
+  </data>
+  <data name="Settings_AddFromServer_ToolTip" xml:space="preserve">
+    <value>Select files in the main folder of the group on the server.</value>
+    <comment>Settings, tooltip of AddFromServerButton.</comment>
+  </data>
+  <data name="Settings_AddGroup" xml:space="preserve">
+    <value>Add group</value>
+    <comment>Settings, AddGroupButton in FolderGroupsSection.</comment>
+  </data>
+  <data name="Settings_AddGroup_ToolTip" xml:space="preserve">
+    <value>Adds an empty group. Select its main folder on the server with … next to the field.</value>
+    <comment>Settings, tooltip of AddGroupButton; … is the small button next to the field of the main folder.</comment>
+  </data>
+  <data name="Settings_AddManagedFolder" xml:space="preserve">
+    <value>Add folder from server…</value>
+    <comment>Settings, AddManagedFolderButton in ManagedFoldersSection: chooses a folder in the main folder of the group.</comment>
+  </data>
+  <data name="Settings_AddManagedFolder_ToolTip" xml:space="preserve">
+    <value>Choose a folder directly in the main folder of the group on the server.</value>
+    <comment>Settings, tooltip of AddManagedFolderButton.</comment>
+  </data>
+  <data name="Settings_AutoSyncDelayMinutes_After" xml:space="preserve">
+    <value>min after the file was last saved</value>
+    <comment>Settings, text after the field AutoSyncDelayMinutes (the field comes first, e.g. [5] min after …).</comment>
+  </data>
+  <data name="Settings_AutoSyncToNas" xml:space="preserve">
+    <value>Sync PC → NAS automatically</value>
+    <comment>Settings, check box AutoSyncToNas; the field of the minutes follows it.</comment>
+  </data>
+  <data name="Settings_BrowseNasRoot_ToolTip" xml:space="preserve">
+    <value>Select the root folder of the group on the NAS</value>
+    <comment>Settings, tooltip of the button … at the root folder on the NAS.</comment>
+  </data>
+  <data name="Settings_BrowsePcRoot_ToolTip" xml:space="preserve">
+    <value>Select the root folder of the group on the PC</value>
+    <comment>Settings, tooltip of the button … at the root folder on the PC.</comment>
+  </data>
+  <data name="Settings_BrowseServerRoot_ToolTip" xml:space="preserve">
+    <value>Select the main folder of the group on the server. An empty name and empty root folders on the PC and on the NAS are filled in.</value>
+    <comment>Settings, tooltip of the button … at the main folder on the server.</comment>
+  </data>
+  <data name="Settings_BrowseWorkingRoot_ToolTip" xml:space="preserve">
+    <value>Select the root folder of the working folders on the NAS</value>
+    <comment>Settings, tooltip of the button … at the root folder of the working folders in the temporary mode (instead of Settings_BrowsePcRoot_ToolTip).</comment>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Settings, CancelButton in SettingsFooter.</comment>
+  </data>
+  <data name="Settings_Cancel_ToolTip" xml:space="preserve">
+    <value>Close without saving (Esc)</value>
+    <comment>Settings, tooltip of CancelButton; Esc is the shortcut.</comment>
+  </data>
+  <data name="Settings_CheckFolders" xml:space="preserve">
+    <value>Check again</value>
+    <comment>Settings, CheckFoldersButton in GroupFoldersSection: finds out again whether the folders exist.</comment>
+  </data>
+  <data name="Settings_CheckFolders_ToolTip" xml:space="preserve">
+    <value>Checks again whether the folders exist, e.g. after connecting the VPN. Nothing is created.</value>
+    <comment>Settings, tooltip of CheckFoldersButton.</comment>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Look for a new version after the start (at most once a day)</value>
+    <comment>Check box.</comment>
+  </data>
+  <data name="Settings_CheckForUpdates_Hint" xml:space="preserve">
+    <value>{0} only reads the list of versions on GitHub and sends nothing about your files or settings. A new version is installed only when you click the button in the main window.</value>
+    <comment>{0} = name of the application.</comment>
+  </data>
+  <data name="Settings_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+    <comment>Button; its result is written next to it.</comment>
+  </data>
+  <data name="Settings_EditInList_ToolTip" xml:space="preserve">
+    <value>Double-click or press F2 to edit. Enter or a click elsewhere confirms the change, Esc cancels it.</value>
+    <comment>Settings, tooltip of a text edited in place in a list: the name of a group in FolderGroupsGrid; the second line of the tooltips of the columns Name and File in TrackedFilesGrid.</comment>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayNotNumber" xml:space="preserve">
+    <value>The delay of the automatic sync must be a whole number (minutes).</value>
+    <comment>Settings, error of the minutes of the automatic sync.</comment>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayRange" xml:space="preserve">
+    <value>The delay of the automatic sync must be between {0} and {1} minutes.</value>
+    <comment>Settings, error of the minutes of the automatic sync. {0} = smallest, {1} = largest allowed number of minutes.</comment>
+  </data>
+  <data name="Settings_Error_AutoSyncInTemporaryMode" xml:space="preserve">
+    <value>In the temporary mode, the automatic synchronization PC → NAS is not used – switch it off.</value>
+    <comment>Settings, error in the temporary mode: the automatic synchronization PC → NAS is switched on.</comment>
+  </data>
+  <data name="Settings_Error_FileDuplicate" xml:space="preserve">
+    <value>{0}: the file {1} is in the group more than once.</value>
+    <comment>Settings, error: the same file is twice in one group. {0} = name of the group, {1} = name of the file with its extension.</comment>
+  </data>
+  <data name="Settings_Error_FileNameInvalid" xml:space="preserve">
+    <value>{0} – {1}: the file name must not contain \ / : * ? " &lt; &gt; | and must not end with a dot – the file lies directly in the main folder of the group.</value>
+    <comment>Settings, error of a managed file. {0} = name of the group, {1} = name of the file in the list.</comment>
+  </data>
+  <data name="Settings_Error_FileNameMissing" xml:space="preserve">
+    <value>{0} – {1}: enter the name of the file with its extension.</value>
+    <comment>Settings, error of a managed file. {0} = name of the group, {1} = name of the file in the list.</comment>
+  </data>
+  <data name="Settings_Error_FileNotInServerRoot" xml:space="preserve">
+    <value>The file {0} does not lie directly in the main folder of the group ({1}) and was not added.</value>
+    <comment>Settings, error after AddFromServerButton. {0} = full path of the chosen file, {1} = the main folder of the group.</comment>
+  </data>
+  <data name="Settings_Error_FolderInProgram" xml:space="preserve">
+    <value>{0}: {1} lies in the folder of the application. An update or uninstalling would delete the files there.</value>
+    <comment>{0} = name of the group, {1} = its main or root folder.</comment>
+  </data>
+  <data name="Settings_Error_FolderNameInvalid" xml:space="preserve">
+    <value>The name of the folder {0} must not contain \ / : * ? " &lt; &gt; | and must not end with a dot.</value>
+    <comment>Settings, error of a folder name. {0} = the folder, e.g. Current, Backup on the server.</comment>
+  </data>
+  <data name="Settings_Error_FolderNameMissing" xml:space="preserve">
+    <value>Enter the name of the folder {0}.</value>
+    <comment>Settings, error of a folder name. {0} = the folder, e.g. Current, Backup on the server.</comment>
+  </data>
+  <data name="Settings_Error_FolderNamesSame" xml:space="preserve">
+    <value>The folders {0} and {1} on the PC and on the NAS must have different names.</value>
+    <comment>Settings, error: two of the folders Current, Working, Backup and Archive have the same name. {0}, {1} = the folders.</comment>
+  </data>
+  <data name="Settings_Error_FolderNotInServerRoot" xml:space="preserve">
+    <value>The folder {0} does not lie directly in the main folder of the group ({1}) and was not added.</value>
+    <comment>Settings, error after AddManagedFolderButton. {0} = full path of the chosen folder, {1} = the main folder of the group.</comment>
+  </data>
+  <data name="Settings_Error_GroupNameDuplicate" xml:space="preserve">
+    <value>The name of a folder group is used more than once: {0}</value>
+    <comment>Settings, error: two folder groups have the same name. {0} = the name.</comment>
+  </data>
+  <data name="Settings_Error_GroupNameMissing" xml:space="preserve">
+    <value>Folder group no. {0}: enter its name.</value>
+    <comment>Settings, error: a folder group has no name. {0} = its order in the list (1, 2, …).</comment>
+  </data>
+  <data name="Settings_Error_ManagedFolderCollides" xml:space="preserve">
+    <value>{0}: the managed folder “{1}” would coincide on the PC with the folder {2}. Choose another folder or change the folder names.</value>
+    <comment>Settings, error of a managed folder with the name of Current, Working, Backup or Archive. {0} = name of the group, {1} = the name, {2} = the folder (Folder_Current …).</comment>
+  </data>
+  <data name="Settings_Error_ManagedFolderDuplicate" xml:space="preserve">
+    <value>{0}: the managed folder “{1}” is in the list twice.</value>
+    <comment>Settings, error of two managed folders with the same name in a group. {0} = name of the group, {1} = the name.</comment>
+  </data>
+  <data name="Settings_Error_ManagedFolderEmpty" xml:space="preserve">
+    <value>{0}: enter the name of the managed folder.</value>
+    <comment>Settings, error of a managed folder without a name. {0} = name of the group.</comment>
+  </data>
+  <data name="Settings_Error_ManagedFolderIsServerBackup" xml:space="preserve">
+    <value>{0}: the managed folder “{1}” is the folder in which StorageFerry keeps backups on the server. Choose another one.</value>
+    <comment>Settings, error of a managed folder with the name of the Backup on the server. {0} = name of the group, {1} = the name.</comment>
+  </data>
+  <data name="Settings_Error_ManagedFolderName" xml:space="preserve">
+    <value>{0}: the managed folder “{1}” must be a single folder directly in the main folder on the server (a name without \ / : * ? " &lt; &gt; | that does not end with a dot).</value>
+    <comment>Settings, error of an invalid name of a managed folder. {0} = name of the group, {1} = the name.</comment>
+  </data>
+  <data name="Settings_Error_NasRootInTemporaryMode" xml:space="preserve">
+    <value>{0}: in the temporary mode, the NAS is not used as a mirror – clear the root folder on the NAS ({1}).</value>
+    <comment>Settings, error in the temporary mode: the root folder on the NAS (the mirror) is filled in. {0} = name of the group, {1} = the path.</comment>
+  </data>
+  <data name="Settings_Error_NasRootNotFull" xml:space="preserve">
+    <value>{0}: the root folder on the NAS must be a full path (or leave it empty).</value>
+    <comment>Settings, error of a folder group. {0} = name of the group.</comment>
+  </data>
+  <data name="Settings_Error_NasRootOnServer" xml:space="preserve">
+    <value>{0}: the root folder on the NAS ({1}) is on the server {2}, where the main folder of the group {3} is. The sync copies there without asking, so it must not lie on the company server.</value>
+    <comment>Settings and the check before the sync to the NAS: the root folder on the NAS lies on the server of a main folder. {0} = name of the group, {1} = its root folder on the NAS, {2} = name of the server, {3} = name of the group whose main folder is on that server (may be the same group).</comment>
+  </data>
+  <data name="Settings_Error_NasServerUnknown" xml:space="preserve">
+    <value>{0}: it cannot be found out on which server {1} lies, so it cannot be checked that the root folder on the NAS is not on the company server. Enter a UNC path (\\server\folder) or connect the drive.</value>
+    <comment>Settings and the check before the sync to the NAS: Windows does not tell the UNC path of a drive letter, so the server of the path is unknown. {0} = name of the group, {1} = the path (the root folder on the NAS or a main folder).</comment>
+  </data>
+  <data name="Settings_Error_PcRootNotFull" xml:space="preserve">
+    <value>{0}: enter the full path of the root folder on the PC.</value>
+    <comment>Settings, error of a folder group. {0} = name of the group.</comment>
+  </data>
+  <data name="Settings_Error_PcRootOnNetwork" xml:space="preserve">
+    <value>{0}: the root folder on the PC must be on a disk of this PC, not on the network ({1}).</value>
+    <comment>Settings, error of a folder group: the root folder on the PC is a UNC path or on a network drive. {0} = name of the group, {1} = the path.</comment>
+  </data>
+  <data name="Settings_Error_RootsOverlap" xml:space="preserve">
+    <value>Root folders must not be the same or lie one inside the other: {0} – {1} and {2} – {3}</value>
+    <comment>Settings, error: two root folders (main folder on the server, root folders on the PC and the NAS, of any groups) are the same or one lies inside the other. {0}, {2} = names of the groups, {1}, {3} = the paths.</comment>
+  </data>
+  <data name="Settings_Error_ServerOfPathUnknown" xml:space="preserve">
+    <value>{0}: it cannot be found out on which server {1} lies, so it cannot be checked that the working folders are not on the company server. Enter a UNC path (\\server\folder) or connect the drive.</value>
+    <comment>Settings, error in the temporary mode: Windows does not tell the UNC path of a drive letter, so the server of the path is unknown. {0} = name of the group, {1} = the path (the root folder of the working folders or a main folder).</comment>
+  </data>
+  <data name="Settings_Error_ServerRootFirst" xml:space="preserve">
+    <value>First fill in the main folder of the group on the server – the files are chosen there.</value>
+    <comment>Settings, error after AddFromServerButton while the group has no main folder on the server.</comment>
+  </data>
+  <data name="Settings_Error_ServerRootNotFull" xml:space="preserve">
+    <value>{0}: enter the full path of the main folder on the server.</value>
+    <comment>Settings, error of a folder group. {0} = name of the group.</comment>
+  </data>
+  <data name="Settings_Error_Unnamed" xml:space="preserve">
+    <value>(no name)</value>
+    <comment>Settings, error panel: name used in the errors for a folder group or a file without a name.</comment>
+  </data>
+  <data name="Settings_Error_WorkingRootOnServer" xml:space="preserve">
+    <value>{0}: the root folder of the working folders ({1}) is on the server {2}, where the main folder of the group {3} is. The working folders must not lie on the company server.</value>
+    <comment>Settings, error in the temporary mode: the root folder of the working folders lies on the server of a main folder. {0} = name of the group, {1} = its root folder of the working folders, {2} = name of the server, {3} = name of the group whose main folder is on that server (may be the same group).</comment>
+  </data>
+  <data name="Settings_FilesTab" xml:space="preserve">
+    <value>Managed files</value>
+    <comment>Settings, header of the tab FilesTab: the managed files of the selected group.</comment>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Files" xml:space="preserve">
+    <value>Files</value>
+    <comment>Settings, header of a column of FolderGroupsGrid and FileGroupsGrid: number of managed files of the group.</comment>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Folders" xml:space="preserve">
+    <value>Folders</value>
+    <comment>Settings, header of a column of ManagedFolderGroupsGrid: number of managed folders of the group.</comment>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Settings, header of a column of FolderGroupsGrid and FileGroupsGrid: name of the folder group.</comment>
+  </data>
+  <data name="Settings_FolderGroupsSection" xml:space="preserve">
+    <value>Groups</value>
+    <comment>Settings, header of FolderGroupsSection and FileGroupsSection (list of the folder groups).</comment>
+  </data>
+  <data name="Settings_FolderGroupsSection_Hint" xml:space="preserve">
+    <value>Files that share the same folders belong to one group.</value>
+    <comment>Settings, hint above FolderGroupsGrid.</comment>
+  </data>
+  <data name="Settings_FolderName_Archive" xml:space="preserve">
+    <value>Archive:</value>
+    <comment>Settings, label before the field of the name of the folder Archive.</comment>
+  </data>
+  <data name="Settings_FolderName_Archive_Hint" xml:space="preserve">
+    <value>Older years, in subfolders by year (e.g. 2025).</value>
+    <comment>Settings, hint right of the field of the name of the folder Archive.</comment>
+  </data>
+  <data name="Settings_FolderName_Backup" xml:space="preserve">
+    <value>Backup:</value>
+    <comment>Settings, label before the field of the name of the folder Backup on the PC and the NAS.</comment>
+  </data>
+  <data name="Settings_FolderName_Backup_Hint" xml:space="preserve">
+    <value>Backups of the files from the newest year.</value>
+    <comment>Settings, hint right of the field of the name of the folder Backup.</comment>
+  </data>
+  <data name="Settings_FolderName_Current" xml:space="preserve">
+    <value>Current:</value>
+    <comment>Settings, label before the field of the name of the folder Current.</comment>
+  </data>
+  <data name="Settings_FolderName_Current_Hint" xml:space="preserve">
+    <value>Copy of the latest version from the server; it is not edited.</value>
+    <comment>Settings, hint right of the field of the name of the folder Current.</comment>
+  </data>
+  <data name="Settings_FolderName_ServerBackup" xml:space="preserve">
+    <value>Backup on the server:</value>
+    <comment>Settings, label before the field of the name of the folder Backup on the server.</comment>
+  </data>
+  <data name="Settings_FolderName_ServerBackup_Hint" xml:space="preserve">
+    <value>Previous versions of the files before each upload; it only grows.</value>
+    <comment>Settings, hint right of the field of the name of the folder Backup on the server.</comment>
+  </data>
+  <data name="Settings_FolderName_Working" xml:space="preserve">
+    <value>Working:</value>
+    <comment>Settings, label before the field of the name of the folder Working.</comment>
+  </data>
+  <data name="Settings_FolderName_Working_Hint" xml:space="preserve">
+    <value>The copy you open and edit.</value>
+    <comment>Settings, hint right of the field of the name of the folder Working.</comment>
+  </data>
+  <data name="Settings_FolderNamesAndSyncTab" xml:space="preserve">
+    <value>Folder names and synchronization</value>
+    <comment>Settings, header of the tab FolderNamesAndSyncTab: FolderNamesSection and AutoSyncSection.</comment>
+  </data>
+  <data name="Settings_FolderNamesSection" xml:space="preserve">
+    <value>Folder names</value>
+    <comment>Settings, header of FolderNamesSection.</comment>
+  </data>
+  <data name="Settings_FolderNamesSection_Hint" xml:space="preserve">
+    <value>The same for all groups. A changed name applies from saving on; existing folders are not renamed.</value>
+    <comment>Settings, hint at the top of FolderNamesSection.</comment>
+  </data>
+  <data name="Settings_GroupFoldersSection" xml:space="preserve">
+    <value>Folders of the group</value>
+    <comment>Settings, header of GroupFoldersSection while no group is selected.</comment>
+  </data>
+  <data name="Settings_GroupFoldersSection_Group" xml:space="preserve">
+    <value>Folders of the group {0}</value>
+    <comment>Settings, header of GroupFoldersSection. {0} = name of the selected group.</comment>
+  </data>
+  <data name="Settings_GroupFoldersSection_Hint" xml:space="preserve">
+    <value>Missing folders on the PC and on the NAS are created by the first operation, the Backup on the server only by the first upload.</value>
+    <comment>Settings, hint under FolderTable. Backup = the folder of the backups on the server.</comment>
+  </data>
+  <data name="Settings_GroupFoldersSection_HintOnNas" xml:space="preserve">
+    <value>Missing working folders on the NAS are created by the first operation, the Backup on the server only by the first upload.</value>
+    <comment>Settings, hint under FolderTable in the temporary mode (instead of Settings_GroupFoldersSection_Hint).</comment>
+  </data>
+  <data name="Settings_GroupsTab" xml:space="preserve">
+    <value>Folder groups</value>
+    <comment>Settings, header of the tab GroupsTab: the groups and the folders of the selected group.</comment>
+  </data>
+  <data name="Settings_LanguageAndUpdatesTab" xml:space="preserve">
+    <value>Language and updates</value>
+    <comment>Tab of the window Settings.</comment>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Language</value>
+    <comment>Settings, header of LanguageSection on the tab LanguageAndUpdatesTab.</comment>
+  </data>
+  <data name="Settings_LanguageSection_Hint" xml:space="preserve">
+    <value>The change takes effect after a restart.</value>
+    <comment>Settings, hint right of the choice of the language.</comment>
+  </data>
+  <data name="Settings_ManagedFolderMissing_ToolTip" xml:space="preserve">
+    <value>StorageFerry never creates a managed folder on the server – check the name.</value>
+    <comment>Settings, tooltip of the state missing of a managed folder on the server.</comment>
+  </data>
+  <data name="Settings_ManagedFolderOverview" xml:space="preserve">
+    <value>Folder {0}</value>
+    <comment>Settings, header of ManagedFolderOverview under the list. {0} = name of the selected managed folder.</comment>
+  </data>
+  <data name="Settings_ManagedFolderOverview_Hint" xml:space="preserve">
+    <value>A missing folder on the PC is created by the first download.</value>
+    <comment>Settings, hint under ManagedFolderOverview.</comment>
+  </data>
+  <data name="Settings_ManagedFolderOverview_HintOnNas" xml:space="preserve">
+    <value>A missing folder on the NAS is created by the first download.</value>
+    <comment>Settings, hint under ManagedFolderOverview in the temporary mode (the working folders on the NAS).</comment>
+  </data>
+  <data name="Settings_ManagedFoldersGrid_Folder" xml:space="preserve">
+    <value>Folder</value>
+    <comment>Settings, header of the column of ManagedFoldersGrid: name of the managed folder.</comment>
+  </data>
+  <data name="Settings_ManagedFoldersSection" xml:space="preserve">
+    <value>Managed folders of the group</value>
+    <comment>Settings, header of ManagedFoldersSection while no group is selected.</comment>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Group" xml:space="preserve">
+    <value>Managed folders of the group {0}</value>
+    <comment>Settings, header of ManagedFoldersSection. {0} = name of the selected group.</comment>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Hint" xml:space="preserve">
+    <value>Folders directly in the main folder on the server that are transferred whole – with subfolders and all files, without backups. On the PC and on the NAS they lie directly in the root folder of the group.</value>
+    <comment>Settings, hint at the top of ManagedFoldersSection.</comment>
+  </data>
+  <data name="Settings_ManagedFoldersTab" xml:space="preserve">
+    <value>Managed folders</value>
+    <comment>Settings, header of the tab ManagedFoldersTab: the managed folders of the selected group (M3b).</comment>
+  </data>
+  <data name="Settings_NasMirror_ToolTip" xml:space="preserve">
+    <value>In the temporary mode, the NAS is not used as a mirror – leave the field empty.</value>
+    <comment>Settings, tooltip of the row Mirror in the temporary mode: its empty field and its state not used.</comment>
+  </data>
+  <data name="Settings_NasRoot_ToolTip" xml:space="preserve">
+    <value>Optional – without it, the NAS is skipped for this group.</value>
+    <comment>Settings, tooltip of the empty field of the root folder on the NAS and of its state not set.</comment>
+  </data>
+  <data name="Settings_NasUnavailable_ToolTip" xml:space="preserve">
+    <value>No answer within {0} s – is the NAS switched on and reachable on the network?</value>
+    <comment>Settings, tooltip of the state unavailable of a folder on the NAS. {0} = time limit in seconds.</comment>
+  </data>
+  <data name="Settings_NoGroupSelected" xml:space="preserve">
+    <value>Add a folder group or select one in the list.</value>
+    <comment>Settings, text in GroupFoldersSection and TrackedFilesSection while no group is selected.</comment>
+  </data>
+  <data name="Settings_NoManagedFolderSelected" xml:space="preserve">
+    <value>Select a folder in the list to see where it lies on the server, the PC and the NAS.</value>
+    <comment>Settings, ManagedFolderOverview when no managed folder is selected.</comment>
+  </data>
+  <data name="Settings_PcAndNasSection" xml:space="preserve">
+    <value>PC and NAS</value>
+    <comment>Settings, header of PcAndNasSection on the tab FolderNamesAndSyncTab: the temporary mode with the working folders on the NAS and the automatic synchronization PC → NAS.</comment>
+  </data>
+  <data name="Settings_PcUnavailable_ToolTip" xml:space="preserve">
+    <value>No answer within {0} s – is the drive connected?</value>
+    <comment>Settings, tooltip of the state unavailable of a folder on the PC. {0} = time limit in seconds.</comment>
+  </data>
+  <data name="Settings_PickManagedFolder_Title" xml:space="preserve">
+    <value>Select a folder in the main folder of the group {0}</value>
+    <comment>Settings, title of the dialog of AddManagedFolderButton. {0} = name of the group.</comment>
+  </data>
+  <data name="Settings_PickNasRoot_Title" xml:space="preserve">
+    <value>Select the root folder of the group on the NAS</value>
+    <comment>Settings, title of the dialog of Windows after the button … at the root folder on the NAS.</comment>
+  </data>
+  <data name="Settings_PickPcRoot_Title" xml:space="preserve">
+    <value>Select the root folder of the group on the PC</value>
+    <comment>Settings, title of the dialog of Windows after the button … at the root folder on the PC.</comment>
+  </data>
+  <data name="Settings_PickServerFiles_Title" xml:space="preserve">
+    <value>Select files in the main folder of the group on the company server</value>
+    <comment>Settings, title of the dialog of Windows after AddFromServerButton.</comment>
+  </data>
+  <data name="Settings_PickServerRoot_Title" xml:space="preserve">
+    <value>Select the main folder of the group on the company server</value>
+    <comment>Settings, title of the dialog of Windows after the button … at the main folder on the server.</comment>
+  </data>
+  <data name="Settings_PickWorkingRoot_Title" xml:space="preserve">
+    <value>Select the root folder of the working folders of the group on the NAS</value>
+    <comment>Title of the dialog of Windows for the root folder of the working folders in the temporary mode (instead of Settings_PickPcRoot_Title).</comment>
+  </data>
+  <data name="Settings_RemoveGroup" xml:space="preserve">
+    <value>Remove group</value>
+    <comment>Settings, RemoveGroupButton in FolderGroupsSection.</comment>
+  </data>
+  <data name="Settings_RemoveGroup_Confirm" xml:space="preserve">
+    <value>Remove the group {0} (files: {1}) from the list? The folders and files on the server, on the PC and on the NAS are not deleted.</value>
+    <comment>Settings, question before a group with files is removed. {0} = name of the group, {1} = number of its files.</comment>
+  </data>
+  <data name="Settings_RemoveGroup_ConfirmFolders" xml:space="preserve">
+    <value>Remove the group {0} (files: {1}, managed folders: {2}) from the list? The folders and files on the server, on the PC and on the NAS are not deleted.</value>
+    <comment>Settings, question before a group with managed folders is removed. {0} = name of the group, {1} = number of its files, {2} = number of its managed folders.</comment>
+  </data>
+  <data name="Settings_RemoveGroup_ToolTip" xml:space="preserve">
+    <value>Removes the group and its files from the list. The folders and files on the server, on the PC and on the NAS are not deleted.</value>
+    <comment>Settings, tooltip of RemoveGroupButton.</comment>
+  </data>
+  <data name="Settings_RemoveManagedFolder" xml:space="preserve">
+    <value>Remove selected</value>
+    <comment>Settings, RemoveManagedFolderButton in ManagedFoldersSection (a folder: in German masculine, in Czech feminine).</comment>
+  </data>
+  <data name="Settings_RemoveManagedFolder_Question" xml:space="preserve">
+    <value>Remove the managed folder {0} from the list? Folders and files on the server, on the PC and on the NAS are not deleted.</value>
+    <comment>Settings, question of RemoveManagedFolderButton. {0} = name of the folder.</comment>
+  </data>
+  <data name="Settings_RemoveManagedFolder_ToolTip" xml:space="preserve">
+    <value>Removes the selected folder from the list; nothing is deleted on the server, the PC or the NAS.</value>
+    <comment>Settings, tooltip of RemoveManagedFolderButton.</comment>
+  </data>
+  <data name="Settings_RemoveSelected" xml:space="preserve">
+    <value>Remove selected</value>
+    <comment>Settings, RemoveSelectedButton in TrackedFilesSection.</comment>
+  </data>
+  <data name="Settings_RemoveSelected_ToolTip" xml:space="preserve">
+    <value>Removes the file from the list. The file and its copies on the server, on the PC and on the NAS are not deleted.</value>
+    <comment>Settings, tooltip of RemoveSelectedButton.</comment>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Save</value>
+    <comment>Settings, SaveButton in SettingsFooter.</comment>
+  </data>
+  <data name="Settings_SaveFailed" xml:space="preserve">
+    <value>The settings could not be saved: {0}</value>
+    <comment>Log and error panel of the window Settings, which opens again with the unsaved values. {0} = technical reason (in English).</comment>
+  </data>
+  <data name="Settings_Save_ToolTip" xml:space="preserve">
+    <value>Save the settings (Ctrl+S)</value>
+    <comment>Settings, tooltip of SaveButton; Ctrl+S is the shortcut (Strg+S on German keyboards).</comment>
+  </data>
+  <data name="Settings_SavedTo" xml:space="preserve">
+    <value>Settings are saved to: {0}</value>
+    <comment>Settings, SettingsFooter. {0} = full path of settings.json.</comment>
+  </data>
+  <data name="Settings_ServerMainMissing_ToolTip" xml:space="preserve">
+    <value>On the server, StorageFerry creates only the Backup, not the main folder – check the path.</value>
+    <comment>Settings, tooltip of the state missing of the main folder on the server.</comment>
+  </data>
+  <data name="Settings_ServerUnavailable_ToolTip" xml:space="preserve">
+    <value>No answer within {0} s – is the VPN connected?</value>
+    <comment>Settings, tooltip of the state unavailable of a folder on the server. {0} = time limit in seconds.</comment>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Settings, title of the window.</comment>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Active" xml:space="preserve">
+    <value>Active</value>
+    <comment>Settings, header of a column of TrackedFilesGrid: the file is active (check box).</comment>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File" xml:space="preserve">
+    <value>File (with extension)</value>
+    <comment>Settings, header of a column of TrackedFilesGrid: name of the file with its extension.</comment>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File_ToolTip" xml:space="preserve">
+    <value>Name of the file with its extension, as on the server.</value>
+    <comment>Settings, tooltip of the column File in TrackedFilesGrid (first line; the second is Settings_EditInList_ToolTip).</comment>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Settings, header of a column of TrackedFilesGrid: name shown in the lists.</comment>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name_ToolTip" xml:space="preserve">
+    <value>Name in the list. If it stays empty, the file name is used.</value>
+    <comment>Settings, tooltip of the column Name in TrackedFilesGrid (first line; the second is Settings_EditInList_ToolTip).</comment>
+  </data>
+  <data name="Settings_TrackedFilesSection" xml:space="preserve">
+    <value>Files of the group</value>
+    <comment>Settings, header of TrackedFilesSection while no group is selected.</comment>
+  </data>
+  <data name="Settings_TrackedFilesSection_Group" xml:space="preserve">
+    <value>Files of the group {0}</value>
+    <comment>Settings, header of TrackedFilesSection. {0} = name of the selected group.</comment>
+  </data>
+  <data name="Settings_TrackedFilesSection_Hint" xml:space="preserve">
+    <value>The files lie directly in the main folder of the group on the server. Inactive files are not shown in the main window and are not synchronized.</value>
+    <comment>Settings, hint above TrackedFilesGrid.</comment>
+  </data>
+  <data name="Settings_UpdatesSection" xml:space="preserve">
+    <value>Updates</value>
+    <comment>Header of the block.</comment>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas" xml:space="preserve">
+    <value>Working folders on the NAS (temporary)</value>
+    <comment>Settings, check box of the temporary mode (docs/rozbor_m1c.md): the working folders of all groups are on the NAS. It applies to the whole application on this computer.</comment>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas_Hint" xml:space="preserve">
+    <value>Applies to the whole application on this computer. The working folders of the groups ({0}, {1}, {2}, {3}) are then on the NAS and the files are opened right from there; the NAS as a mirror and the automatic synchronization are not used.</value>
+    <comment>Settings, hint under the check box WorkingFoldersOnNas. {0}–{3} = the names of the folders Current, Working, Backup and Archive as set in the settings (they may be in another language than the application).</comment>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} kB</value>
+    <comment>Size of a file under 1 MB. {0} = kilobytes.</comment>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>Size of a file from 1 MB on. {0} = megabytes with one decimal.</comment>
+  </data>
+  <data name="Status_ChangedOnServer" xml:space="preserve">
+    <value>Changed on server</value>
+    <comment>Status: the file on the server was saved since the baseline.</comment>
+  </data>
+  <data name="Status_Conflict" xml:space="preserve">
+    <value>Conflict</value>
+    <comment>Status: the file was changed on the server and in the working copy (decision of 30 November 2026).</comment>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Error</value>
+    <comment>Status: the check of the file failed; the reason is in Details and in the log.</comment>
+  </data>
+  <data name="Status_Locked" xml:space="preserve">
+    <value>In use</value>
+    <comment>Status: somebody has the file on the server open (lock of LibreOffice or Office).</comment>
+  </data>
+  <data name="Status_ModifiedNotChecked" xml:space="preserve">
+    <value>Modified on PC</value>
+    <comment>Status after the start: the working copy was modified, the server was not checked yet.</comment>
+  </data>
+  <data name="Status_ModifiedNotChecked_OnNas" xml:space="preserve">
+    <value>Modified on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="Status_ModifiedOnPc" xml:space="preserve">
+    <value>Ready to upload</value>
+    <comment>Status: the working copy was modified, the server not.</comment>
+  </data>
+  <data name="Status_NewOnPc" xml:space="preserve">
+    <value>New – PC only</value>
+    <comment>Status: the file exists only as a working copy; the upload creates it on the server.</comment>
+  </data>
+  <data name="Status_NewOnPc_OnNas" xml:space="preserve">
+    <value>New – NAS only</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="Status_NotChecked" xml:space="preserve">
+    <value>Not checked</value>
+    <comment>Status of a file (badge in FilesGrid): the server has not been checked yet.</comment>
+  </data>
+  <data name="Status_NotDownloaded" xml:space="preserve">
+    <value>Not downloaded</value>
+    <comment>Status: the file was never downloaded by the application (no baseline).</comment>
+  </data>
+  <data name="Status_Ok" xml:space="preserve">
+    <value>Unchanged</value>
+    <comment>Status: the working copy and the server match the baseline.</comment>
+  </data>
+  <data name="Status_PcFileMissing" xml:space="preserve">
+    <value>Missing on PC</value>
+    <comment>Status: there is a baseline, but the working copy is missing.</comment>
+  </data>
+  <data name="Status_PcFileMissing_OnNas" xml:space="preserve">
+    <value>Missing on NAS</value>
+    <comment>The same in the temporary mode (the working folders are on the NAS).</comment>
+  </data>
+  <data name="Status_ServerFileMissing" xml:space="preserve">
+    <value>Missing on server</value>
+    <comment>Status: the file or the main folder is missing on the server.</comment>
+  </data>
+  <data name="Status_ServerUnavailable" xml:space="preserve">
+    <value>Server unavailable</value>
+    <comment>Status: the server does not answer within the time limit (no VPN).</comment>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>Drive unavailable</value>
+    <comment>Status: the drive of the working folders does not answer (e.g. a disconnected USB disk).</comment>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>NAS unavailable</value>
+    <comment>Status in the temporary mode: the working folders on the NAS do not answer.</comment>
+  </data>
+  <data name="Update_BadPackage" xml:space="preserve">
+    <value>The downloaded file does not match the signed list, so it was deleted.</value>
+    <comment>Reason in the log and in the settings: the downloaded package has another SHA-256 than the signed list says.</comment>
+  </data>
+  <data name="Update_BadSignature" xml:space="preserve">
+    <value>The list of versions does not have a valid signature, so nothing was downloaded. Do not install the new version by hand either until you know why.</value>
+    <comment>Reason in the log and in the settings: no key of the application signed the list of versions.</comment>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+    <comment>Result of Check now. {0} = version that runs.</comment>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>{0} did not answer within {1} s.</value>
+    <comment>Reason in Log_UpdateCheckFailed and Log_UpdateFailed. {0} = GitHub, {1} = seconds.</comment>
+  </data>
+  <data name="Update_NoKeys" xml:space="preserve">
+    <value>This version does not contain the keys for checking new versions, so it does not look for them.</value>
+    <comment>The same place. Only in a program built without the public signing keys (ReleaseKeys).</comment>
+  </data>
+  <data name="Update_NotPackaged" xml:space="preserve">
+    <value>This copy cannot be updated from the application: it was not started from the installation or from the portable folder.</value>
+    <comment>In the block Updates of the window Settings, instead of the result of Check now.</comment>
+  </data>
+  <data name="Update_NotWritable" xml:space="preserve">
+    <value>You cannot write to the folder of the application ({0}), so it cannot be updated there. Move it to a folder in your profile.</value>
+    <comment>The same place. {0} = folder of the application.</comment>
+  </data>
+  <data name="Update_OnNetwork" xml:space="preserve">
+    <value>The application runs from a network folder ({0}) and cannot be updated there. Copy it to a folder on this computer.</value>
+    <comment>The same place. {0} = folder of the application.</comment>
+  </data>
+  <data name="Update_Question" xml:space="preserve">
+    <value>Update {0} from {1} to {2}?
+
+{3} MB will be downloaded. Then {0} closes and the new version starts. Your settings and files stay as they are.</value>
+    <comment>Question before the download of a new version; the default answer is No. {0} = name of the application, {1} = version that runs, {2} = new version, {3} = size in MB.</comment>
+  </data>
+  <data name="Upload_Blocked_ChangedOnServer" xml:space="preserve">
+    <value>The file was saved on the server on {0}, after your download – download the fresh version and carry your changes over.</value>
+    <comment>Reason (red) why a file cannot be uploaded. {0} = date and time of the last save on the server.</comment>
+  </data>
+  <data name="Upload_Blocked_ContentNotBase" xml:space="preserve">
+    <value>The content of the file on the server does not match the downloaded version – download the fresh version.</value>
+    <comment>Reason (red) why a file cannot be uploaded: the time and the size match the baseline, the SHA-256 does not.</comment>
+  </data>
+  <data name="Upload_Blocked_NotDownloaded" xml:space="preserve">
+    <value>The application has not downloaded the file yet, so it does not know whether it changed on the server. Download it first and carry your changes over.</value>
+    <comment>Reason (red) why a file without a baseline cannot be uploaded.</comment>
+  </data>
+  <data name="Upload_Blocked_ServerLocked" xml:space="preserve">
+    <value>The file on the server is open – {0}. Wait until it is closed.</value>
+    <comment>Reason (red) why a file cannot be uploaded. {0} = who, where and since when (Lock_*).</comment>
+  </data>
+  <data name="Upload_Blocked_WorkingLocked" xml:space="preserve">
+    <value>The working copy is open – {0}. Save and close it, then upload again.</value>
+    <comment>Reason (red) why a file cannot be uploaded. {0} = who, where and since when (Lock_*).</comment>
+  </data>
+  <data name="Upload_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Button of the window of the upload; Esc does the same.</comment>
+  </data>
+  <data name="Upload_Confirm" xml:space="preserve">
+    <value>Upload selected</value>
+    <comment>Button of the window of the upload (dark purple – send).</comment>
+  </data>
+  <data name="Upload_Explanation" xml:space="preserve">
+    <value>Right before writing, the application checks again that nobody has the file open and that it has not changed on the server. Each file is written to the server twice: the previous version goes to the folder {0}, then the new version replaces the file. In the working folders the working copy is saved to the folder {1} and the folder {2} gets the uploaded version. Files that cannot be uploaded are grey with the reason.</value>
+    <comment>Explanation under the heading of the window of the upload. {0} = name of the folder Backup on the server, {1} = of the folder Backup, {2} = of the folder Current.</comment>
+  </data>
+  <data name="Upload_Folder_Baselines" xml:space="preserve">
+    <value>The baseline is saved for files that are the same on both sides: {0}.</value>
+    <comment>Window Upload – confirmation, managed folder: files without a baseline that are the same on both sides (docs/rozbor_m3b.md, 4.5). {0} = number of files.</comment>
+  </data>
+  <data name="Upload_Folder_Blocked" xml:space="preserve">
+    <value>Cannot be uploaded ({0}):</value>
+    <comment>Window Upload – confirmation, managed folder: group of files that cannot be uploaded (grey with the reason). {0} = number of files.</comment>
+  </data>
+  <data name="Upload_Folder_InUseOnPc" xml:space="preserve">
+    <value>The copy on the PC is open – {0}. Save and close it, then upload again.</value>
+    <comment>Window Upload – confirmation and log, managed folder: why a file cannot be uploaded. {0} = who has it open (Lock_*).</comment>
+  </data>
+  <data name="Upload_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>The copy on the NAS is open – {0}. Save and close it, then upload again.</value>
+    <comment>Temporary mode variant of Upload_Folder_InUseOnPc.</comment>
+  </data>
+  <data name="Upload_Folder_Missing" xml:space="preserve">
+    <value>The folder is missing on the server – StorageFerry does not create it.</value>
+    <comment>Window Upload – confirmation: why a managed folder cannot be uploaded.</comment>
+  </data>
+  <data name="Upload_Folder_New" xml:space="preserve">
+    <value>New files on the server ({0}):</value>
+    <comment>Window Upload – confirmation, managed folder: group of new files. {0} = number of files.</comment>
+  </data>
+  <data name="Upload_Folder_NewSubfolders" xml:space="preserve">
+    <value>New subfolders on the server ({0}):</value>
+    <comment>Window Upload – confirmation, managed folder: the subfolders the upload creates for the checked files (full paths below). {0} = number of folders.</comment>
+  </data>
+  <data name="Upload_Folder_NoBackupWarning" xml:space="preserve">
+    <value>The previous versions of these files are not saved anywhere.</value>
+    <comment>Window Upload – confirmation, managed folder: orange warning under the overwritten files.</comment>
+  </data>
+  <data name="Upload_Folder_Overwritten" xml:space="preserve">
+    <value>Overwritten on the server without a backup ({0}):</value>
+    <comment>Window Upload – confirmation, managed folder: group of changed files that overwrite the server. {0} = number of files.</comment>
+  </data>
+  <data name="Upload_Folder_Return" xml:space="preserve">
+    <value>Deleted on the server – return ({0}):</value>
+    <comment>Window Upload – confirmation, managed folder: group of files deleted on the server, not checked by default. {0} = number of files.</comment>
+  </data>
+  <data name="Upload_Folder_SavedOnPc" xml:space="preserve">
+    <value>saved on the PC on {0}</value>
+    <comment>Window Upload – confirmation, managed folder: grey note of an overwritten file. {0} = date and time.</comment>
+  </data>
+  <data name="Upload_Folder_SavedOnPc_OnNas" xml:space="preserve">
+    <value>saved on the NAS on {0}</value>
+    <comment>Temporary mode variant of Upload_Folder_SavedOnPc.</comment>
+  </data>
+  <data name="Upload_FoldersExplanation" xml:space="preserve">
+    <value>Files in managed folders are written to the server without backups: new ones are created, changed ones overwrite the version on the server that has not changed since the last download or upload. Nothing is deleted.</value>
+    <comment>Window Upload – confirmation: sentence of the header when managed folders are in the window (docs/rozbor_m3b.md, 7.1).</comment>
+  </data>
+  <data name="Upload_FromInternet" xml:space="preserve">
+    <value>file from the internet (its mark is copied too)</value>
+    <comment>Window Upload: grey note under a file of a managed folder whose copy on the PC has the mark "file from the internet" of Windows (Zone.Identifier); the file on the server gets it too</comment>
+  </data>
+  <data name="Upload_Header" xml:space="preserve">
+    <value>The checked files will be uploaded to the company server.</value>
+    <comment>Heading of the window of the confirmation of the upload.</comment>
+  </data>
+  <data name="Upload_Item_FromInternet" xml:space="preserve">
+    <value>File from the internet: its mark is copied too.</value>
+    <comment>Window Upload: line under the writes of a managed file whose working copy has the mark "file from the internet" of Windows (Zone.Identifier); the file on the server gets it too</comment>
+  </data>
+  <data name="Upload_Item_NewFile" xml:space="preserve">
+    <value>New file on the server (working copy saved on {1}): {0}</value>
+    <comment>The only write to the server of a new file. {0} = full path of the file on the server, {1} = date and time of the last save of the working copy.</comment>
+  </data>
+  <data name="Upload_Item_NewVersion" xml:space="preserve">
+    <value>2. New version (working copy saved on {1}): {0}</value>
+    <comment>Second write to the server of a file in the window of the upload. {0} = full path of the file on the server, {1} = date and time of the last save of the working copy.</comment>
+  </data>
+  <data name="Upload_Item_ServerBackup" xml:space="preserve">
+    <value>1. Backup of the previous version: {0}</value>
+    <comment>First write to the server of a file in the window of the upload. {0} = full path of the backup in the folder Backup on the server.</comment>
+  </data>
+  <data name="Upload_Item_ServerBackupExists" xml:space="preserve">
+    <value>1. A backup with the same content is already there, no new copy: {0}</value>
+    <comment>First write to the server when the same backup is already there. {0} = full path of that backup.</comment>
+  </data>
+  <data name="Upload_Item_Versions" xml:space="preserve">
+    <value>Version: working copy {0}, server {1}</value>
+    <comment>Versions (Subject) of a file in the window of the upload. {0} = of the working copy, {1} = of the file on the server; – without a Subject.</comment>
+  </data>
+  <data name="Upload_Summary" xml:space="preserve">
+    <value>Selected for upload: {0}, cannot be uploaded: {1}</value>
+    <comment>Summary at the bottom of the window of the upload. {0} = checked files, {1} = files that cannot be uploaded.</comment>
+  </data>
+  <data name="Upload_Title" xml:space="preserve">
+    <value>Upload to company – confirmation</value>
+    <comment>Title of the window of the confirmation of the upload.</comment>
+  </data>
+  <data name="WhatsNew_0_4_3" xml:space="preserve">
+    <value>The first public version, as an installer or as a portable folder.
+Updates from the application: StorageFerry reads the list of versions on GitHub and installs a new version only when you click the button.
+When the connection to the server breaks in the middle of a managed folder, the rest of the folder is left out at once and reported.
+The tab Language and updates in Settings shows the version of .NET, the license and a link to the source code.</value>
+    <comment>Changes of version 0.4.3, one on each line; the English ones are also on the page of the release. The last line names the window Settings and its tab Language and updates.</comment>
+  </data>
+  <data name="WhatsNew_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>What's new</value>
+    <comment>Title of the window after the first start of a new version.</comment>
+  </data>
+  <data name="WhatsNew_Version" xml:space="preserve">
+    <value>What's new in version {0}</value>
+    <comment>Header of the changes of one version. {0} = version.</comment>
+  </data>
+</root>

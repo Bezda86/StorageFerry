@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "StorageFerry": {
+      "commandName": "Project"
+    },
+    "StorageFerry (en)": {
+      "commandName": "Project",
+      "commandLineArgs": "--lang en"
+    },
+    "StorageFerry (de)": {
+      "commandName": "Project",
+      "commandLineArgs": "--lang de"
+    },
+    "StorageFerry (cs)": {
+      "commandName": "Project",
+      "commandLineArgs": "--lang cs"
+    },
+    "StorageFerry (test data)": {
+      "commandName": "Project",
+      "commandLineArgs": "--data \"%LOCALAPPDATA%\\StorageFerry-test\""
+    }
+  }
+}

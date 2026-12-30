@@ -1,0 +1,1816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Czech texts of the user interface: translation of Strings.resx, terms in docs/slovnicek.md. -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About_License" xml:space="preserve">
+    <value>Svobodný software pod licencí GNU General Public License, verze 3, s výslovným povolením navíc. Za podmínek této licence ho smíte šířit a upravovat. Je bez záruky. Celé texty jsou v souborech LICENSE a NOTICE.txt ve složce aplikace.</value>
+  </data>
+  <data name="About_SourceCode" xml:space="preserve">
+    <value>Zdrojový kód na GitHubu</value>
+  </data>
+  <data name="AppData_ConvertCopyFailed" xml:space="preserve">
+    <value>{0} se při příštím uložení převede na verzi 3; kopii dosavadního souboru se nepodařilo uložit ({1}).</value>
+  </data>
+  <data name="AppData_ConvertedToVersion3" xml:space="preserve">
+    <value>{0} se převedl na verzi 3; dosavadní soubor je uložen jako {1}.</value>
+  </data>
+  <data name="AppData_FileDamaged" xml:space="preserve">
+    <value>Soubor {0} je poškozený ({1}).</value>
+  </data>
+  <data name="AppData_FileDamagedSaved" xml:space="preserve">
+    <value>Soubor {0} je poškozený ({1}). Původní obsah je uložen jako {2}.</value>
+  </data>
+  <data name="AppData_NewerVersion" xml:space="preserve">
+    <value>{0} uložila novější verze StorageFerry, než je tahle ({1}). StorageFerry se teď ukončí a soubor nechá, jak je. Spusťte novější verzi, nebo si ji stáhněte z {2}.</value>
+  </data>
+  <data name="AppData_NotReadable" xml:space="preserve">
+    <value>{0} nejde otevřít ({1}). Soubor nejspíš používá jiný program. StorageFerry se teď ukončí, aby ho nepřepsal prázdnými daty. Zavřete ten program a spusťte StorageFerry znovu.</value>
+  </data>
+  <data name="AppData_SetAsideFailed" xml:space="preserve">
+    <value>{0} z jiné verze se nepodařilo odložit ({1}). StorageFerry začíná bez něj a při dalším uložení ho přepíše.</value>
+  </data>
+  <data name="AppData_UnknownVersionSetAside" xml:space="preserve">
+    <value>{0} má neznámou verzi {1}. Soubor je uložen jako {2} a StorageFerry začíná bez něj.</value>
+  </data>
+  <data name="AppData_Version1SetAside" xml:space="preserve">
+    <value>{0} z verze 0.1.0 se už nepoužívá – StorageFerry teď pracuje se skupinami složek. Soubor je uložen jako {1}.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>{0} už běží.</value>
+  </data>
+  <data name="App_DataFolderInProgram" xml:space="preserve">
+    <value>Složka zadaná parametrem {0} leží ve složce aplikace ({1}). Aktualizace nebo odinstalování by data v ní smazaly. Zvolte jinou složku.</value>
+  </data>
+  <data name="App_DataFolderInvalid" xml:space="preserve">
+    <value>Parametr {0} potřebuje úplnou cestu ke složce (zadáno: {1}).</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>StorageFerry</value>
+  </data>
+  <data name="App_RestartFailed" xml:space="preserve">
+    <value>Restart se nepodařil: {0}
+
+Nový jazyk se projeví při příštím spuštění.</value>
+  </data>
+  <data name="App_UnexpectedError" xml:space="preserve">
+    <value>Nastala neočekávaná chyba:
+
+{0}</value>
+  </data>
+  <data name="App_Version" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
+  <data name="App_VersionWithCommit" xml:space="preserve">
+    <value>Verze {0} ({1})</value>
+  </data>
+  <data name="Check_ChangedOnServer" xml:space="preserve">
+    <value>Na serveru uloženo {0} – stáhněte čerstvou verzi.</value>
+  </data>
+  <data name="Check_Conflict" xml:space="preserve">
+    <value>Na serveru uloženo {0} a pracovní kopie má nenahrané změny. Stáhněte čerstvou verzi (pracovní kopie se předtím uloží do Zálohy) a změny přeneste.</value>
+  </data>
+  <data name="Check_CurrentLocked" xml:space="preserve">
+    <value>Kopie ve složce {0} je otevřená – {1}. Upravujte raději pracovní kopii.</value>
+  </data>
+  <data name="Check_CurrentModified" xml:space="preserve">
+    <value>Kopie ve složce {0} se liší od stažené verze – složka {0} se neupravuje; příští stažení tuto kopii uloží do složky {1}.</value>
+  </data>
+  <data name="Check_Error" xml:space="preserve">
+    <value>Kontrola selhala: {0}</value>
+  </data>
+  <data name="Check_FolderIsLink" xml:space="preserve">
+    <value>Složka {0} je odkaz a může vést jinam – StorageFerry přes něj nezapisuje.</value>
+  </data>
+  <data name="Check_FolderNotCreatedYet" xml:space="preserve">
+    <value>Složka {0} zatím neexistuje – vytvoří ji první stažení.</value>
+  </data>
+  <data name="Check_FoldersInvalid" xml:space="preserve">
+    <value>Složky skupiny nejdou odvodit – zkontrolujte Nastavení.</value>
+  </data>
+  <data name="Check_ManagedFolderMissing" xml:space="preserve">
+    <value>Složka {0} na serveru chybí – StorageFerry ji tam nikdy nevytváří. Zkontrolujte Nastavení.</value>
+  </data>
+  <data name="Check_ModifiedNotChecked" xml:space="preserve">
+    <value>Pracovní kopie je upravená, server zatím není ověřený.</value>
+  </data>
+  <data name="Check_ModifiedOnPc" xml:space="preserve">
+    <value>Pracovní kopie je upravená, soubor na serveru beze změny – připraveno k nahrání.</value>
+  </data>
+  <data name="Check_NewOnPc" xml:space="preserve">
+    <value>Soubor je zatím jen v pracovní kopii – nahrání ho na serveru vytvoří.</value>
+  </data>
+  <data name="Check_NotChecked" xml:space="preserve">
+    <value>Pracovní kopie je beze změny, server zatím není ověřený.</value>
+  </data>
+  <data name="Check_NotDownloaded" xml:space="preserve">
+    <value>Zatím nestaženo – použijte Stáhnout z firmy.</value>
+  </data>
+  <data name="Check_NotDownloaded_WorkingExists" xml:space="preserve">
+    <value>Pracovní kopie existuje, ale nestáhla ji aplikace – použijte Stáhnout z firmy.</value>
+  </data>
+  <data name="Check_NotUploadedChanges" xml:space="preserve">
+    <value>Pracovní kopie má nenahrané změny.</value>
+  </data>
+  <data name="Check_Ok" xml:space="preserve">
+    <value>Pracovní kopie odpovídá souboru na serveru.</value>
+  </data>
+  <data name="Check_PcFileMissing" xml:space="preserve">
+    <value>Pracovní kopie chybí – stáhněte soubor znovu.</value>
+  </data>
+  <data name="Check_ServerFileMissing" xml:space="preserve">
+    <value>Soubor na serveru není – nepřejmenoval nebo nepřesunul ho někdo? Zkontrolujte název v Nastavení.</value>
+  </data>
+  <data name="Check_ServerLocked" xml:space="preserve">
+    <value>Soubor na serveru je otevřený – {0}.</value>
+  </data>
+  <data name="Check_ServerMainFolderMissing" xml:space="preserve">
+    <value>Hlavní složka skupiny na serveru neexistuje ({0}) – zkontrolujte cestu v Nastavení.</value>
+  </data>
+  <data name="Check_ServerUnavailable" xml:space="preserve">
+    <value>Server neodpovídá do {0} s – je připojená VPN?</value>
+  </data>
+  <data name="Check_StoppedAnswering" xml:space="preserve">
+    <value>Bez odpovědi během kontroly (do {1} s): {0}</value>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>Pracovní složky ({0}) neodpovídají do {1} s – je disk připojený?</value>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>Pracovní složky na NAS ({0}) neodpovídají do {1} s – je NAS zapnutý a dostupný v síti?</value>
+  </data>
+  <data name="Check_WorkingLocked" xml:space="preserve">
+    <value>Pracovní kopie je otevřená – {0}.</value>
+  </data>
+  <data name="Download_Blocked_CurrentLocked" xml:space="preserve">
+    <value>Kopie ve složce {0} je otevřená – {1}. Zavřete ji a stáhněte znovu.</value>
+  </data>
+  <data name="Download_Blocked_WorkingLocked" xml:space="preserve">
+    <value>Pracovní kopie je otevřená – {0}. Zavřete ji a stáhněte znovu.</value>
+  </data>
+  <data name="Download_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Download_Confirm" xml:space="preserve">
+    <value>Stáhnout vybrané</value>
+  </data>
+  <data name="Download_Explanation" xml:space="preserve">
+    <value>Verze ze serveru se uloží do složky {0} a zkopíruje do složek {1} a {2}. Upravená pracovní kopie se přepíše, jen když ji zaškrtnete, a předtím se uloží do složky {0}. Soubory, které stáhnout nejde, jsou šedé s důvodem.</value>
+  </data>
+  <data name="Download_Folder_Baselines" xml:space="preserve">
+    <value>Výchozí bod se zapíše u souborů, které jsou na obou stranách stejné: {0}.</value>
+  </data>
+  <data name="Download_Folder_Copies" xml:space="preserve">
+    <value>Ze serveru do {0}: nové soubory: {1}, změněné: {2}.</value>
+  </data>
+  <data name="Download_Folder_GroupBlocked" xml:space="preserve">
+    <value>Nelze stáhnout ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupChanged" xml:space="preserve">
+    <value>Změněné ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupNew" xml:space="preserve">
+    <value>Nové ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupReturn" xml:space="preserve">
+    <value>Smazané na PC – vrátit ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupReturn_OnNas" xml:space="preserve">
+    <value>Smazané na NAS – vrátit ({0})</value>
+  </data>
+  <data name="Download_Folder_InUseOnPc" xml:space="preserve">
+    <value>Kopie na PC je otevřená – {0}. Zavřete ji a stáhněte znovu.</value>
+  </data>
+  <data name="Download_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Kopie na NAS je otevřená – {0}. Zavřete ji a stáhněte znovu.</value>
+  </data>
+  <data name="Download_Folder_NewSubfolders" xml:space="preserve">
+    <value>Nové podsložky na PC: {0}</value>
+  </data>
+  <data name="Download_Folder_NewSubfolders_OnNas" xml:space="preserve">
+    <value>Nové podsložky na NAS: {0}</value>
+  </data>
+  <data name="Download_Folder_NoBackup" xml:space="preserve">
+    <value>Změněné soubory přepíšou kopie na PC, které se od posledního stažení nebo nahrání nezměnily – bez zálohy.</value>
+  </data>
+  <data name="Download_Folder_NoBackup_OnNas" xml:space="preserve">
+    <value>Změněné soubory přepíšou kopie na NAS, které se od posledního stažení nebo nahrání nezměnily – bez zálohy.</value>
+  </data>
+  <data name="Download_Folder_Nothing" xml:space="preserve">
+    <value>Na serveru není nic nového.</value>
+  </data>
+  <data name="Download_FoldersExplanation" xml:space="preserve">
+    <value>Soubory ve spravovaných složkách se kopírují na PC bez záloh; změněná kopie na PC se nikdy nepřepíše.</value>
+  </data>
+  <data name="Download_FoldersExplanation_OnNas" xml:space="preserve">
+    <value>Soubory ve spravovaných složkách se kopírují na NAS bez záloh; změněná kopie na NAS se nikdy nepřepíše.</value>
+  </data>
+  <data name="Download_Header" xml:space="preserve">
+    <value>Z firemního serveru se stáhnou zaškrtnuté soubory.</value>
+  </data>
+  <data name="Download_Item_CurrentBackup" xml:space="preserve">
+    <value>Kopie ve složce {0} se liší od stažené verze; předtím se uloží do složky {1}.</value>
+  </data>
+  <data name="Download_Item_NotDownloadedDiffers" xml:space="preserve">
+    <value>Pracovní kopii nestáhla aplikace a liší se od verze na serveru. Když ji zaškrtnete, uloží se do složky {0} jako „{1}“ a pak se přepíše.</value>
+  </data>
+  <data name="Download_Item_NothingNew" xml:space="preserve">
+    <value>Pracovní kopie odpovídá souboru na serveru – není co nového stáhnout.</value>
+  </data>
+  <data name="Download_Item_OverwritesChanges" xml:space="preserve">
+    <value>Pracovní kopie má změny, které nejsou na serveru. Když ji zaškrtnete, uloží se do složky {0} jako „{1}“ a pak se přepíše.</value>
+  </data>
+  <data name="Download_Item_SameAsServer" xml:space="preserve">
+    <value>Pracovní kopie má stejný obsah jako verze na serveru; nezálohuje se.</value>
+  </data>
+  <data name="Download_Item_SavedOnServer" xml:space="preserve">
+    <value>Na serveru uloženo {0}.</value>
+  </data>
+  <data name="Download_Item_ServerLocked" xml:space="preserve">
+    <value>Soubor na serveru je otevřený – {0}. Stáhne se poslední uložená verze.</value>
+  </data>
+  <data name="Download_OverwriteQuestion" xml:space="preserve">
+    <value>Pracovní kopie těchto souborů mají změny, které nejsou na serveru: {0}. Předtím se uloží do složky {1}. Přepsat je verzí ze serveru?</value>
+  </data>
+  <data name="Download_Summary" xml:space="preserve">
+    <value>Vybráno ke stažení: {0}, nelze stáhnout: {1}</value>
+  </data>
+  <data name="Download_Title" xml:space="preserve">
+    <value>Stáhnout z firmy – výběr</value>
+  </data>
+  <data name="FolderDetails_Conflicts" xml:space="preserve">
+    <value>konflikty: {0}</value>
+  </data>
+  <data name="FolderDetails_Deleted" xml:space="preserve">
+    <value>smazané: {0}</value>
+  </data>
+  <data name="FolderDetails_Errors" xml:space="preserve">
+    <value>chyby: {0}</value>
+  </data>
+  <data name="FolderDetails_Files" xml:space="preserve">
+    <value>Souborů: {0}</value>
+  </data>
+  <data name="FolderDetails_FromPc" xml:space="preserve">
+    <value>z PC: {0}</value>
+  </data>
+  <data name="FolderDetails_FromPc_OnNas" xml:space="preserve">
+    <value>z NAS: {0}</value>
+  </data>
+  <data name="FolderDetails_FromServer" xml:space="preserve">
+    <value>ze serveru: {0}</value>
+  </data>
+  <data name="FolderDetails_InUse" xml:space="preserve">
+    <value>otevřené: {0}</value>
+  </data>
+  <data name="FolderDetails_MassChange" xml:space="preserve">
+    <value>hromadná změna: {0}</value>
+  </data>
+  <data name="FolderDetails_NotTransferred" xml:space="preserve">
+    <value>nepřenáší se: {0}</value>
+  </data>
+  <data name="FolderDetails_PcOnly" xml:space="preserve">
+    <value>Na PC: nové {0}, změněné {1}, smazané {2} – zkontrolujte server (F5).</value>
+  </data>
+  <data name="FolderDetails_PcOnly_OnNas" xml:space="preserve">
+    <value>Na NAS: nové {0}, změněné {1}, smazané {2} – zkontrolujte server (F5).</value>
+  </data>
+  <data name="FolderDetails_Skipped" xml:space="preserve">
+    <value>vynechané: {0}</value>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc" xml:space="preserve">
+    <value>Změněn na PC</value>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Změněn na NAS</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc" xml:space="preserve">
+    <value>Smazán na PC</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Smazán na NAS</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnServer" xml:space="preserve">
+    <value>Smazán na serveru</value>
+  </data>
+  <data name="FolderFileStatus_NewOnPc" xml:space="preserve">
+    <value>Nový na PC</value>
+  </data>
+  <data name="FolderFileStatus_NewOnPc_OnNas" xml:space="preserve">
+    <value>Nový na NAS</value>
+  </data>
+  <data name="FolderFileStatus_NewOnServer" xml:space="preserve">
+    <value>Nový na serveru</value>
+  </data>
+  <data name="FolderFileStatus_NotCompared" xml:space="preserve">
+    <value>Neporovnáno</value>
+  </data>
+  <data name="FolderFileStatus_NotTransferred" xml:space="preserve">
+    <value>Nepřenáší se</value>
+  </data>
+  <data name="FolderFile_BlockedName" xml:space="preserve">
+    <value>V názvu je neviditelný znak, který mění směr písma ({0}); program tak může vypadat jako dokument. StorageFerry soubor přenese až po přejmenování.</value>
+  </data>
+  <data name="FolderFile_BlockedType" xml:space="preserve">
+    <value>Programy, skripty, zástupce a obrazy disků ({0}) StorageFerry nepřenáší; seznam je v README.</value>
+  </data>
+  <data name="FolderFile_ChangedOnOtherSide" xml:space="preserve">
+    <value>Na druhé straně byl mezitím znovu uložen.</value>
+  </data>
+  <data name="FolderFile_ChangedOnPc" xml:space="preserve">
+    <value>Na PC změněn od posledního stažení nebo nahrání – nahrání po vašem potvrzení přepíše soubor na serveru (bez zálohy).</value>
+  </data>
+  <data name="FolderFile_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Na NAS změněn od posledního stažení nebo nahrání – nahrání po vašem potvrzení přepíše soubor na serveru (bez zálohy).</value>
+  </data>
+  <data name="FolderFile_ChangedOnServer" xml:space="preserve">
+    <value>Na serveru uložen od posledního stažení nebo nahrání – stažení přepíše kopii na PC (bez zálohy).</value>
+  </data>
+  <data name="FolderFile_ChangedOnServer_OnNas" xml:space="preserve">
+    <value>Na serveru uložen od posledního stažení nebo nahrání – stažení přepíše kopii na NAS (bez zálohy).</value>
+  </data>
+  <data name="FolderFile_Conflict" xml:space="preserve">
+    <value>Změněn na serveru i na PC – StorageFerry nepřepíše ani jednu kopii. Srovnejte obě kopie ručně (README).</value>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline" xml:space="preserve">
+    <value>Na serveru a na PC jiný obsah, zatím nestaženo – StorageFerry nepřepíše ani jednu kopii.</value>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline_OnNas" xml:space="preserve">
+    <value>Na serveru a na NAS jiný obsah, zatím nestaženo – StorageFerry nepřepíše ani jednu kopii.</value>
+  </data>
+  <data name="FolderFile_Conflict_OnNas" xml:space="preserve">
+    <value>Změněn na serveru i na NAS – StorageFerry nepřepíše ani jednu kopii. Srovnejte obě kopie ručně (README).</value>
+  </data>
+  <data name="FolderFile_DeletedOnPc" xml:space="preserve">
+    <value>Na PC smazán od posledního stažení nebo nahrání – soubor na serveru zůstává. Smažte ho tam ručně, nebo ho při stažení vraťte na PC.</value>
+  </data>
+  <data name="FolderFile_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Na NAS smazán od posledního stažení nebo nahrání – soubor na serveru zůstává. Smažte ho tam ručně, nebo ho při stažení vraťte na NAS.</value>
+  </data>
+  <data name="FolderFile_DeletedOnServer" xml:space="preserve">
+    <value>Na serveru smazán od posledního stažení nebo nahrání – kopie na PC zůstává. Smažte ji ručně, nebo soubor při nahrání vraťte na server.</value>
+  </data>
+  <data name="FolderFile_DeletedOnServer_OnNas" xml:space="preserve">
+    <value>Na serveru smazán od posledního stažení nebo nahrání – kopie na NAS zůstává. Smažte ji ručně, nebo soubor při nahrání vraťte na server.</value>
+  </data>
+  <data name="FolderFile_InUseOnPc" xml:space="preserve">
+    <value>Kopie na PC je otevřená – {0}.</value>
+  </data>
+  <data name="FolderFile_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Kopie na NAS je otevřená – {0}.</value>
+  </data>
+  <data name="FolderFile_NewOnPc" xml:space="preserve">
+    <value>Jen na PC – nahrání ho po vašem potvrzení vytvoří na serveru.</value>
+  </data>
+  <data name="FolderFile_NewOnPc_OnNas" xml:space="preserve">
+    <value>Jen na NAS – nahrání ho po vašem potvrzení vytvoří na serveru.</value>
+  </data>
+  <data name="FolderFile_NewOnServer" xml:space="preserve">
+    <value>Jen na serveru – stažení ho zkopíruje na PC.</value>
+  </data>
+  <data name="FolderFile_NewOnServer_OnNas" xml:space="preserve">
+    <value>Jen na serveru – stažení ho zkopíruje na NAS.</value>
+  </data>
+  <data name="FolderFile_NotCompared" xml:space="preserve">
+    <value>Na serveru i na PC stejná velikost, ale jiný čas – stažení porovná obsah.</value>
+  </data>
+  <data name="FolderFile_NotCompared_OnNas" xml:space="preserve">
+    <value>Na serveru i na NAS stejná velikost, ale jiný čas – stažení porovná obsah.</value>
+  </data>
+  <data name="FolderFile_SkippedOnPc" xml:space="preserve">
+    <value>Na PC je na místě {0} odkaz, skrytá nebo systémová položka – StorageFerry tam nezapisuje.</value>
+  </data>
+  <data name="FolderFile_SkippedOnPc_OnNas" xml:space="preserve">
+    <value>Na NAS je na místě {0} odkaz, skrytá nebo systémová položka – StorageFerry tam nezapisuje.</value>
+  </data>
+  <data name="FolderFile_SkippedOnServer" xml:space="preserve">
+    <value>Na serveru je na místě {0} odkaz, skrytá nebo systémová položka – StorageFerry tam nezapisuje.</value>
+  </data>
+  <data name="FolderFile_Unchanged" xml:space="preserve">
+    <value>Na serveru i na PC stejný.</value>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline" xml:space="preserve">
+    <value>Na serveru i na PC stejná velikost i čas; výchozí bod zapíše nejbližší stažení nebo nahrání.</value>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline_OnNas" xml:space="preserve">
+    <value>Na serveru i na NAS stejná velikost i čas; výchozí bod zapíše nejbližší stažení nebo nahrání.</value>
+  </data>
+  <data name="FolderFile_Unchanged_OnNas" xml:space="preserve">
+    <value>Na serveru i na NAS stejný.</value>
+  </data>
+  <data name="FolderStatus_Deleted" xml:space="preserve">
+    <value>Smazané soubory</value>
+  </data>
+  <data name="FolderStatus_DownloadAndUpload" xml:space="preserve">
+    <value>Stáhnout i nahrát</value>
+  </data>
+  <data name="FolderStatus_ToDownload" xml:space="preserve">
+    <value>Ke stažení</value>
+  </data>
+  <data name="FolderStatus_ToUpload" xml:space="preserve">
+    <value>K nahrání</value>
+  </data>
+  <data name="FolderWindow_Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="FolderWindow_ColumnPc" xml:space="preserve">
+    <value>Na PC</value>
+  </data>
+  <data name="FolderWindow_ColumnPc_OnNas" xml:space="preserve">
+    <value>Na NAS</value>
+  </data>
+  <data name="FolderWindow_ColumnServer" xml:space="preserve">
+    <value>Na serveru</value>
+  </data>
+  <data name="FolderWindow_Header" xml:space="preserve">
+    <value>Spravovaná složka {0} skupiny {1}</value>
+  </data>
+  <data name="FolderWindow_NotChecked" xml:space="preserve">
+    <value>Server se ještě nekontroloval – zkontrolujte server (F5).</value>
+  </data>
+  <data name="FolderWindow_OnlyChanges" xml:space="preserve">
+    <value>Jen soubory se změnou</value>
+  </data>
+  <data name="FolderWindow_OpenOnPc" xml:space="preserve">
+    <value>Otevřít složku na PC</value>
+  </data>
+  <data name="FolderWindow_OpenOnPc_OnNas" xml:space="preserve">
+    <value>Otevřít složku na NAS</value>
+  </data>
+  <data name="FolderWindow_OpenOnServer" xml:space="preserve">
+    <value>Otevřít složku na serveru</value>
+  </data>
+  <data name="FolderWindow_Skipped" xml:space="preserve">
+    <value>Vynecháno: {0} – systémové, dočasné a skryté soubory</value>
+  </data>
+  <data name="FolderWindow_Title" xml:space="preserve">
+    <value>Soubory složky {0}</value>
+  </data>
+  <data name="Folder_Archive" xml:space="preserve">
+    <value>Archiv</value>
+  </data>
+  <data name="Folder_Backup" xml:space="preserve">
+    <value>Záloha</value>
+  </data>
+  <data name="Folder_Current" xml:space="preserve">
+    <value>Aktuální</value>
+  </data>
+  <data name="Folder_Files" xml:space="preserve">
+    <value>Soubory ({0})</value>
+  </data>
+  <data name="Folder_MassChange" xml:space="preserve">
+    <value>Najednou se změnilo {0} z {1} souborů, proto nejsou zaškrtnuté. Když nevíte proč, nechte je tak a několik jich nejdřív otevřete: mohl je přepsat vyděračský program.</value>
+  </data>
+  <data name="Folder_NasMirror" xml:space="preserve">
+    <value>Zrcadlo</value>
+  </data>
+  <data name="Folder_Place_Nas" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="Folder_Place_Pc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="Folder_Place_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>Kořenová složka</value>
+  </data>
+  <data name="Folder_ServerBackup" xml:space="preserve">
+    <value>Záloha</value>
+  </data>
+  <data name="Folder_ServerBackupOnServer" xml:space="preserve">
+    <value>Záloha na serveru</value>
+  </data>
+  <data name="Folder_ServerMain" xml:space="preserve">
+    <value>Hlavní složka</value>
+  </data>
+  <data name="Folder_State_Checking" xml:space="preserve">
+    <value>zjišťuje se…</value>
+  </data>
+  <data name="Folder_State_Exists" xml:space="preserve">
+    <value>existuje</value>
+  </data>
+  <data name="Folder_State_Missing" xml:space="preserve">
+    <value>chybí</value>
+  </data>
+  <data name="Folder_State_NotSet" xml:space="preserve">
+    <value>nenastaveno</value>
+  </data>
+  <data name="Folder_State_NotUsed" xml:space="preserve">
+    <value>nepoužívá se</value>
+  </data>
+  <data name="Folder_State_Unavailable" xml:space="preserve">
+    <value>nedostupná</value>
+  </data>
+  <data name="Folder_Working" xml:space="preserve">
+    <value>Pracovní</value>
+  </data>
+  <data name="Language_Czech" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Lock_App_LibreOffice" xml:space="preserve">
+    <value>LibreOffice</value>
+  </data>
+  <data name="Lock_App_MicrosoftOffice" xml:space="preserve">
+    <value>Microsoft Office</value>
+  </data>
+  <data name="Lock_ByUser" xml:space="preserve">
+    <value>{0} ({1}), od {2}</value>
+  </data>
+  <data name="Lock_ByUserOnComputer" xml:space="preserve">
+    <value>{0} na počítači {1} ({2}), od {3}</value>
+  </data>
+  <data name="Lock_LeftAfterCrash" xml:space="preserve">
+    <value>{0} na tomto počítači neběží, zámek tedy zůstal nejspíš po pádu programu. Když soubor nikdo nemá otevřený, smažte soubor zámku {1}.</value>
+  </data>
+  <data name="Lock_Old" xml:space="preserve">
+    <value>Zámek je starší než den; když soubor nikdo nemá otevřený, zůstal po pádu programu – pak smažte soubor zámku {0}.</value>
+  </data>
+  <data name="Lock_OnThisComputer" xml:space="preserve">
+    <value>na tomto počítači ({0}), od {1}</value>
+  </data>
+  <data name="Lock_UnknownUser" xml:space="preserve">
+    <value>neznámý uživatel</value>
+  </data>
+  <data name="Log_AppStarted" xml:space="preserve">
+    <value>Aplikace spuštěna: {0}.</value>
+  </data>
+  <data name="Log_BackupAlreadyThere" xml:space="preserve">
+    <value>{0}: záloha se stejným obsahem už je, nová kopie nevznikla: {1}</value>
+  </data>
+  <data name="Log_CheckFailed" xml:space="preserve">
+    <value>{0}: kontrola selhala – {1}</value>
+  </data>
+  <data name="Log_CheckServerDone" xml:space="preserve">
+    <value>Kontrola serveru: {0}.</value>
+  </data>
+  <data name="Log_CheckSummaryItem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Log_CurrentBackedUp" xml:space="preserve">
+    <value>{0}: kopie ve složce {1} se lišila od stažené verze a uložila se jako „{2}“ do {3}.</value>
+  </data>
+  <data name="Log_CurrentNotUpdated" xml:space="preserve">
+    <value>{0}: kopie ve složce {1} se neaktualizovala – {2}</value>
+  </data>
+  <data name="Log_CurrentUpdated" xml:space="preserve">
+    <value>{0}: nahraná verze je v {1}.</value>
+  </data>
+  <data name="Log_DownloadDone" xml:space="preserve">
+    <value>Stažení z firmy: {0}.</value>
+  </data>
+  <data name="Log_Download_Cancelled" xml:space="preserve">
+    <value>Stažení zrušeno – nic se nezapsalo.</value>
+  </data>
+  <data name="Log_Download_CurrentAlreadyNew" xml:space="preserve">
+    <value>{0}: kopie ve složce {1} už má verzi ze serveru.</value>
+  </data>
+  <data name="Log_Download_Failed" xml:space="preserve">
+    <value>{0}: stažení selhalo – {1}. Pracovní kopie zůstala beze změny.</value>
+  </data>
+  <data name="Log_Download_Kept" xml:space="preserve">
+    <value>{0}: upravená pracovní kopie ponechána, nestaženo.</value>
+  </data>
+  <data name="Log_Download_NoAnswer" xml:space="preserve">
+    <value>{0}: nestaženo (souborů: {1}) – {2}</value>
+  </data>
+  <data name="Log_Download_ServerLocked" xml:space="preserve">
+    <value>{0}: soubor na serveru je otevřený – {1}; stažena poslední uložená verze.</value>
+  </data>
+  <data name="Log_Download_Skipped" xml:space="preserve">
+    <value>{0}: nestaženo – {1}</value>
+  </data>
+  <data name="Log_Downloaded" xml:space="preserve">
+    <value>Staženo: {0} → {1} a {2}</value>
+  </data>
+  <data name="Log_FilesAndFoldersLoaded" xml:space="preserve">
+    <value>Načteno souborů: {0}, spravovaných složek: {1}. Server zkontrolujete tlačítkem Zkontrolovat server (F5).</value>
+  </data>
+  <data name="Log_FilesLoaded" xml:space="preserve">
+    <value>Načteno souborů: {0}. Server zkontrolujete tlačítkem Zkontrolovat server (F5).</value>
+  </data>
+  <data name="Log_FolderBaselines" xml:space="preserve">
+    <value>{0}: stejný obsah na obou stranách, zapsán výchozí bod: {1}</value>
+  </data>
+  <data name="Log_FolderCreated" xml:space="preserve">
+    <value>Vytvořena složka: {0}</value>
+  </data>
+  <data name="Log_FolderCreatedOnPc" xml:space="preserve">
+    <value>{0}: vytvořené složky na PC: {1}</value>
+  </data>
+  <data name="Log_FolderCreatedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: vytvořené složky na NAS: {1}</value>
+  </data>
+  <data name="Log_FolderDeletedOnPc" xml:space="preserve">
+    <value>{0}: smazáno na PC: {1} – soubory na serveru zůstávají (Soubory složky…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: smazáno na NAS: {1} – soubory na serveru zůstávají (Soubory složky…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnServer" xml:space="preserve">
+    <value>{0}: smazáno na serveru: {1} – kopie na PC zůstávají (Soubory složky…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnServer_OnNas" xml:space="preserve">
+    <value>{0}: smazáno na serveru: {1} – kopie na NAS zůstávají (Soubory složky…).</value>
+  </data>
+  <data name="Log_FolderDownloaded" xml:space="preserve">
+    <value>{0}: staženo – {1} → {2}</value>
+  </data>
+  <data name="Log_FolderFileDownloaded" xml:space="preserve">
+    <value>{0}: staženo {1} → {2}</value>
+  </data>
+  <data name="Log_FolderFileUploaded" xml:space="preserve">
+    <value>{0}: nahráno {1} → {2} ({3})</value>
+  </data>
+  <data name="Log_FolderFile_New" xml:space="preserve">
+    <value>nový</value>
+  </data>
+  <data name="Log_FolderFile_Overwritten" xml:space="preserve">
+    <value>přepsán bez zálohy</value>
+  </data>
+  <data name="Log_FolderInvalidNames" xml:space="preserve">
+    <value>{0}: položky s neplatným názvem se vynechají ({1}): {2}.</value>
+  </data>
+  <data name="Log_FolderIsLink" xml:space="preserve">
+    <value>{0}: složka {1} je odkaz a může vést jinam – StorageFerry přes něj nezapisuje.</value>
+  </data>
+  <data name="Log_FolderLinkSkipped" xml:space="preserve">
+    <value>{0}: odkaz {1} se vynechá – StorageFerry odkazy nesleduje.</value>
+  </data>
+  <data name="Log_FolderMassChange" xml:space="preserve">
+    <value>{0}: hromadná změna ({1}) – od posledního stažení nebo nahrání se změnilo {2} z {3} souborů. Než je přenesete, zjistěte proč (README).</value>
+  </data>
+  <data name="Log_FolderMore" xml:space="preserve">
+    <value>{0}: … a další: {1} (všechny v log.txt)</value>
+  </data>
+  <data name="Log_FolderNotDownloaded" xml:space="preserve">
+    <value>{0}: nestaženo – {1}: {2}</value>
+  </data>
+  <data name="Log_FolderNotTransferred" xml:space="preserve">
+    <value>{0}: programy, skripty, zástupci, obrazy disků a názvy s neviditelným znakem se nepřenášejí ({1}): {2}.</value>
+  </data>
+  <data name="Log_FolderNotUploaded" xml:space="preserve">
+    <value>{0}: nenahráno – {1}: {2}</value>
+  </data>
+  <data name="Log_FolderPathChanged" xml:space="preserve">
+    <value>{0}: složka se v Nastavení přesunula – výchozí body jejích souborů se zahodily; příští kontrola soubory porovná znovu.</value>
+  </data>
+  <data name="Log_FolderUnavailable" xml:space="preserve">
+    <value>Složka neodpovídá do {1} s: {0}</value>
+  </data>
+  <data name="Log_FolderUploaded" xml:space="preserve">
+    <value>{0}: nahráno – {1} → {2}</value>
+  </data>
+  <data name="Log_InternetMarkLost" xml:space="preserve">
+    <value>{0}: značku „soubor z internetu“ tam nejde uložit ({1}); kopie jsou bez ní.</value>
+  </data>
+  <data name="Log_InternetMarkNotRead" xml:space="preserve">
+    <value>{0}: značku „soubor z internetu“ tam nejde přečíst ({1}); kopie jsou bez ní.</value>
+  </data>
+  <data name="Log_MassChangeNotConfirmed" xml:space="preserve">
+    <value>{0}: změněné soubory se vynechaly ({1}) – přepsání nebylo potvrzeno.</value>
+  </data>
+  <data name="Log_MovedToArchive" xml:space="preserve">
+    <value>Přesunuto do Archivu: {0} → {1}</value>
+  </data>
+  <data name="Log_NasAutoSyncDone" xml:space="preserve">
+    <value>Automatická synchronizace na NAS: {0}.</value>
+  </data>
+  <data name="Log_NasCopied" xml:space="preserve">
+    <value>{0}: zkopírováno na NAS – {1} → {2}</value>
+  </data>
+  <data name="Log_NasCopyKept_Changed" xml:space="preserve">
+    <value>{0}: kopii ve složce {1} na NAS změnilo něco jiného (uloženo {2}); před přepsáním se uložila jako {3}</value>
+  </data>
+  <data name="Log_NasCopyKept_Unknown" xml:space="preserve">
+    <value>{0}: kopie ve složce {1} na NAS byla jiná a ještě nesynchronizovaná (uloženo {2}); před přepsáním se uložila jako {3}</value>
+  </data>
+  <data name="Log_NasFolderFileCopied" xml:space="preserve">
+    <value>{0}: zkopírováno na NAS {1} → {2} ({3})</value>
+  </data>
+  <data name="Log_NasMassChange" xml:space="preserve">
+    <value>{0}: na NAS se nic nezkopírovalo – od poslední synchronizace se na PC změnilo {1} z {2} souborů. Když víte proč, použijte Synchronizovat teď a přepsání potvrďte.</value>
+  </data>
+  <data name="Log_NasMissingOnPc" xml:space="preserve">
+    <value>Na PC chybí, kopie na NAS zůstávají: {0}</value>
+  </data>
+  <data name="Log_NasNotCopied" xml:space="preserve">
+    <value>{0}: nezkopírováno na NAS ({1}) – {2}</value>
+  </data>
+  <data name="Log_NasOnlyOnNas" xml:space="preserve">
+    <value>{0}: jen na NAS, na PC ne: {1} – {2}</value>
+  </data>
+  <data name="Log_NasParentMissing" xml:space="preserve">
+    <value>{0}: složka {1} neexistuje, proto se kořenová složka na NAS nevytvořila – zkontrolujte ji v Nastavení.</value>
+  </data>
+  <data name="Log_NasPart_Backups" xml:space="preserve">
+    <value>zálohy: {0}</value>
+  </data>
+  <data name="Log_NasStoppedAnswering" xml:space="preserve">
+    <value>NAS ({0}) přestal odpovídat; zbytek zkopíruje další synchronizace.</value>
+  </data>
+  <data name="Log_NasSyncDone" xml:space="preserve">
+    <value>Synchronizace na NAS: {0}.</value>
+  </data>
+  <data name="Log_NasUnavailable" xml:space="preserve">
+    <value>NAS ({0}) neodpovídá do {1} s; co chybí, zkopíruje další synchronizace.</value>
+  </data>
+  <data name="Log_NasUpToDate" xml:space="preserve">
+    <value>Synchronizace na NAS: všechno je stejné jako na PC.</value>
+  </data>
+  <data name="Log_NasWatchFailed" xml:space="preserve">
+    <value>Ukládání ve složce {0} nejde sledovat ({1}) – automatická synchronizace se po uložení nespustí, použijte Synchronizovat teď.</value>
+  </data>
+  <data name="Log_NoFiles" xml:space="preserve">
+    <value>Zatím nejsou nastavené žádné soubory – přidejte je v Nastavení.</value>
+  </data>
+  <data name="Log_NotMovedToArchive" xml:space="preserve">
+    <value>Nepřesunuto do Archivu, přesune se příště: {0} – {1}</value>
+  </data>
+  <data name="Log_OperationNotStarted" xml:space="preserve">
+    <value>{0} Operace se nespustila – nic se nezapsalo.</value>
+  </data>
+  <data name="Log_OperationRunning" xml:space="preserve">
+    <value>Probíhá jiná operace – zkuste to za chvíli.</value>
+  </data>
+  <data name="Log_Part_Changed" xml:space="preserve">
+    <value>změněné: {0}</value>
+  </data>
+  <data name="Log_Part_New" xml:space="preserve">
+    <value>nové: {0}</value>
+  </data>
+  <data name="Log_Part_Overwritten" xml:space="preserve">
+    <value>přepsané bez zálohy: {0}</value>
+  </data>
+  <data name="Log_Part_Returned" xml:space="preserve">
+    <value>vrácené: {0}</value>
+  </data>
+  <data name="Log_PathChanged" xml:space="preserve">
+    <value>{0}: cesta se změnila – stáhněte soubor znovu.</value>
+  </data>
+  <data name="Log_ServerBackupSaved" xml:space="preserve">
+    <value>{0}: dosavadní verze uložena na serveru jako „{1}“ do {2}.</value>
+  </data>
+  <data name="Log_ServerUnavailable" xml:space="preserve">
+    <value>Server {0} neodpovídá do {1} s – je připojená VPN?</value>
+  </data>
+  <data name="Log_ServerVersionBackedUp" xml:space="preserve">
+    <value>{0}: verze ze serveru uložena jako „{1}“ do {2}.</value>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>Nastavení obsahuje chyby. Dokud je v Nastavení neopravíte a neuložíte, nic se nestáhne, nenahraje ani nesynchronizuje.</value>
+  </data>
+  <data name="Log_SettingsSaved" xml:space="preserve">
+    <value>Nastavení uloženo.</value>
+  </data>
+  <data name="Log_StateSaveFailed" xml:space="preserve">
+    <value>Stav souborů se nepodařilo uložit: {0}</value>
+  </data>
+  <data name="Log_Summary_Done" xml:space="preserve">
+    <value>hotovo {0}</value>
+  </data>
+  <data name="Log_Summary_Failed" xml:space="preserve">
+    <value>chyby {0}</value>
+  </data>
+  <data name="Log_Summary_Skipped" xml:space="preserve">
+    <value>přeskočeno {0}</value>
+  </data>
+  <data name="Log_TempLeftover" xml:space="preserve">
+    <value>Ve složce {0} zůstaly po přerušené operaci dočasné soubory aplikace {2}: {1}. Jejich obsah je neúplný nebo nepoužitý – můžete je smazat.</value>
+  </data>
+  <data name="Log_TempNotDeleted" xml:space="preserve">
+    <value>Dočasný soubor se nepodařilo smazat – můžete ho smazat: {0}</value>
+  </data>
+  <data name="Log_UnexpectedError" xml:space="preserve">
+    <value>Neočekávaná chyba: {0}</value>
+  </data>
+  <data name="Log_Unmanaged" xml:space="preserve">
+    <value>{0}, složka {1}: nespravované soubory ({2}): {3}.</value>
+  </data>
+  <data name="Log_Unmanaged_More" xml:space="preserve">
+    <value>a další {0}</value>
+  </data>
+  <data name="Log_UpdateAvailable" xml:space="preserve">
+    <value>Je k dispozici verze {0}. Nainstalujete ji tlačítkem Aktualizovat na {0}… vpravo dole.</value>
+  </data>
+  <data name="Log_UpdateCheckFailed" xml:space="preserve">
+    <value>Nepodařilo se zjistit, jestli je nová verze: {0}</value>
+  </data>
+  <data name="Log_UpdateFailed" xml:space="preserve">
+    <value>Verze {0} se nenainstalovala: {1}</value>
+  </data>
+  <data name="Log_UpdateNotInstalled" xml:space="preserve">
+    <value>Verze {0} se nenainstalovala, dál běží verze {1}. Nejspíš měl soubor aplikace otevřený jiný program. Zkuste to znovu; podrobnosti jsou v {2}.</value>
+  </data>
+  <data name="Log_Updated" xml:space="preserve">
+    <value>Aktualizováno z {0} na {1}.</value>
+  </data>
+  <data name="Log_UploadDone" xml:space="preserve">
+    <value>Nahrání do firmy: {0}.</value>
+  </data>
+  <data name="Log_Upload_Cancelled" xml:space="preserve">
+    <value>Nahrání zrušeno – na server se nic nezapsalo.</value>
+  </data>
+  <data name="Log_Upload_Failed" xml:space="preserve">
+    <value>{0}: nahrání selhalo – {1}. Soubor na serveru zůstal beze změny.</value>
+  </data>
+  <data name="Log_Upload_HashMismatch" xml:space="preserve">
+    <value>{0}: kontrola otisku kopie na serveru nesouhlasí – nahrání zrušeno, soubor na serveru zůstal beze změny.</value>
+  </data>
+  <data name="Log_Upload_NoAnswer" xml:space="preserve">
+    <value>{0}: nenahráno (souborů: {1}) – {2}</value>
+  </data>
+  <data name="Log_Upload_Skipped" xml:space="preserve">
+    <value>{0}: nenahráno – {1}</value>
+  </data>
+  <data name="Log_Upload_StateNotSaved" xml:space="preserve">
+    <value>{0}: soubor je nahraný, ale jeho výchozí bod se nepodařilo uložit ({1}). Zkontrolujte server (F5).</value>
+  </data>
+  <data name="Log_Uploaded" xml:space="preserve">
+    <value>Nahráno: {0} → {1}</value>
+  </data>
+  <data name="Log_UploadedNew" xml:space="preserve">
+    <value>Nahráno jako nový soubor: {0} → {1}</value>
+  </data>
+  <data name="Log_WorkingBackedUp" xml:space="preserve">
+    <value>{0}: pracovní kopie uložena jako „{1}“ do {2}.</value>
+  </data>
+  <data name="Main_AvailableFromMilestone" xml:space="preserve">
+    <value>Bude fungovat od milníku {0}.</value>
+  </data>
+  <data name="Main_Backup" xml:space="preserve">
+    <value>Zálohovat</value>
+  </data>
+  <data name="Main_BackupSection" xml:space="preserve">
+    <value>Místní zálohy</value>
+  </data>
+  <data name="Main_BackupSection_Inactive" xml:space="preserve">
+    <value>Zatím neaktivní – místní zálohy dalších souborů se doplní později.</value>
+  </data>
+  <data name="Main_Busy_CheckingLocal" xml:space="preserve">
+    <value>Kontrola pracovních složek… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_CheckingServer" xml:space="preserve">
+    <value>Kontrola serveru… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_CheckingUpdate" xml:space="preserve">
+    <value>Zjišťuje se nová verze…</value>
+  </data>
+  <data name="Main_Busy_ComparingNas" xml:space="preserve">
+    <value>Porovnání s NAS… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_Downloading" xml:space="preserve">
+    <value>Stahování… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_DownloadingUpdate" xml:space="preserve">
+    <value>Stahování verze {0}… {1} z {2} MB</value>
+  </data>
+  <data name="Main_Busy_FinalCheck" xml:space="preserve">
+    <value>Kontrola těsně před zápisem…</value>
+  </data>
+  <data name="Main_Busy_PreparingDownload" xml:space="preserve">
+    <value>Příprava stažení… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_PreparingUpload" xml:space="preserve">
+    <value>Příprava nahrání… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_SavingSettings" xml:space="preserve">
+    <value>Ukládání nastavení…</value>
+  </data>
+  <data name="Main_Busy_SyncingNas" xml:space="preserve">
+    <value>Synchronizace na NAS… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_Uploading" xml:space="preserve">
+    <value>Nahrávání… {0} z {1}</value>
+  </data>
+  <data name="Main_Busy_WaitingForFile" xml:space="preserve">
+    <value>Čeká se na {0}, soubor používá jiný program…</value>
+  </data>
+  <data name="Main_CheckServer" xml:space="preserve">
+    <value>Zkontrolovat server</value>
+  </data>
+  <data name="Main_CheckServer_ToolTip" xml:space="preserve">
+    <value>Porovná každý soubor na serveru s jeho pracovní kopií a zjistí, kdo ho má otevřený (F5). Nic se nemění.</value>
+  </data>
+  <data name="Main_CloseDuringOperation" xml:space="preserve">
+    <value>Právě probíhá operace se soubory. Přesto aplikaci {0} zavřít? Rozpracovaná operace se přeruší.</value>
+  </data>
+  <data name="Main_Download" xml:space="preserve">
+    <value>Stáhnout z firmy</value>
+  </data>
+  <data name="Main_Download_ToolTip" xml:space="preserve">
+    <value>Stáhne zaškrtnuté soubory z firemního serveru do složek {0} a {1}; verze ze serveru se uloží i do složky {2}. Nejdřív se otevře okno s výběrem souborů.</value>
+  </data>
+  <data name="Main_DownloadingFolder" xml:space="preserve">
+    <value>Stahování… {0} {1} z {2}</value>
+  </data>
+  <data name="Main_EmptyHint" xml:space="preserve">
+    <value>Zatím nejsou nastavené žádné soubory. V Nastavení (tlačítko vlevo dole) založte skupinu složek s jejími složkami na serveru, na PC a na NAS a přidejte do ní soubory.</value>
+  </data>
+  <data name="Main_FileFolders_Header" xml:space="preserve">
+    <value>{0} ve skupině {1}</value>
+  </data>
+  <data name="Main_FileFolders_NasNotSet" xml:space="preserve">
+    <value>NAS: skupina nemá kořenovou složku na NAS.</value>
+  </data>
+  <data name="Main_FilesGrid_Details" xml:space="preserve">
+    <value>Podrobnosti</value>
+  </data>
+  <data name="Main_FilesGrid_File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="Main_FilesGrid_Group" xml:space="preserve">
+    <value>Skupina</value>
+  </data>
+  <data name="Main_FilesGrid_LastSync" xml:space="preserve">
+    <value>Naposledy</value>
+  </data>
+  <data name="Main_FilesGrid_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Main_FilesGrid_Versions" xml:space="preserve">
+    <value>Verze PC / firma</value>
+  </data>
+  <data name="Main_FilesGrid_Versions_OnNas" xml:space="preserve">
+    <value>Verze NAS / firma</value>
+  </data>
+  <data name="Main_FinalCheckFolder" xml:space="preserve">
+    <value>Kontrola těsně před zápisem… {0} {1} z {2}</value>
+  </data>
+  <data name="Main_FolderFiles" xml:space="preserve">
+    <value>Soubory složky…</value>
+  </data>
+  <data name="Main_FolderFiles_ToolTip" xml:space="preserve">
+    <value>Ukáže všechny soubory spravované složky vybrané v seznamu s jejich stavem (také dvojklik na řádek). Nic se nemění.</value>
+  </data>
+  <data name="Main_FolderRow_ToolTip" xml:space="preserve">
+    <value>Spravovaná složka {0} ve skupině {1}</value>
+  </data>
+  <data name="Main_LastSync_Downloaded" xml:space="preserve">
+    <value>Staženo {0}</value>
+  </data>
+  <data name="Main_LastSync_Uploaded" xml:space="preserve">
+    <value>Nahráno {0}</value>
+  </data>
+  <data name="Main_LogSection" xml:space="preserve">
+    <value>Výpis</value>
+  </data>
+  <data name="Main_NasLastSync" xml:space="preserve">
+    <value>Naposledy: {0}</value>
+  </data>
+  <data name="Main_NasLastSync_Never" xml:space="preserve">
+    <value>Zatím nesynchronizováno.</value>
+  </data>
+  <data name="Main_NasLastSync_NeverUnavailable" xml:space="preserve">
+    <value>Zatím nesynchronizováno – NAS nedostupný ({0}).</value>
+  </data>
+  <data name="Main_NasLastSync_NotCopied" xml:space="preserve">
+    <value>Naposledy: {0}, nezkopírováno: {1} (viz Výpis)</value>
+  </data>
+  <data name="Main_NasLastSync_Unavailable" xml:space="preserve">
+    <value>Naposledy: {0} – NAS nedostupný ({1}), zbytek se dožene příště.</value>
+  </data>
+  <data name="Main_NasSection" xml:space="preserve">
+    <value>PC a NAS</value>
+  </data>
+  <data name="Main_NasSection_TemporaryMode" xml:space="preserve">
+    <value>Přechodný režim</value>
+  </data>
+  <data name="Main_NasStatus_AutoOff" xml:space="preserve">
+    <value>Automatická synchronizace vypnutá, souborů: {0}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOff_Folders" xml:space="preserve">
+    <value>Automatická synchronizace vypnutá, souborů: {0}, složek: {1}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOn" xml:space="preserve">
+    <value>Automatická synchronizace zapnutá ({0} min po uložení), souborů: {1}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOn_Folders" xml:space="preserve">
+    <value>Automatická synchronizace zapnutá ({0} min po uložení), souborů: {1}, složek: {2}.</value>
+  </data>
+  <data name="Main_NasStatus_Next" xml:space="preserve">
+    <value>Další automatická synchronizace: {0}.</value>
+  </data>
+  <data name="Main_NasStatus_NoGroups" xml:space="preserve">
+    <value>Žádná skupina složek nemá kořenovou složku na NAS.</value>
+  </data>
+  <data name="Main_NasStatus_SettingsInvalid" xml:space="preserve">
+    <value>Nastavení obsahuje chyby (viz Výpis) – nic se nesynchronizuje.</value>
+  </data>
+  <data name="Main_NasStatus_SyncNotUsed" xml:space="preserve">
+    <value>Synchronizace PC → NAS se nepoužívá.</value>
+  </data>
+  <data name="Main_NasStatus_WorkingOnNas" xml:space="preserve">
+    <value>Pracovní složky jsou na NAS; soubory se otevírají přímo z nich.</value>
+  </data>
+  <data name="Main_NothingToUpload" xml:space="preserve">
+    <value>V pracovních kopiích a spravovaných složkách nejsou žádné změny k nahrání.</value>
+  </data>
+  <data name="Main_OpenFolders" xml:space="preserve">
+    <value>Otevřít obě složky</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTip" xml:space="preserve">
+    <value>Otevře v Průzkumníkovi hlavní složku na serveru a složku {0} souboru vybraného v seznamu.</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder" xml:space="preserve">
+    <value>U spravované složky otevře složku na serveru a na PC.</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder_OnNas" xml:space="preserve">
+    <value>U spravované složky otevře složku na serveru a na NAS.</value>
+  </data>
+  <data name="Main_RestartForLanguage" xml:space="preserve">
+    <value>Jazyk se změní po restartu aplikace {0}. Chcete ji restartovat hned?</value>
+  </data>
+  <data name="Main_ServerSection" xml:space="preserve">
+    <value>Firemní server a PC</value>
+  </data>
+  <data name="Main_ServerSection_OnNas" xml:space="preserve">
+    <value>Firemní server a NAS</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="Main_Settings_ToolTip" xml:space="preserve">
+    <value>Skupiny složek, spravované soubory a složky, názvy složek, synchronizace, jazyk a aktualizace.</value>
+  </data>
+  <data name="Main_SyncNas" xml:space="preserve">
+    <value>Synchronizovat teď</value>
+  </data>
+  <data name="Main_SyncNas_ToolTip" xml:space="preserve">
+    <value>Zkopíruje na NAS, co je na PC jiné: {0}, {1}, chybějící zálohy a spravované složky. Na NAS se nic nemaže.</value>
+  </data>
+  <data name="Main_SyncingNasFolder" xml:space="preserve">
+    <value>Synchronizace na NAS… {0} {1} z {2}</value>
+  </data>
+  <data name="Main_Title_DataFolder" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Main_Update" xml:space="preserve">
+    <value>Aktualizovat na {0}…</value>
+  </data>
+  <data name="Main_Update_ToolTip" xml:space="preserve">
+    <value>Stáhne novou verzi a ověří její podpis. Potom se {0} zavře a spustí se nová verze. Před stažením se zeptá.</value>
+  </data>
+  <data name="Main_Upload" xml:space="preserve">
+    <value>Nahrát do firmy</value>
+  </data>
+  <data name="Main_Upload_ToolTip" xml:space="preserve">
+    <value>Nahraje upravené pracovní kopie po vašem potvrzení na firemní server; dosavadní verze se předtím uloží do složky {0} na serveru.</value>
+  </data>
+  <data name="Main_UploadingFolder" xml:space="preserve">
+    <value>Nahrávání… {0} {1} z {2}</value>
+  </data>
+  <data name="MassChange_Question" xml:space="preserve">
+    <value>Složka {0}: najednou se má bez zálohy přepsat {1} z {2} souborů.
+Kde: {3}
+
+Když nevíte, proč se změnily, zvolte Ne a několik jich nejdřív otevřete. Mohl je přepsat vyděračský program.
+
+Přepsat je?</value>
+  </data>
+  <data name="Reason_AppearedOnPc" xml:space="preserve">
+    <value>na PC mezitím vznikl soubor se stejným názvem.</value>
+  </data>
+  <data name="Reason_AppearedOnPc_OnNas" xml:space="preserve">
+    <value>na NAS mezitím vznikl soubor se stejným názvem.</value>
+  </data>
+  <data name="Reason_AppearedOnServer" xml:space="preserve">
+    <value>na serveru mezitím vznikl soubor se stejným názvem.</value>
+  </data>
+  <data name="Reason_ChangedMeanwhile" xml:space="preserve">
+    <value>soubor se na serveru mezitím změnil (uloženo {0}) – stáhněte čerstvou verzi.</value>
+  </data>
+  <data name="Reason_ChangedWhileReading" xml:space="preserve">
+    <value>soubor se během stahování na serveru změnil – stáhněte ho znovu.</value>
+  </data>
+  <data name="Reason_Conflict" xml:space="preserve">
+    <value>změněn na serveru i na PC, nic se nepřepsalo.</value>
+  </data>
+  <data name="Reason_Conflict_OnNas" xml:space="preserve">
+    <value>změněn na serveru i na NAS, nic se nepřepsalo.</value>
+  </data>
+  <data name="Reason_FileAppeared" xml:space="preserve">
+    <value>na serveru mezitím vznikl soubor se stejným názvem – nejdřív ho stáhněte.</value>
+  </data>
+  <data name="Reason_FileDisappeared" xml:space="preserve">
+    <value>soubor ze serveru mezitím zmizel.</value>
+  </data>
+  <data name="Reason_FolderIsLink" xml:space="preserve">
+    <value>složka {0} je odkaz, který může vést jinam; StorageFerry přes něj nezapisuje.</value>
+  </data>
+  <data name="Reason_HashMismatch" xml:space="preserve">
+    <value>otisk SHA-256 kopie nesouhlasí se zdrojem.</value>
+  </data>
+  <data name="Reason_InvalidName" xml:space="preserve">
+    <value>název není ve Windows platný název souboru ani složky.</value>
+  </data>
+  <data name="Reason_NasBackupFailed" xml:space="preserve">
+    <value>odlišnou kopii na NAS se nepodařilo uložit do {0}, proto se nepřepsala: {1}</value>
+  </data>
+  <data name="Reason_NasCopyChangedElsewhere" xml:space="preserve">
+    <value>kopii na NAS změnilo něco jiného (uloženo {0}), proto se nepřepsala; postup je v README.</value>
+  </data>
+  <data name="Reason_NasCopyLocked" xml:space="preserve">
+    <value>kopie na NAS je otevřená (zámek {0}); zkopíruje se příště.</value>
+  </data>
+  <data name="Reason_NasItemSkipped" xml:space="preserve">
+    <value>na tom místě je na NAS odkaz, skrytá nebo systémová položka; tam StorageFerry nezapisuje.</value>
+  </data>
+  <data name="Reason_NoProgress" xml:space="preserve">
+    <value>bez odpovědi {0} s.</value>
+  </data>
+  <data name="Reason_NothingToUpload" xml:space="preserve">
+    <value>pracovní kopie nemá žádné změny k nahrání.</value>
+  </data>
+  <data name="Reason_PcCopyChanged" xml:space="preserve">
+    <value>kopie na PC se mezitím změnila.</value>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading" xml:space="preserve">
+    <value>kopie na PC se během čtení změnila.</value>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading_OnNas" xml:space="preserve">
+    <value>kopie na NAS se během čtení změnila.</value>
+  </data>
+  <data name="Reason_PcCopyChanged_OnNas" xml:space="preserve">
+    <value>kopie na NAS se mezitím změnila.</value>
+  </data>
+  <data name="Reason_PcCopyInUse" xml:space="preserve">
+    <value>kopie na PC je otevřená v jiném programu.</value>
+  </data>
+  <data name="Reason_PcCopyInUse_OnNas" xml:space="preserve">
+    <value>kopie na NAS je otevřená v jiném programu.</value>
+  </data>
+  <data name="Reason_PcCopyMissing" xml:space="preserve">
+    <value>kopie na PC mezitím zmizela.</value>
+  </data>
+  <data name="Reason_PcCopyMissing_OnNas" xml:space="preserve">
+    <value>kopie na NAS mezitím zmizela.</value>
+  </data>
+  <data name="Reason_ServerChangedMeanwhile" xml:space="preserve">
+    <value>soubor na serveru se mezitím změnil (uloženo {0}).</value>
+  </data>
+  <data name="Reason_ServerFolderMissing" xml:space="preserve">
+    <value>složka {0} mezitím ze serveru zmizela.</value>
+  </data>
+  <data name="Reason_TargetInUse" xml:space="preserve">
+    <value>soubor má otevřený jiný program a nejde nahradit.</value>
+  </data>
+  <data name="Reason_WorkingChangedMeanwhile" xml:space="preserve">
+    <value>pracovní kopie se po otevření okna změnila – stáhněte znovu.</value>
+  </data>
+  <data name="Reason_WorkingChangedWhileReading" xml:space="preserve">
+    <value>pracovní kopie se během čtení změnila – nahrajte znovu.</value>
+  </data>
+  <data name="Settings_AboutSection" xml:space="preserve">
+    <value>O aplikaci</value>
+  </data>
+  <data name="Settings_AddEmptyManagedFolder_ToolTip" xml:space="preserve">
+    <value>Pro ruční zápis názvu složky, která leží v hlavní složce na serveru.</value>
+  </data>
+  <data name="Settings_AddEmptyRow" xml:space="preserve">
+    <value>Přidat prázdný řádek</value>
+  </data>
+  <data name="Settings_AddEmptyRow_ToolTip" xml:space="preserve">
+    <value>Pro soubor, který na serveru ještě není – vytvoří ho první nahrání.</value>
+  </data>
+  <data name="Settings_AddFromServer" xml:space="preserve">
+    <value>Přidat soubory ze serveru…</value>
+  </data>
+  <data name="Settings_AddFromServer_ToolTip" xml:space="preserve">
+    <value>Vyberte soubory v hlavní složce skupiny na serveru.</value>
+  </data>
+  <data name="Settings_AddGroup" xml:space="preserve">
+    <value>Přidat skupinu</value>
+  </data>
+  <data name="Settings_AddGroup_ToolTip" xml:space="preserve">
+    <value>Přidá prázdnou skupinu. Její hlavní složku na serveru vyberte tlačítkem … vedle pole.</value>
+  </data>
+  <data name="Settings_AddManagedFolder" xml:space="preserve">
+    <value>Přidat složku ze serveru…</value>
+  </data>
+  <data name="Settings_AddManagedFolder_ToolTip" xml:space="preserve">
+    <value>Vyberte složku přímo v hlavní složce skupiny na serveru.</value>
+  </data>
+  <data name="Settings_AutoSyncDelayMinutes_After" xml:space="preserve">
+    <value>min po posledním uložení souboru</value>
+  </data>
+  <data name="Settings_AutoSyncToNas" xml:space="preserve">
+    <value>Automaticky synchronizovat PC → NAS</value>
+  </data>
+  <data name="Settings_BrowseNasRoot_ToolTip" xml:space="preserve">
+    <value>Vybrat kořenovou složku skupiny na NAS</value>
+  </data>
+  <data name="Settings_BrowsePcRoot_ToolTip" xml:space="preserve">
+    <value>Vybrat kořenovou složku skupiny na PC</value>
+  </data>
+  <data name="Settings_BrowseServerRoot_ToolTip" xml:space="preserve">
+    <value>Vybrat hlavní složku skupiny na serveru. Prázdný název a prázdné kořenové složky na PC a na NAS se doplní.</value>
+  </data>
+  <data name="Settings_BrowseWorkingRoot_ToolTip" xml:space="preserve">
+    <value>Vybrat kořenovou složku pracovních složek na NAS</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Settings_Cancel_ToolTip" xml:space="preserve">
+    <value>Zavřít bez uložení (Esc)</value>
+  </data>
+  <data name="Settings_CheckFolders" xml:space="preserve">
+    <value>Zkontrolovat znovu</value>
+  </data>
+  <data name="Settings_CheckFolders_ToolTip" xml:space="preserve">
+    <value>Znovu zjistí, jestli složky existují, třeba po připojení VPN. Nic se nevytváří.</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Po spuštění zjistit, jestli je nová verze (nejvýš jednou denně)</value>
+  </data>
+  <data name="Settings_CheckForUpdates_Hint" xml:space="preserve">
+    <value>{0} jen přečte seznam verzí na GitHubu a o souborech ani o nastavení nic neposílá. Nová verze se nainstaluje, jen když v hlavním okně kliknete na tlačítko.</value>
+  </data>
+  <data name="Settings_CheckNow" xml:space="preserve">
+    <value>Zjistit teď</value>
+  </data>
+  <data name="Settings_EditInList_ToolTip" xml:space="preserve">
+    <value>Upravíte dvojklikem nebo klávesou F2. Enter nebo kliknutí jinam změnu potvrdí, Esc ji zruší.</value>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayNotNumber" xml:space="preserve">
+    <value>Prodleva automatické synchronizace musí být celé číslo (minuty).</value>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayRange" xml:space="preserve">
+    <value>Prodleva automatické synchronizace musí být {0}–{1} minut.</value>
+  </data>
+  <data name="Settings_Error_AutoSyncInTemporaryMode" xml:space="preserve">
+    <value>V přechodném režimu se automatická synchronizace PC → NAS nepoužívá – vypněte ji.</value>
+  </data>
+  <data name="Settings_Error_FileDuplicate" xml:space="preserve">
+    <value>{0}: soubor {1} je ve skupině vícekrát.</value>
+  </data>
+  <data name="Settings_Error_FileNameInvalid" xml:space="preserve">
+    <value>{0} – {1}: název souboru nesmí obsahovat \ / : * ? " &lt; &gt; | ani končit tečkou – soubor leží přímo v hlavní složce skupiny.</value>
+  </data>
+  <data name="Settings_Error_FileNameMissing" xml:space="preserve">
+    <value>{0} – {1}: vyplňte název souboru s příponou.</value>
+  </data>
+  <data name="Settings_Error_FileNotInServerRoot" xml:space="preserve">
+    <value>Soubor {0} neleží přímo v hlavní složce skupiny ({1}) a nepřidal se.</value>
+  </data>
+  <data name="Settings_Error_FolderInProgram" xml:space="preserve">
+    <value>{0}: {1} leží ve složce aplikace. Aktualizace nebo odinstalování by soubory v ní smazaly.</value>
+  </data>
+  <data name="Settings_Error_FolderNameInvalid" xml:space="preserve">
+    <value>Název složky {0} nesmí obsahovat \ / : * ? " &lt; &gt; | ani končit tečkou.</value>
+  </data>
+  <data name="Settings_Error_FolderNameMissing" xml:space="preserve">
+    <value>Vyplňte název složky {0}.</value>
+  </data>
+  <data name="Settings_Error_FolderNamesSame" xml:space="preserve">
+    <value>Složky {0} a {1} na PC a NAS musí mít různé názvy.</value>
+  </data>
+  <data name="Settings_Error_FolderNotInServerRoot" xml:space="preserve">
+    <value>Složka {0} neleží přímo v hlavní složce skupiny ({1}) a nepřidala se.</value>
+  </data>
+  <data name="Settings_Error_GroupNameDuplicate" xml:space="preserve">
+    <value>Název skupiny složek je v seznamu vícekrát: {0}</value>
+  </data>
+  <data name="Settings_Error_GroupNameMissing" xml:space="preserve">
+    <value>Skupina složek č. {0}: vyplňte její název.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderCollides" xml:space="preserve">
+    <value>{0}: spravovaná složka „{1}“ by na PC splynula se složkou {2}. Vyberte jinou složku nebo změňte názvy složek.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderDuplicate" xml:space="preserve">
+    <value>{0}: spravovaná složka „{1}“ je v seznamu dvakrát.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderEmpty" xml:space="preserve">
+    <value>{0}: zadejte název spravované složky.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderIsServerBackup" xml:space="preserve">
+    <value>{0}: spravovaná složka „{1}“ je složka, do které StorageFerry ukládá zálohy na serveru. Vyberte jinou.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderName" xml:space="preserve">
+    <value>{0}: spravovaná složka „{1}“ musí být jedna složka přímo v hlavní složce na serveru (název bez \ / : * ? " &lt; &gt; |, který nekončí tečkou).</value>
+  </data>
+  <data name="Settings_Error_NasRootInTemporaryMode" xml:space="preserve">
+    <value>{0}: v přechodném režimu se NAS jako zrcadlo nepoužívá – kořenovou složku na NAS ({1}) vyprázdněte.</value>
+  </data>
+  <data name="Settings_Error_NasRootNotFull" xml:space="preserve">
+    <value>{0}: kořenová složka na NAS musí být úplná cesta (nebo ji nechte prázdnou).</value>
+  </data>
+  <data name="Settings_Error_NasRootOnServer" xml:space="preserve">
+    <value>{0}: kořenová složka na NAS ({1}) je na serveru {2}, na kterém je hlavní složka skupiny {3}. Synchronizace tam kopíruje bez ptaní, proto nesmí ležet na serveru firmy.</value>
+  </data>
+  <data name="Settings_Error_NasServerUnknown" xml:space="preserve">
+    <value>{0}: nelze zjistit, na kterém serveru je {1}, takže nejde ověřit, že kořenová složka na NAS neleží na serveru firmy. Zadejte cestu UNC (\\server\složka) nebo jednotku připojte.</value>
+  </data>
+  <data name="Settings_Error_PcRootNotFull" xml:space="preserve">
+    <value>{0}: vyplňte úplnou cestu ke kořenové složce na PC.</value>
+  </data>
+  <data name="Settings_Error_PcRootOnNetwork" xml:space="preserve">
+    <value>{0}: kořenová složka na PC musí být na disku tohoto PC, ne na síti ({1}).</value>
+  </data>
+  <data name="Settings_Error_RootsOverlap" xml:space="preserve">
+    <value>Kořenové složky nesmí být stejné ani jedna uvnitř druhé: {0} – {1} a {2} – {3}</value>
+  </data>
+  <data name="Settings_Error_ServerOfPathUnknown" xml:space="preserve">
+    <value>{0}: nelze zjistit, na kterém serveru je {1}, takže nejde ověřit, že pracovní složky nejsou na serveru firmy. Zadejte cestu UNC (\\server\složka) nebo jednotku připojte.</value>
+  </data>
+  <data name="Settings_Error_ServerRootFirst" xml:space="preserve">
+    <value>Nejdřív vyplňte hlavní složku skupiny na serveru – v ní se soubory vybírají.</value>
+  </data>
+  <data name="Settings_Error_ServerRootNotFull" xml:space="preserve">
+    <value>{0}: vyplňte úplnou cestu k hlavní složce na serveru.</value>
+  </data>
+  <data name="Settings_Error_Unnamed" xml:space="preserve">
+    <value>(bez názvu)</value>
+  </data>
+  <data name="Settings_Error_WorkingRootOnServer" xml:space="preserve">
+    <value>{0}: kořenová složka pracovních složek ({1}) je na serveru {2}, na kterém je hlavní složka skupiny {3}. Pracovní složky nesmí ležet na serveru firmy.</value>
+  </data>
+  <data name="Settings_FilesTab" xml:space="preserve">
+    <value>Spravované soubory</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Files" xml:space="preserve">
+    <value>Souborů</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Folders" xml:space="preserve">
+    <value>Složek</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Settings_FolderGroupsSection" xml:space="preserve">
+    <value>Skupiny</value>
+  </data>
+  <data name="Settings_FolderGroupsSection_Hint" xml:space="preserve">
+    <value>Soubory, které sdílejí stejné složky, patří do jedné skupiny.</value>
+  </data>
+  <data name="Settings_FolderName_Archive" xml:space="preserve">
+    <value>Archiv:</value>
+  </data>
+  <data name="Settings_FolderName_Archive_Hint" xml:space="preserve">
+    <value>Starší roky v podsložkách podle roku (např. 2025).</value>
+  </data>
+  <data name="Settings_FolderName_Backup" xml:space="preserve">
+    <value>Záloha:</value>
+  </data>
+  <data name="Settings_FolderName_Backup_Hint" xml:space="preserve">
+    <value>Zálohy souborů z nejnovějšího roku.</value>
+  </data>
+  <data name="Settings_FolderName_Current" xml:space="preserve">
+    <value>Aktuální:</value>
+  </data>
+  <data name="Settings_FolderName_Current_Hint" xml:space="preserve">
+    <value>Kopie poslední verze ze serveru; needituje se.</value>
+  </data>
+  <data name="Settings_FolderName_ServerBackup" xml:space="preserve">
+    <value>Záloha na serveru:</value>
+  </data>
+  <data name="Settings_FolderName_ServerBackup_Hint" xml:space="preserve">
+    <value>Dosavadní verze souborů před každým nahráním; jen přibývá.</value>
+  </data>
+  <data name="Settings_FolderName_Working" xml:space="preserve">
+    <value>Pracovní:</value>
+  </data>
+  <data name="Settings_FolderName_Working_Hint" xml:space="preserve">
+    <value>Kopie, kterou otevíráte a upravujete.</value>
+  </data>
+  <data name="Settings_FolderNamesAndSyncTab" xml:space="preserve">
+    <value>Názvy složek a synchronizace</value>
+  </data>
+  <data name="Settings_FolderNamesSection" xml:space="preserve">
+    <value>Názvy složek</value>
+  </data>
+  <data name="Settings_FolderNamesSection_Hint" xml:space="preserve">
+    <value>Platí pro všechny skupiny. Změněný název platí od uložení; existující složky se nepřejmenují.</value>
+  </data>
+  <data name="Settings_GroupFoldersSection" xml:space="preserve">
+    <value>Složky skupiny</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_Group" xml:space="preserve">
+    <value>Složky skupiny {0}</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_Hint" xml:space="preserve">
+    <value>Chybějící složky na PC a NAS vytvoří první operace, Zálohu na serveru až první nahrání.</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_HintOnNas" xml:space="preserve">
+    <value>Chybějící pracovní složky na NAS vytvoří první operace, Zálohu na serveru až první nahrání.</value>
+  </data>
+  <data name="Settings_GroupsTab" xml:space="preserve">
+    <value>Skupiny složek</value>
+  </data>
+  <data name="Settings_LanguageAndUpdatesTab" xml:space="preserve">
+    <value>Jazyk a aktualizace</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings_LanguageSection_Hint" xml:space="preserve">
+    <value>Změna se projeví po restartu aplikace.</value>
+  </data>
+  <data name="Settings_ManagedFolderMissing_ToolTip" xml:space="preserve">
+    <value>StorageFerry spravovanou složku na serveru nikdy nevytváří – zkontrolujte název.</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview" xml:space="preserve">
+    <value>Složka {0}</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview_Hint" xml:space="preserve">
+    <value>Chybějící složku na PC vytvoří první stažení.</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview_HintOnNas" xml:space="preserve">
+    <value>Chybějící složku na NAS vytvoří první stažení.</value>
+  </data>
+  <data name="Settings_ManagedFoldersGrid_Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection" xml:space="preserve">
+    <value>Spravované složky skupiny</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Group" xml:space="preserve">
+    <value>Spravované složky skupiny {0}</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Hint" xml:space="preserve">
+    <value>Složky přímo v hlavní složce na serveru, které se přenášejí celé – s podsložkami a všemi soubory, bez záloh. Na PC a na NAS leží přímo v kořenové složce skupiny.</value>
+  </data>
+  <data name="Settings_ManagedFoldersTab" xml:space="preserve">
+    <value>Spravované složky</value>
+  </data>
+  <data name="Settings_NasMirror_ToolTip" xml:space="preserve">
+    <value>V přechodném režimu se NAS jako zrcadlo nepoužívá – pole nechte prázdné.</value>
+  </data>
+  <data name="Settings_NasRoot_ToolTip" xml:space="preserve">
+    <value>Nepovinné – bez ní se NAS u této skupiny vynechá.</value>
+  </data>
+  <data name="Settings_NasUnavailable_ToolTip" xml:space="preserve">
+    <value>Bez odpovědi do {0} s – je NAS zapnutý a dostupný v síti?</value>
+  </data>
+  <data name="Settings_NoGroupSelected" xml:space="preserve">
+    <value>Přidejte skupinu složek nebo ji vyberte v seznamu.</value>
+  </data>
+  <data name="Settings_NoManagedFolderSelected" xml:space="preserve">
+    <value>Vyberte složku v seznamu a uvidíte, kde leží na serveru, PC a NAS.</value>
+  </data>
+  <data name="Settings_PcAndNasSection" xml:space="preserve">
+    <value>PC a NAS</value>
+  </data>
+  <data name="Settings_PcUnavailable_ToolTip" xml:space="preserve">
+    <value>Bez odpovědi do {0} s – je disk připojený?</value>
+  </data>
+  <data name="Settings_PickManagedFolder_Title" xml:space="preserve">
+    <value>Vyberte složku v hlavní složce skupiny {0}</value>
+  </data>
+  <data name="Settings_PickNasRoot_Title" xml:space="preserve">
+    <value>Vyberte kořenovou složku skupiny na NAS</value>
+  </data>
+  <data name="Settings_PickPcRoot_Title" xml:space="preserve">
+    <value>Vyberte kořenovou složku skupiny na PC</value>
+  </data>
+  <data name="Settings_PickServerFiles_Title" xml:space="preserve">
+    <value>Vyberte soubory v hlavní složce skupiny na firemním serveru</value>
+  </data>
+  <data name="Settings_PickServerRoot_Title" xml:space="preserve">
+    <value>Vyberte hlavní složku skupiny na firemním serveru</value>
+  </data>
+  <data name="Settings_PickWorkingRoot_Title" xml:space="preserve">
+    <value>Vyberte kořenovou složku pracovních složek skupiny na NAS</value>
+  </data>
+  <data name="Settings_RemoveGroup" xml:space="preserve">
+    <value>Odebrat skupinu</value>
+  </data>
+  <data name="Settings_RemoveGroup_Confirm" xml:space="preserve">
+    <value>Odebrat skupinu {0} (souborů: {1}) ze seznamu? Složky ani soubory na serveru, na PC a na NAS se nemažou.</value>
+  </data>
+  <data name="Settings_RemoveGroup_ConfirmFolders" xml:space="preserve">
+    <value>Odebrat skupinu {0} (souborů: {1}, spravovaných složek: {2}) ze seznamu? Složky ani soubory na serveru, na PC a na NAS se nemažou.</value>
+  </data>
+  <data name="Settings_RemoveGroup_ToolTip" xml:space="preserve">
+    <value>Odebere skupinu i s jejími soubory ze seznamu. Složky ani soubory na serveru, na PC a na NAS se nemažou.</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder" xml:space="preserve">
+    <value>Odebrat vybranou</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder_Question" xml:space="preserve">
+    <value>Odebrat spravovanou složku {0} ze seznamu? Složky ani soubory na serveru, na PC a na NAS se nemažou.</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder_ToolTip" xml:space="preserve">
+    <value>Odebere vybranou složku ze seznamu; na serveru, PC ani NAS se nic nemaže.</value>
+  </data>
+  <data name="Settings_RemoveSelected" xml:space="preserve">
+    <value>Odebrat vybraný</value>
+  </data>
+  <data name="Settings_RemoveSelected_ToolTip" xml:space="preserve">
+    <value>Odebere soubor ze seznamu. Soubor ani jeho kopie na serveru, na PC a na NAS se nemažou.</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Settings_SaveFailed" xml:space="preserve">
+    <value>Nastavení se nepodařilo uložit: {0}</value>
+  </data>
+  <data name="Settings_Save_ToolTip" xml:space="preserve">
+    <value>Uložit nastavení (Ctrl+S)</value>
+  </data>
+  <data name="Settings_SavedTo" xml:space="preserve">
+    <value>Nastavení se ukládá do: {0}</value>
+  </data>
+  <data name="Settings_ServerMainMissing_ToolTip" xml:space="preserve">
+    <value>StorageFerry na serveru vytváří jen Zálohu, ne hlavní složku – zkontrolujte cestu.</value>
+  </data>
+  <data name="Settings_ServerUnavailable_ToolTip" xml:space="preserve">
+    <value>Bez odpovědi do {0} s – je připojená VPN?</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Active" xml:space="preserve">
+    <value>Aktivní</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File" xml:space="preserve">
+    <value>Soubor (s příponou)</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File_ToolTip" xml:space="preserve">
+    <value>Název souboru s příponou, jak je na serveru.</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name_ToolTip" xml:space="preserve">
+    <value>Název v seznamu. Když zůstane prázdný, použije se název souboru.</value>
+  </data>
+  <data name="Settings_TrackedFilesSection" xml:space="preserve">
+    <value>Soubory skupiny</value>
+  </data>
+  <data name="Settings_TrackedFilesSection_Group" xml:space="preserve">
+    <value>Soubory skupiny {0}</value>
+  </data>
+  <data name="Settings_TrackedFilesSection_Hint" xml:space="preserve">
+    <value>Soubory leží přímo v hlavní složce skupiny na serveru. Neaktivní soubory se v hlavním okně nezobrazují a nesynchronizují.</value>
+  </data>
+  <data name="Settings_UpdatesSection" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas" xml:space="preserve">
+    <value>Pracovní složky na NAS (přechodně)</value>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas_Hint" xml:space="preserve">
+    <value>Platí pro celou aplikaci na tomto počítači. Pracovní složky skupin ({0}, {1}, {2}, {3}) jsou pak na NAS a soubory se otevírají přímo z nich; NAS jako zrcadlo a automatická synchronizace se nepoužívají.</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Status_ChangedOnServer" xml:space="preserve">
+    <value>Změněn na serveru</value>
+  </data>
+  <data name="Status_Conflict" xml:space="preserve">
+    <value>Konflikt</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="Status_Locked" xml:space="preserve">
+    <value>Otevřený</value>
+  </data>
+  <data name="Status_ModifiedNotChecked" xml:space="preserve">
+    <value>Upraveno na PC</value>
+  </data>
+  <data name="Status_ModifiedNotChecked_OnNas" xml:space="preserve">
+    <value>Upraveno na NAS</value>
+  </data>
+  <data name="Status_ModifiedOnPc" xml:space="preserve">
+    <value>Připraveno k nahrání</value>
+  </data>
+  <data name="Status_NewOnPc" xml:space="preserve">
+    <value>Nový – jen na PC</value>
+  </data>
+  <data name="Status_NewOnPc_OnNas" xml:space="preserve">
+    <value>Nový – jen na NAS</value>
+  </data>
+  <data name="Status_NotChecked" xml:space="preserve">
+    <value>Neověřeno</value>
+  </data>
+  <data name="Status_NotDownloaded" xml:space="preserve">
+    <value>Nestaženo</value>
+  </data>
+  <data name="Status_Ok" xml:space="preserve">
+    <value>Beze změny</value>
+  </data>
+  <data name="Status_PcFileMissing" xml:space="preserve">
+    <value>Na PC chybí</value>
+  </data>
+  <data name="Status_PcFileMissing_OnNas" xml:space="preserve">
+    <value>Na NAS chybí</value>
+  </data>
+  <data name="Status_ServerFileMissing" xml:space="preserve">
+    <value>Na serveru chybí</value>
+  </data>
+  <data name="Status_ServerUnavailable" xml:space="preserve">
+    <value>Server nedostupný</value>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>Disk nedostupný</value>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>NAS nedostupný</value>
+  </data>
+  <data name="Update_BadPackage" xml:space="preserve">
+    <value>Stažený soubor neodpovídá podepsanému seznamu, proto se smazal.</value>
+  </data>
+  <data name="Update_BadSignature" xml:space="preserve">
+    <value>Seznam verzí nemá platný podpis, proto se nic nestáhlo. Dokud nevíte proč, neinstalujte novou verzi ani ručně.</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>Máte nejnovější verzi ({0}).</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>{0} neodpověděl do {1} s.</value>
+  </data>
+  <data name="Update_NoKeys" xml:space="preserve">
+    <value>Tahle verze nemá klíče k ověření nových verzí, proto je nehledá.</value>
+  </data>
+  <data name="Update_NotPackaged" xml:space="preserve">
+    <value>Tahle kopie se z aplikace aktualizovat nedá: není spuštěná z instalace ani ze složky portable.</value>
+  </data>
+  <data name="Update_NotWritable" xml:space="preserve">
+    <value>Do složky aplikace ({0}) nemůžete zapisovat, proto se tam aktualizovat nedá. Přesuňte ji do složky ve svém profilu.</value>
+  </data>
+  <data name="Update_OnNetwork" xml:space="preserve">
+    <value>Aplikace běží ze síťové složky ({0}) a tam se aktualizovat nedá. Zkopírujte ji do složky v tomto počítači.</value>
+  </data>
+  <data name="Update_Question" xml:space="preserve">
+    <value>Aktualizovat {0} z {1} na {2}?
+
+Stáhne se {3} MB. Potom se {0} zavře a spustí se nová verze. Nastavení a soubory zůstanou, jak jsou.</value>
+  </data>
+  <data name="Upload_Blocked_ChangedOnServer" xml:space="preserve">
+    <value>Soubor byl na serveru uložen {0}, až po vašem stažení – stáhněte čerstvou verzi a změny přeneste.</value>
+  </data>
+  <data name="Upload_Blocked_ContentNotBase" xml:space="preserve">
+    <value>Obsah souboru na serveru neodpovídá stažené verzi – stáhněte čerstvou verzi.</value>
+  </data>
+  <data name="Upload_Blocked_NotDownloaded" xml:space="preserve">
+    <value>Aplikace soubor zatím nestáhla, takže neví, jestli se na serveru nezměnil. Nejdřív ho stáhněte a změny přeneste.</value>
+  </data>
+  <data name="Upload_Blocked_ServerLocked" xml:space="preserve">
+    <value>Soubor na serveru je otevřený – {0}. Počkejte, až ho zavře.</value>
+  </data>
+  <data name="Upload_Blocked_WorkingLocked" xml:space="preserve">
+    <value>Pracovní kopie je otevřená – {0}. Uložte ji, zavřete a nahrajte znovu.</value>
+  </data>
+  <data name="Upload_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Upload_Confirm" xml:space="preserve">
+    <value>Nahrát vybrané</value>
+  </data>
+  <data name="Upload_Explanation" xml:space="preserve">
+    <value>Těsně před zápisem se znovu ověří, že soubor nikdo nemá otevřený a že se na serveru nezměnil. Na server se u každého souboru zapisuje dvakrát: dosavadní verze do složky {0}, pak nová verze místo souboru. V pracovních složkách se pracovní kopie uloží do složky {1} a složka {2} dostane nahranou verzi. Soubory, které nahrát nejde, jsou šedé s důvodem.</value>
+  </data>
+  <data name="Upload_Folder_Baselines" xml:space="preserve">
+    <value>Výchozí bod se zapíše u souborů, které jsou na obou stranách stejné: {0}.</value>
+  </data>
+  <data name="Upload_Folder_Blocked" xml:space="preserve">
+    <value>Nelze nahrát ({0}):</value>
+  </data>
+  <data name="Upload_Folder_InUseOnPc" xml:space="preserve">
+    <value>Kopie na PC je otevřená – {0}. Uložte ji, zavřete a nahrajte znovu.</value>
+  </data>
+  <data name="Upload_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Kopie na NAS je otevřená – {0}. Uložte ji, zavřete a nahrajte znovu.</value>
+  </data>
+  <data name="Upload_Folder_Missing" xml:space="preserve">
+    <value>Složka na serveru chybí – StorageFerry ji nevytváří.</value>
+  </data>
+  <data name="Upload_Folder_New" xml:space="preserve">
+    <value>Nové soubory na serveru ({0}):</value>
+  </data>
+  <data name="Upload_Folder_NewSubfolders" xml:space="preserve">
+    <value>Nové podsložky na serveru ({0}):</value>
+  </data>
+  <data name="Upload_Folder_NoBackupWarning" xml:space="preserve">
+    <value>Dosavadní verze těchto souborů se nikam neuloží.</value>
+  </data>
+  <data name="Upload_Folder_Overwritten" xml:space="preserve">
+    <value>Na serveru se přepíšou bez zálohy ({0}):</value>
+  </data>
+  <data name="Upload_Folder_Return" xml:space="preserve">
+    <value>Smazané na serveru – vrátit ({0}):</value>
+  </data>
+  <data name="Upload_Folder_SavedOnPc" xml:space="preserve">
+    <value>na PC uloženo {0}</value>
+  </data>
+  <data name="Upload_Folder_SavedOnPc_OnNas" xml:space="preserve">
+    <value>na NAS uloženo {0}</value>
+  </data>
+  <data name="Upload_FoldersExplanation" xml:space="preserve">
+    <value>Soubory ve spravovaných složkách se na server zapíšou bez záloh: nové se vytvoří, změněné přepíšou verzi na serveru, která se od posledního stažení nebo nahrání nezměnila. Nic se nemaže.</value>
+  </data>
+  <data name="Upload_FromInternet" xml:space="preserve">
+    <value>soubor z internetu (zkopíruje se i jeho značka)</value>
+  </data>
+  <data name="Upload_Header" xml:space="preserve">
+    <value>Na firemní server se nahrají zaškrtnuté soubory.</value>
+  </data>
+  <data name="Upload_Item_FromInternet" xml:space="preserve">
+    <value>Soubor z internetu: zkopíruje se i jeho značka.</value>
+  </data>
+  <data name="Upload_Item_NewFile" xml:space="preserve">
+    <value>Nový soubor na serveru (pracovní kopie uložená {1}): {0}</value>
+  </data>
+  <data name="Upload_Item_NewVersion" xml:space="preserve">
+    <value>2. Nová verze (pracovní kopie uložená {1}): {0}</value>
+  </data>
+  <data name="Upload_Item_ServerBackup" xml:space="preserve">
+    <value>1. Záloha dosavadní verze: {0}</value>
+  </data>
+  <data name="Upload_Item_ServerBackupExists" xml:space="preserve">
+    <value>1. Záloha se stejným obsahem už tam je, nová kopie nevznikne: {0}</value>
+  </data>
+  <data name="Upload_Item_Versions" xml:space="preserve">
+    <value>Verze: pracovní kopie {0}, server {1}</value>
+  </data>
+  <data name="Upload_Summary" xml:space="preserve">
+    <value>Vybráno k nahrání: {0}, nelze nahrát: {1}</value>
+  </data>
+  <data name="Upload_Title" xml:space="preserve">
+    <value>Nahrát do firmy – potvrzení</value>
+  </data>
+  <data name="WhatsNew_0_4_3" xml:space="preserve">
+    <value>První veřejná verze, jako instalátor nebo jako složka portable.
+Aktualizace z aplikace: StorageFerry přečte seznam verzí na GitHubu a novou verzi nainstaluje, jen když kliknete na tlačítko.
+Když uprostřed spravované složky vypadne spojení se serverem, zbytek složky se hned vynechá a ohlásí.
+Záložka Jazyk a aktualizace v Nastavení ukazuje verzi .NET, licenci a odkaz na zdrojový kód.</value>
+  </data>
+  <data name="WhatsNew_Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Co je nového</value>
+  </data>
+  <data name="WhatsNew_Version" xml:space="preserve">
+    <value>Co je nového ve verzi {0}</value>
+  </data>
+</root>

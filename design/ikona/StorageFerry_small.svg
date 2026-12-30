@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!--
+    StorageFerry icon, small variant (16–24 px): the picture of StorageFerry.svg drawn on a 16 × 16 px grid
+    (1 px = 16 units) so that edges are sharp at 16 px: documents without lines of text, bent arrows,
+    gaps of one pixel between the shapes.
+  -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E88E5"/>
+      <stop offset="1" stop-color="#0D47A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="48" fill="url(#tile)"/>
+  <path d="M32 32 H80 L112 64 V128 H32 Z" fill="#BBDEFB"/>
+  <path d="M80 32 V64 H112 Z" fill="#90CAF9"/>
+  <path d="M144 128 H192 L224 160 V224 H144 Z" fill="#FFFFFF"/>
+  <path d="M192 128 V160 H224 Z" fill="#BBDEFB"/>
+  <path d="M136 56 H200 V84" fill="none" stroke="#FFA726" stroke-width="16"/>
+  <path d="M176 80 H224 L200 112 Z" fill="#FFA726"/>
+  <path d="M120 200 H56 V172" fill="none" stroke="#FFA726" stroke-width="16"/>
+  <path d="M32 176 H80 L56 144 Z" fill="#FFA726"/>
+</svg>

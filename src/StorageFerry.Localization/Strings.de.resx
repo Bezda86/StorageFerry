@@ -1,0 +1,1816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- German texts of the user interface: translation of Strings.resx, terms in docs/slovnicek.md. -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About_License" xml:space="preserve">
+    <value>Freie Software unter der GNU General Public License, Version 3, mit einer zusätzlichen Erlaubnis. Sie dürfen sie unter den Bedingungen dieser Lizenz weitergeben und verändern. Es wird keine Gewährleistung übernommen. Die vollständigen Texte stehen in den Dateien LICENSE und NOTICE.txt im Ordner der Anwendung.</value>
+  </data>
+  <data name="About_SourceCode" xml:space="preserve">
+    <value>Quellcode auf GitHub</value>
+  </data>
+  <data name="AppData_ConvertCopyFailed" xml:space="preserve">
+    <value>{0} wird beim nächsten Speichern auf Version 3 umgestellt; eine Kopie der bisherigen Datei konnte nicht aufbewahrt werden ({1}).</value>
+  </data>
+  <data name="AppData_ConvertedToVersion3" xml:space="preserve">
+    <value>{0} wurde auf Version 3 umgestellt; die bisherige Datei wurde als {1} aufbewahrt.</value>
+  </data>
+  <data name="AppData_FileDamaged" xml:space="preserve">
+    <value>Die Datei {0} ist beschädigt ({1}).</value>
+  </data>
+  <data name="AppData_FileDamagedSaved" xml:space="preserve">
+    <value>Die Datei {0} ist beschädigt ({1}). Der ursprüngliche Inhalt wurde als {2} gespeichert.</value>
+  </data>
+  <data name="AppData_NewerVersion" xml:space="preserve">
+    <value>{0} wurde von einer neueren StorageFerry-Version gespeichert als dieser ({1}). StorageFerry wird jetzt beendet und lässt die Datei unverändert. Starten Sie die neuere Version oder laden Sie sie von {2} herunter.</value>
+  </data>
+  <data name="AppData_NotReadable" xml:space="preserve">
+    <value>{0} kann nicht geöffnet werden ({1}). Wahrscheinlich wird die Datei von einem anderen Programm verwendet. StorageFerry wird jetzt beendet, damit die Datei nicht mit leeren Daten überschrieben wird. Schließen Sie das andere Programm und starten Sie StorageFerry erneut.</value>
+  </data>
+  <data name="AppData_SetAsideFailed" xml:space="preserve">
+    <value>{0} aus einer anderen Version konnte nicht beiseitegelegt werden ({1}). StorageFerry startet ohne die Datei und überschreibt sie beim nächsten Speichern.</value>
+  </data>
+  <data name="AppData_UnknownVersionSetAside" xml:space="preserve">
+    <value>{0} hat die unbekannte Version {1}. Die Datei wurde als {2} gespeichert, StorageFerry startet ohne sie.</value>
+  </data>
+  <data name="AppData_Version1SetAside" xml:space="preserve">
+    <value>{0} aus Version 0.1.0 wird nicht mehr verwendet – StorageFerry arbeitet jetzt mit Ordnergruppen. Die Datei wurde als {1} gespeichert.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>{0} läuft bereits.</value>
+  </data>
+  <data name="App_DataFolderInProgram" xml:space="preserve">
+    <value>Der mit {0} angegebene Ordner liegt im Ordner der Anwendung ({1}). Eine Aktualisierung oder Deinstallation würde die Daten dort löschen. Wählen Sie einen anderen Ordner.</value>
+  </data>
+  <data name="App_DataFolderInvalid" xml:space="preserve">
+    <value>Der Parameter {0} benötigt den vollständigen Pfad eines Ordners (angegeben: {1}).</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>StorageFerry</value>
+  </data>
+  <data name="App_RestartFailed" xml:space="preserve">
+    <value>Der Neustart ist fehlgeschlagen: {0}
+
+Die neue Sprache wird beim nächsten Start wirksam.</value>
+  </data>
+  <data name="App_UnexpectedError" xml:space="preserve">
+    <value>Ein unerwarteter Fehler ist aufgetreten:
+
+{0}</value>
+  </data>
+  <data name="App_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="App_VersionWithCommit" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="Check_ChangedOnServer" xml:space="preserve">
+    <value>Auf dem Server am {0} gespeichert – laden Sie die neue Version herunter.</value>
+  </data>
+  <data name="Check_Conflict" xml:space="preserve">
+    <value>Auf dem Server am {0} gespeichert, und die Arbeitskopie hat noch nicht hochgeladene Änderungen. Laden Sie die neue Version herunter (die Arbeitskopie wird vorher in der Sicherung gespeichert) und übertragen Sie die Änderungen.</value>
+  </data>
+  <data name="Check_CurrentLocked" xml:space="preserve">
+    <value>Die Kopie im Ordner {0} ist geöffnet – {1}. Bearbeiten Sie stattdessen die Arbeitskopie.</value>
+  </data>
+  <data name="Check_CurrentModified" xml:space="preserve">
+    <value>Die Kopie im Ordner {0} weicht von der heruntergeladenen Version ab – der Ordner {0} ist nicht zum Bearbeiten da; das nächste Herunterladen speichert diese Kopie im Ordner {1}.</value>
+  </data>
+  <data name="Check_Error" xml:space="preserve">
+    <value>Die Prüfung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Check_FolderIsLink" xml:space="preserve">
+    <value>Der Ordner {0} ist eine Verknüpfung und kann woandershin führen – StorageFerry schreibt nicht dorthin.</value>
+  </data>
+  <data name="Check_FolderNotCreatedYet" xml:space="preserve">
+    <value>Der Ordner {0} existiert noch nicht – das erste Herunterladen legt ihn an.</value>
+  </data>
+  <data name="Check_FoldersInvalid" xml:space="preserve">
+    <value>Die Ordner der Gruppe lassen sich nicht ableiten – prüfen Sie die Einstellungen.</value>
+  </data>
+  <data name="Check_ManagedFolderMissing" xml:space="preserve">
+    <value>Der Ordner {0} fehlt auf dem Server – StorageFerry legt ihn dort nie an. Prüfen Sie die Einstellungen.</value>
+  </data>
+  <data name="Check_ModifiedNotChecked" xml:space="preserve">
+    <value>Die Arbeitskopie wurde geändert; der Server wurde noch nicht geprüft.</value>
+  </data>
+  <data name="Check_ModifiedOnPc" xml:space="preserve">
+    <value>Die Arbeitskopie wurde geändert, die Datei auf dem Server ist unverändert – bereit zum Hochladen.</value>
+  </data>
+  <data name="Check_NewOnPc" xml:space="preserve">
+    <value>Die Datei gibt es bisher nur als Arbeitskopie – das Hochladen legt sie auf dem Server an.</value>
+  </data>
+  <data name="Check_NotChecked" xml:space="preserve">
+    <value>Die Arbeitskopie ist unverändert; der Server wurde noch nicht geprüft.</value>
+  </data>
+  <data name="Check_NotDownloaded" xml:space="preserve">
+    <value>Noch nicht heruntergeladen – verwenden Sie Von der Firma herunterladen.</value>
+  </data>
+  <data name="Check_NotDownloaded_WorkingExists" xml:space="preserve">
+    <value>Es gibt eine Arbeitskopie, sie wurde aber nicht von der Anwendung heruntergeladen – verwenden Sie Von der Firma herunterladen.</value>
+  </data>
+  <data name="Check_NotUploadedChanges" xml:space="preserve">
+    <value>Die Arbeitskopie hat noch nicht hochgeladene Änderungen.</value>
+  </data>
+  <data name="Check_Ok" xml:space="preserve">
+    <value>Die Arbeitskopie entspricht der Datei auf dem Server.</value>
+  </data>
+  <data name="Check_PcFileMissing" xml:space="preserve">
+    <value>Die Arbeitskopie fehlt – laden Sie die Datei erneut herunter.</value>
+  </data>
+  <data name="Check_ServerFileMissing" xml:space="preserve">
+    <value>Die Datei ist nicht auf dem Server – hat sie jemand umbenannt oder verschoben? Prüfen Sie den Namen in den Einstellungen.</value>
+  </data>
+  <data name="Check_ServerLocked" xml:space="preserve">
+    <value>Die Datei auf dem Server ist geöffnet – {0}.</value>
+  </data>
+  <data name="Check_ServerMainFolderMissing" xml:space="preserve">
+    <value>Der Hauptordner der Gruppe existiert auf dem Server nicht ({0}) – prüfen Sie den Pfad in den Einstellungen.</value>
+  </data>
+  <data name="Check_ServerUnavailable" xml:space="preserve">
+    <value>Der Server antwortet nicht innerhalb von {0} s – ist das VPN verbunden?</value>
+  </data>
+  <data name="Check_StoppedAnswering" xml:space="preserve">
+    <value>Keine Antwort während der Prüfung (innerhalb von {1} s): {0}</value>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>Die Arbeitsordner ({0}) antworten nicht innerhalb von {1} s – ist das Laufwerk verbunden?</value>
+  </data>
+  <data name="Check_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>Die Arbeitsordner auf dem NAS ({0}) antworten nicht innerhalb von {1} s – ist das NAS eingeschaltet und im Netzwerk erreichbar?</value>
+  </data>
+  <data name="Check_WorkingLocked" xml:space="preserve">
+    <value>Die Arbeitskopie ist geöffnet – {0}.</value>
+  </data>
+  <data name="Download_Blocked_CurrentLocked" xml:space="preserve">
+    <value>Die Kopie im Ordner {0} ist geöffnet – {1}. Schließen Sie sie und laden Sie erneut herunter.</value>
+  </data>
+  <data name="Download_Blocked_WorkingLocked" xml:space="preserve">
+    <value>Die Arbeitskopie ist geöffnet – {0}. Schließen Sie sie und laden Sie erneut herunter.</value>
+  </data>
+  <data name="Download_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Download_Confirm" xml:space="preserve">
+    <value>Ausgewählte herunterladen</value>
+  </data>
+  <data name="Download_Explanation" xml:space="preserve">
+    <value>Die Version vom Server wird im Ordner {0} gesichert und in die Ordner {1} und {2} kopiert. Eine geänderte Arbeitskopie wird nur überschrieben, wenn Sie sie markieren, und vorher im Ordner {0} gesichert. Dateien, die sich nicht herunterladen lassen, sind grau mit dem Grund.</value>
+  </data>
+  <data name="Download_Folder_Baselines" xml:space="preserve">
+    <value>Für Dateien, die auf beiden Seiten gleich sind, wird der Ausgangsstand gespeichert: {0}.</value>
+  </data>
+  <data name="Download_Folder_Copies" xml:space="preserve">
+    <value>Vom Server nach {0}: neue Dateien: {1}, geänderte: {2}.</value>
+  </data>
+  <data name="Download_Folder_GroupBlocked" xml:space="preserve">
+    <value>Herunterladen nicht möglich ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupChanged" xml:space="preserve">
+    <value>Geändert ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupNew" xml:space="preserve">
+    <value>Neu ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupReturn" xml:space="preserve">
+    <value>Auf dem PC gelöscht – zurückholen ({0})</value>
+  </data>
+  <data name="Download_Folder_GroupReturn_OnNas" xml:space="preserve">
+    <value>Auf dem NAS gelöscht – zurückholen ({0})</value>
+  </data>
+  <data name="Download_Folder_InUseOnPc" xml:space="preserve">
+    <value>Die Kopie auf dem PC ist geöffnet – {0}. Schließen Sie sie und laden Sie erneut herunter.</value>
+  </data>
+  <data name="Download_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Die Kopie auf dem NAS ist geöffnet – {0}. Schließen Sie sie und laden Sie erneut herunter.</value>
+  </data>
+  <data name="Download_Folder_NewSubfolders" xml:space="preserve">
+    <value>Neue Unterordner auf dem PC: {0}</value>
+  </data>
+  <data name="Download_Folder_NewSubfolders_OnNas" xml:space="preserve">
+    <value>Neue Unterordner auf dem NAS: {0}</value>
+  </data>
+  <data name="Download_Folder_NoBackup" xml:space="preserve">
+    <value>Geänderte Dateien überschreiben die Kopien auf dem PC, die sich seit dem letzten Herunter- oder Hochladen nicht geändert haben – ohne Sicherung.</value>
+  </data>
+  <data name="Download_Folder_NoBackup_OnNas" xml:space="preserve">
+    <value>Geänderte Dateien überschreiben die Kopien auf dem NAS, die sich seit dem letzten Herunter- oder Hochladen nicht geändert haben – ohne Sicherung.</value>
+  </data>
+  <data name="Download_Folder_Nothing" xml:space="preserve">
+    <value>Auf dem Server gibt es nichts Neues.</value>
+  </data>
+  <data name="Download_FoldersExplanation" xml:space="preserve">
+    <value>Dateien in verwalteten Ordnern werden ohne Sicherung auf den PC kopiert; eine geänderte Kopie auf dem PC wird nie überschrieben.</value>
+  </data>
+  <data name="Download_FoldersExplanation_OnNas" xml:space="preserve">
+    <value>Dateien in verwalteten Ordnern werden ohne Sicherung auf das NAS kopiert; eine geänderte Kopie auf dem NAS wird nie überschrieben.</value>
+  </data>
+  <data name="Download_Header" xml:space="preserve">
+    <value>Die markierten Dateien werden vom Firmenserver heruntergeladen.</value>
+  </data>
+  <data name="Download_Item_CurrentBackup" xml:space="preserve">
+    <value>Die Kopie im Ordner {0} weicht von der heruntergeladenen Version ab; sie wird vorher im Ordner {1} gesichert.</value>
+  </data>
+  <data name="Download_Item_NotDownloadedDiffers" xml:space="preserve">
+    <value>Die Arbeitskopie wurde nicht von der Anwendung heruntergeladen und weicht von der Version auf dem Server ab. Wenn Sie sie markieren, wird sie im Ordner {0} als „{1}“ gesichert und dann überschrieben.</value>
+  </data>
+  <data name="Download_Item_NothingNew" xml:space="preserve">
+    <value>Die Arbeitskopie entspricht der Datei auf dem Server – nichts Neues herunterzuladen.</value>
+  </data>
+  <data name="Download_Item_OverwritesChanges" xml:space="preserve">
+    <value>Die Arbeitskopie hat Änderungen, die nicht auf dem Server sind. Wenn Sie sie markieren, wird sie im Ordner {0} als „{1}“ gesichert und dann überschrieben.</value>
+  </data>
+  <data name="Download_Item_SameAsServer" xml:space="preserve">
+    <value>Die Arbeitskopie hat denselben Inhalt wie die Version auf dem Server; sie wird nicht gesichert.</value>
+  </data>
+  <data name="Download_Item_SavedOnServer" xml:space="preserve">
+    <value>Auf dem Server gespeichert am {0}.</value>
+  </data>
+  <data name="Download_Item_ServerLocked" xml:space="preserve">
+    <value>Die Datei auf dem Server ist geöffnet – {0}. Die zuletzt gespeicherte Version wird heruntergeladen.</value>
+  </data>
+  <data name="Download_OverwriteQuestion" xml:space="preserve">
+    <value>Die Arbeitskopien dieser Dateien haben Änderungen, die nicht auf dem Server sind: {0}. Sie werden vorher im Ordner {1} gesichert. Mit der Version vom Server überschreiben?</value>
+  </data>
+  <data name="Download_Summary" xml:space="preserve">
+    <value>Zum Herunterladen ausgewählt: {0}, nicht möglich: {1}</value>
+  </data>
+  <data name="Download_Title" xml:space="preserve">
+    <value>Von der Firma herunterladen – Auswahl</value>
+  </data>
+  <data name="FolderDetails_Conflicts" xml:space="preserve">
+    <value>Konflikte: {0}</value>
+  </data>
+  <data name="FolderDetails_Deleted" xml:space="preserve">
+    <value>gelöscht: {0}</value>
+  </data>
+  <data name="FolderDetails_Errors" xml:space="preserve">
+    <value>Fehler: {0}</value>
+  </data>
+  <data name="FolderDetails_Files" xml:space="preserve">
+    <value>Dateien: {0}</value>
+  </data>
+  <data name="FolderDetails_FromPc" xml:space="preserve">
+    <value>vom PC: {0}</value>
+  </data>
+  <data name="FolderDetails_FromPc_OnNas" xml:space="preserve">
+    <value>vom NAS: {0}</value>
+  </data>
+  <data name="FolderDetails_FromServer" xml:space="preserve">
+    <value>vom Server: {0}</value>
+  </data>
+  <data name="FolderDetails_InUse" xml:space="preserve">
+    <value>in Verwendung: {0}</value>
+  </data>
+  <data name="FolderDetails_MassChange" xml:space="preserve">
+    <value>Massenänderung: {0}</value>
+  </data>
+  <data name="FolderDetails_NotTransferred" xml:space="preserve">
+    <value>nicht übertragen: {0}</value>
+  </data>
+  <data name="FolderDetails_PcOnly" xml:space="preserve">
+    <value>Auf dem PC: neu {0}, geändert {1}, gelöscht {2} – prüfen Sie den Server (F5).</value>
+  </data>
+  <data name="FolderDetails_PcOnly_OnNas" xml:space="preserve">
+    <value>Auf dem NAS: neu {0}, geändert {1}, gelöscht {2} – prüfen Sie den Server (F5).</value>
+  </data>
+  <data name="FolderDetails_Skipped" xml:space="preserve">
+    <value>ausgelassen: {0}</value>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc" xml:space="preserve">
+    <value>Auf dem PC geändert</value>
+  </data>
+  <data name="FolderFileStatus_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Auf dem NAS geändert</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc" xml:space="preserve">
+    <value>Auf dem PC gelöscht</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Auf dem NAS gelöscht</value>
+  </data>
+  <data name="FolderFileStatus_DeletedOnServer" xml:space="preserve">
+    <value>Auf dem Server gelöscht</value>
+  </data>
+  <data name="FolderFileStatus_NewOnPc" xml:space="preserve">
+    <value>Neu auf dem PC</value>
+  </data>
+  <data name="FolderFileStatus_NewOnPc_OnNas" xml:space="preserve">
+    <value>Neu auf dem NAS</value>
+  </data>
+  <data name="FolderFileStatus_NewOnServer" xml:space="preserve">
+    <value>Neu auf dem Server</value>
+  </data>
+  <data name="FolderFileStatus_NotCompared" xml:space="preserve">
+    <value>Nicht verglichen</value>
+  </data>
+  <data name="FolderFileStatus_NotTransferred" xml:space="preserve">
+    <value>Wird nicht übertragen</value>
+  </data>
+  <data name="FolderFile_BlockedName" xml:space="preserve">
+    <value>Der Name enthält ein unsichtbares Zeichen, das die Schreibrichtung ändert ({0}); so kann ein Programm wie ein Dokument aussehen. StorageFerry überträgt die Datei erst nach dem Umbenennen.</value>
+  </data>
+  <data name="FolderFile_BlockedType" xml:space="preserve">
+    <value>StorageFerry überträgt keine Programme, Skripte, Verknüpfungen und Datenträgerabbilder ({0}); die Liste steht in der README.</value>
+  </data>
+  <data name="FolderFile_ChangedOnOtherSide" xml:space="preserve">
+    <value>Auf der anderen Seite wurde sie seitdem erneut gespeichert.</value>
+  </data>
+  <data name="FolderFile_ChangedOnPc" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem PC geändert – das Hochladen überschreibt die Datei auf dem Server nach Ihrer Bestätigung (ohne Sicherung).</value>
+  </data>
+  <data name="FolderFile_ChangedOnPc_OnNas" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem NAS geändert – das Hochladen überschreibt die Datei auf dem Server nach Ihrer Bestätigung (ohne Sicherung).</value>
+  </data>
+  <data name="FolderFile_ChangedOnServer" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem Server gespeichert – das Herunterladen überschreibt die Kopie auf dem PC (ohne Sicherung).</value>
+  </data>
+  <data name="FolderFile_ChangedOnServer_OnNas" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem Server gespeichert – das Herunterladen überschreibt die Kopie auf dem NAS (ohne Sicherung).</value>
+  </data>
+  <data name="FolderFile_Conflict" xml:space="preserve">
+    <value>Auf dem Server und auf dem PC geändert – StorageFerry überschreibt keine der beiden Kopien. Gleichen Sie beide Kopien von Hand an (README).</value>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline" xml:space="preserve">
+    <value>Unterschiedlicher Inhalt auf dem Server und auf dem PC, noch nie heruntergeladen – StorageFerry überschreibt keine der beiden Kopien.</value>
+  </data>
+  <data name="FolderFile_ConflictNoBaseline_OnNas" xml:space="preserve">
+    <value>Unterschiedlicher Inhalt auf dem Server und auf dem NAS, noch nie heruntergeladen – StorageFerry überschreibt keine der beiden Kopien.</value>
+  </data>
+  <data name="FolderFile_Conflict_OnNas" xml:space="preserve">
+    <value>Auf dem Server und auf dem NAS geändert – StorageFerry überschreibt keine der beiden Kopien. Gleichen Sie beide Kopien von Hand an (README).</value>
+  </data>
+  <data name="FolderFile_DeletedOnPc" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem PC gelöscht – die Datei auf dem Server bleibt. Löschen Sie sie dort von Hand oder bringen Sie sie beim Herunterladen auf den PC zurück.</value>
+  </data>
+  <data name="FolderFile_DeletedOnPc_OnNas" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem NAS gelöscht – die Datei auf dem Server bleibt. Löschen Sie sie dort von Hand oder bringen Sie sie beim Herunterladen auf das NAS zurück.</value>
+  </data>
+  <data name="FolderFile_DeletedOnServer" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem Server gelöscht – die Kopie auf dem PC bleibt. Löschen Sie sie von Hand oder bringen Sie die Datei beim Hochladen auf den Server zurück.</value>
+  </data>
+  <data name="FolderFile_DeletedOnServer_OnNas" xml:space="preserve">
+    <value>Seit dem letzten Herunter- oder Hochladen auf dem Server gelöscht – die Kopie auf dem NAS bleibt. Löschen Sie sie von Hand oder bringen Sie die Datei beim Hochladen auf den Server zurück.</value>
+  </data>
+  <data name="FolderFile_InUseOnPc" xml:space="preserve">
+    <value>Die Kopie auf dem PC ist geöffnet – {0}.</value>
+  </data>
+  <data name="FolderFile_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Die Kopie auf dem NAS ist geöffnet – {0}.</value>
+  </data>
+  <data name="FolderFile_NewOnPc" xml:space="preserve">
+    <value>Nur auf dem PC – das Hochladen legt die Datei nach Ihrer Bestätigung auf dem Server an.</value>
+  </data>
+  <data name="FolderFile_NewOnPc_OnNas" xml:space="preserve">
+    <value>Nur auf dem NAS – das Hochladen legt die Datei nach Ihrer Bestätigung auf dem Server an.</value>
+  </data>
+  <data name="FolderFile_NewOnServer" xml:space="preserve">
+    <value>Nur auf dem Server – das Herunterladen kopiert die Datei auf den PC.</value>
+  </data>
+  <data name="FolderFile_NewOnServer_OnNas" xml:space="preserve">
+    <value>Nur auf dem Server – das Herunterladen kopiert die Datei auf das NAS.</value>
+  </data>
+  <data name="FolderFile_NotCompared" xml:space="preserve">
+    <value>Auf dem Server und auf dem PC gleich groß, aber mit anderer Zeit – das Herunterladen vergleicht den Inhalt.</value>
+  </data>
+  <data name="FolderFile_NotCompared_OnNas" xml:space="preserve">
+    <value>Auf dem Server und auf dem NAS gleich groß, aber mit anderer Zeit – das Herunterladen vergleicht den Inhalt.</value>
+  </data>
+  <data name="FolderFile_SkippedOnPc" xml:space="preserve">
+    <value>Auf dem PC ist {0} eine Verknüpfung oder ein ausgeblendetes oder Systemelement – StorageFerry schreibt nicht dorthin.</value>
+  </data>
+  <data name="FolderFile_SkippedOnPc_OnNas" xml:space="preserve">
+    <value>Auf dem NAS ist {0} eine Verknüpfung oder ein ausgeblendetes oder Systemelement – StorageFerry schreibt nicht dorthin.</value>
+  </data>
+  <data name="FolderFile_SkippedOnServer" xml:space="preserve">
+    <value>Auf dem Server ist {0} eine Verknüpfung oder ein ausgeblendetes oder Systemelement – StorageFerry schreibt nicht dorthin.</value>
+  </data>
+  <data name="FolderFile_Unchanged" xml:space="preserve">
+    <value>Auf dem Server und auf dem PC gleich.</value>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline" xml:space="preserve">
+    <value>Auf dem Server und auf dem PC gleiche Größe und Zeit; das nächste Herunter- oder Hochladen speichert den Ausgangsstand.</value>
+  </data>
+  <data name="FolderFile_UnchangedNoBaseline_OnNas" xml:space="preserve">
+    <value>Auf dem Server und auf dem NAS gleiche Größe und Zeit; das nächste Herunter- oder Hochladen speichert den Ausgangsstand.</value>
+  </data>
+  <data name="FolderFile_Unchanged_OnNas" xml:space="preserve">
+    <value>Auf dem Server und auf dem NAS gleich.</value>
+  </data>
+  <data name="FolderStatus_Deleted" xml:space="preserve">
+    <value>Gelöschte Dateien</value>
+  </data>
+  <data name="FolderStatus_DownloadAndUpload" xml:space="preserve">
+    <value>Herunter- und hochladen</value>
+  </data>
+  <data name="FolderStatus_ToDownload" xml:space="preserve">
+    <value>Zum Herunterladen</value>
+  </data>
+  <data name="FolderStatus_ToUpload" xml:space="preserve">
+    <value>Zum Hochladen</value>
+  </data>
+  <data name="FolderWindow_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="FolderWindow_ColumnPc" xml:space="preserve">
+    <value>Auf dem PC</value>
+  </data>
+  <data name="FolderWindow_ColumnPc_OnNas" xml:space="preserve">
+    <value>Auf dem NAS</value>
+  </data>
+  <data name="FolderWindow_ColumnServer" xml:space="preserve">
+    <value>Auf dem Server</value>
+  </data>
+  <data name="FolderWindow_Header" xml:space="preserve">
+    <value>Verwalteter Ordner {0} der Gruppe {1}</value>
+  </data>
+  <data name="FolderWindow_NotChecked" xml:space="preserve">
+    <value>Der Server wurde noch nicht geprüft – prüfen Sie den Server (F5).</value>
+  </data>
+  <data name="FolderWindow_OnlyChanges" xml:space="preserve">
+    <value>Nur Dateien mit Änderungen</value>
+  </data>
+  <data name="FolderWindow_OpenOnPc" xml:space="preserve">
+    <value>Ordner auf dem PC öffnen</value>
+  </data>
+  <data name="FolderWindow_OpenOnPc_OnNas" xml:space="preserve">
+    <value>Ordner auf dem NAS öffnen</value>
+  </data>
+  <data name="FolderWindow_OpenOnServer" xml:space="preserve">
+    <value>Ordner auf dem Server öffnen</value>
+  </data>
+  <data name="FolderWindow_Skipped" xml:space="preserve">
+    <value>Ausgelassen: {0} – System-, temporäre und versteckte Dateien</value>
+  </data>
+  <data name="FolderWindow_Title" xml:space="preserve">
+    <value>Dateien des Ordners {0}</value>
+  </data>
+  <data name="Folder_Archive" xml:space="preserve">
+    <value>Archiv</value>
+  </data>
+  <data name="Folder_Backup" xml:space="preserve">
+    <value>Sicherung</value>
+  </data>
+  <data name="Folder_Current" xml:space="preserve">
+    <value>Aktuell</value>
+  </data>
+  <data name="Folder_Files" xml:space="preserve">
+    <value>Dateien ({0})</value>
+  </data>
+  <data name="Folder_MassChange" xml:space="preserve">
+    <value>{0} von {1} Dateien haben sich auf einmal geändert, deshalb sind sie nicht markiert. Wenn Sie den Grund nicht kennen, lassen Sie es dabei und öffnen Sie zuerst einige davon: Ransomware könnte sie überschrieben haben.</value>
+  </data>
+  <data name="Folder_NasMirror" xml:space="preserve">
+    <value>Spiegel</value>
+  </data>
+  <data name="Folder_Place_Nas" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="Folder_Place_Pc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="Folder_Place_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>Stammordner</value>
+  </data>
+  <data name="Folder_ServerBackup" xml:space="preserve">
+    <value>Sicherung</value>
+  </data>
+  <data name="Folder_ServerBackupOnServer" xml:space="preserve">
+    <value>Sicherung auf dem Server</value>
+  </data>
+  <data name="Folder_ServerMain" xml:space="preserve">
+    <value>Hauptordner</value>
+  </data>
+  <data name="Folder_State_Checking" xml:space="preserve">
+    <value>wird geprüft…</value>
+  </data>
+  <data name="Folder_State_Exists" xml:space="preserve">
+    <value>vorhanden</value>
+  </data>
+  <data name="Folder_State_Missing" xml:space="preserve">
+    <value>fehlt</value>
+  </data>
+  <data name="Folder_State_NotSet" xml:space="preserve">
+    <value>nicht festgelegt</value>
+  </data>
+  <data name="Folder_State_NotUsed" xml:space="preserve">
+    <value>nicht verwendet</value>
+  </data>
+  <data name="Folder_State_Unavailable" xml:space="preserve">
+    <value>nicht erreichbar</value>
+  </data>
+  <data name="Folder_Working" xml:space="preserve">
+    <value>Arbeit</value>
+  </data>
+  <data name="Language_Czech" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Lock_App_LibreOffice" xml:space="preserve">
+    <value>LibreOffice</value>
+  </data>
+  <data name="Lock_App_MicrosoftOffice" xml:space="preserve">
+    <value>Microsoft Office</value>
+  </data>
+  <data name="Lock_ByUser" xml:space="preserve">
+    <value>{0} ({1}), seit {2}</value>
+  </data>
+  <data name="Lock_ByUserOnComputer" xml:space="preserve">
+    <value>{0} auf dem Computer {1} ({2}), seit {3}</value>
+  </data>
+  <data name="Lock_LeftAfterCrash" xml:space="preserve">
+    <value>{0} läuft auf diesem Computer nicht, die Sperre ist also wohl nach einem Absturz übrig geblieben. Wenn niemand die Datei geöffnet hat, löschen Sie die Sperrdatei {1}.</value>
+  </data>
+  <data name="Lock_Old" xml:space="preserve">
+    <value>Die Sperre ist älter als ein Tag; wenn niemand die Datei geöffnet hat, ist sie nach einem Absturz übrig geblieben – löschen Sie dann die Sperrdatei {0}.</value>
+  </data>
+  <data name="Lock_OnThisComputer" xml:space="preserve">
+    <value>auf diesem Computer ({0}), seit {1}</value>
+  </data>
+  <data name="Lock_UnknownUser" xml:space="preserve">
+    <value>unbekannter Benutzer</value>
+  </data>
+  <data name="Log_AppStarted" xml:space="preserve">
+    <value>Anwendung gestartet: {0}.</value>
+  </data>
+  <data name="Log_BackupAlreadyThere" xml:space="preserve">
+    <value>{0}: Eine Sicherung mit demselben Inhalt ist schon vorhanden, keine neue Kopie: {1}</value>
+  </data>
+  <data name="Log_CheckFailed" xml:space="preserve">
+    <value>{0}: Prüfung fehlgeschlagen – {1}</value>
+  </data>
+  <data name="Log_CheckServerDone" xml:space="preserve">
+    <value>Serverprüfung: {0}.</value>
+  </data>
+  <data name="Log_CheckSummaryItem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Log_CurrentBackedUp" xml:space="preserve">
+    <value>{0}: Die Kopie im Ordner {1} wich von der heruntergeladenen Version ab und wurde als „{2}“ in {3} gesichert.</value>
+  </data>
+  <data name="Log_CurrentNotUpdated" xml:space="preserve">
+    <value>{0}: Die Kopie im Ordner {1} wurde nicht aktualisiert – {2}</value>
+  </data>
+  <data name="Log_CurrentUpdated" xml:space="preserve">
+    <value>{0}: Die hochgeladene Version ist in {1}.</value>
+  </data>
+  <data name="Log_DownloadDone" xml:space="preserve">
+    <value>Herunterladen von der Firma: {0}.</value>
+  </data>
+  <data name="Log_Download_Cancelled" xml:space="preserve">
+    <value>Das Herunterladen wurde abgebrochen – es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Log_Download_CurrentAlreadyNew" xml:space="preserve">
+    <value>{0}: Die Kopie im Ordner {1} hat schon die Version vom Server.</value>
+  </data>
+  <data name="Log_Download_Failed" xml:space="preserve">
+    <value>{0}: Herunterladen fehlgeschlagen – {1}. Die Arbeitskopie blieb unverändert.</value>
+  </data>
+  <data name="Log_Download_Kept" xml:space="preserve">
+    <value>{0}: Die geänderte Arbeitskopie wurde behalten, nicht heruntergeladen.</value>
+  </data>
+  <data name="Log_Download_NoAnswer" xml:space="preserve">
+    <value>{0}: nicht heruntergeladen (Dateien: {1}) – {2}</value>
+  </data>
+  <data name="Log_Download_ServerLocked" xml:space="preserve">
+    <value>{0}: Die Datei auf dem Server ist geöffnet – {1}; die zuletzt gespeicherte Version wurde heruntergeladen.</value>
+  </data>
+  <data name="Log_Download_Skipped" xml:space="preserve">
+    <value>{0}: nicht heruntergeladen – {1}</value>
+  </data>
+  <data name="Log_Downloaded" xml:space="preserve">
+    <value>Heruntergeladen: {0} → {1} und {2}</value>
+  </data>
+  <data name="Log_FilesAndFoldersLoaded" xml:space="preserve">
+    <value>Dateien geladen: {0}, verwaltete Ordner: {1}. Den Server prüfen Sie mit Server prüfen (F5).</value>
+  </data>
+  <data name="Log_FilesLoaded" xml:space="preserve">
+    <value>Dateien geladen: {0}. Den Server prüfen Sie mit Server prüfen (F5).</value>
+  </data>
+  <data name="Log_FolderBaselines" xml:space="preserve">
+    <value>{0}: gleicher Inhalt auf beiden Seiten, Ausgangsstand gespeichert: {1}</value>
+  </data>
+  <data name="Log_FolderCreated" xml:space="preserve">
+    <value>Ordner angelegt: {0}</value>
+  </data>
+  <data name="Log_FolderCreatedOnPc" xml:space="preserve">
+    <value>{0}: auf dem PC angelegte Ordner: {1}</value>
+  </data>
+  <data name="Log_FolderCreatedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: auf dem NAS angelegte Ordner: {1}</value>
+  </data>
+  <data name="Log_FolderDeletedOnPc" xml:space="preserve">
+    <value>{0}: auf dem PC gelöscht: {1} – die Dateien auf dem Server bleiben (Dateien im Ordner…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnPc_OnNas" xml:space="preserve">
+    <value>{0}: auf dem NAS gelöscht: {1} – die Dateien auf dem Server bleiben (Dateien im Ordner…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnServer" xml:space="preserve">
+    <value>{0}: auf dem Server gelöscht: {1} – die Kopien auf dem PC bleiben (Dateien im Ordner…).</value>
+  </data>
+  <data name="Log_FolderDeletedOnServer_OnNas" xml:space="preserve">
+    <value>{0}: auf dem Server gelöscht: {1} – die Kopien auf dem NAS bleiben (Dateien im Ordner…).</value>
+  </data>
+  <data name="Log_FolderDownloaded" xml:space="preserve">
+    <value>{0}: heruntergeladen – {1} → {2}</value>
+  </data>
+  <data name="Log_FolderFileDownloaded" xml:space="preserve">
+    <value>{0}: heruntergeladen {1} → {2}</value>
+  </data>
+  <data name="Log_FolderFileUploaded" xml:space="preserve">
+    <value>{0}: hochgeladen {1} → {2} ({3})</value>
+  </data>
+  <data name="Log_FolderFile_New" xml:space="preserve">
+    <value>neu</value>
+  </data>
+  <data name="Log_FolderFile_Overwritten" xml:space="preserve">
+    <value>ohne Sicherung überschrieben</value>
+  </data>
+  <data name="Log_FolderInvalidNames" xml:space="preserve">
+    <value>{0}: Elemente mit einem ungültigen Namen werden ausgelassen ({1}): {2}.</value>
+  </data>
+  <data name="Log_FolderIsLink" xml:space="preserve">
+    <value>{0}: Der Ordner {1} ist eine Verknüpfung und kann woandershin führen – StorageFerry schreibt nicht dorthin.</value>
+  </data>
+  <data name="Log_FolderLinkSkipped" xml:space="preserve">
+    <value>{0}: Die Verknüpfung {1} wird übersprungen – StorageFerry folgt keinen Verknüpfungen.</value>
+  </data>
+  <data name="Log_FolderMassChange" xml:space="preserve">
+    <value>{0}: Massenänderung ({1}) – seit dem letzten Herunter- oder Hochladen haben sich {2} von {3} Dateien geändert. Klären Sie vor dem Übertragen den Grund (README).</value>
+  </data>
+  <data name="Log_FolderMore" xml:space="preserve">
+    <value>{0}: … und {1} weitere (alle in log.txt)</value>
+  </data>
+  <data name="Log_FolderNotDownloaded" xml:space="preserve">
+    <value>{0}: nicht heruntergeladen – {1}: {2}</value>
+  </data>
+  <data name="Log_FolderNotTransferred" xml:space="preserve">
+    <value>{0}: Programme, Skripte, Verknüpfungen, Datenträgerabbilder und Namen mit einem unsichtbaren Zeichen werden nicht übertragen ({1}): {2}.</value>
+  </data>
+  <data name="Log_FolderNotUploaded" xml:space="preserve">
+    <value>{0}: nicht hochgeladen – {1}: {2}</value>
+  </data>
+  <data name="Log_FolderPathChanged" xml:space="preserve">
+    <value>{0}: Der Ordner wurde in den Einstellungen verschoben – die Ausgangsstände seiner Dateien wurden verworfen; die nächste Prüfung vergleicht die Dateien neu.</value>
+  </data>
+  <data name="Log_FolderUnavailable" xml:space="preserve">
+    <value>Der Ordner antwortet nicht innerhalb von {1} s: {0}</value>
+  </data>
+  <data name="Log_FolderUploaded" xml:space="preserve">
+    <value>{0}: hochgeladen – {1} → {2}</value>
+  </data>
+  <data name="Log_InternetMarkLost" xml:space="preserve">
+    <value>{0}: Die Kennzeichnung „Datei aus dem Internet“ lässt sich dort nicht speichern ({1}); die Kopien sind ohne sie.</value>
+  </data>
+  <data name="Log_InternetMarkNotRead" xml:space="preserve">
+    <value>{0}: Die Kennzeichnung „Datei aus dem Internet“ lässt sich dort nicht lesen ({1}); die Kopien sind ohne sie.</value>
+  </data>
+  <data name="Log_MassChangeNotConfirmed" xml:space="preserve">
+    <value>{0}: geänderte Dateien wurden ausgelassen ({1}) – das Überschreiben wurde nicht bestätigt.</value>
+  </data>
+  <data name="Log_MovedToArchive" xml:space="preserve">
+    <value>Ins Archiv verschoben: {0} → {1}</value>
+  </data>
+  <data name="Log_NasAutoSyncDone" xml:space="preserve">
+    <value>Automatische Synchronisierung auf das NAS: {0}.</value>
+  </data>
+  <data name="Log_NasCopied" xml:space="preserve">
+    <value>{0}: auf das NAS kopiert – {1} → {2}</value>
+  </data>
+  <data name="Log_NasCopyKept_Changed" xml:space="preserve">
+    <value>{0}: Die Kopie im Ordner {1} auf dem NAS wurde anderweitig geändert (gespeichert am {2}); vor dem Überschreiben wurde sie gesichert als {3}</value>
+  </data>
+  <data name="Log_NasCopyKept_Unknown" xml:space="preserve">
+    <value>{0}: Die Kopie im Ordner {1} auf dem NAS war anders und noch nicht synchronisiert (gespeichert am {2}); vor dem Überschreiben wurde sie gesichert als {3}</value>
+  </data>
+  <data name="Log_NasFolderFileCopied" xml:space="preserve">
+    <value>{0}: auf das NAS kopiert {1} → {2} ({3})</value>
+  </data>
+  <data name="Log_NasMassChange" xml:space="preserve">
+    <value>{0}: Auf das NAS wurde nichts kopiert – seit der letzten Synchronisierung haben sich auf dem PC {1} von {2} Dateien geändert. Wenn Sie den Grund kennen, verwenden Sie Jetzt synchronisieren und bestätigen Sie die Frage.</value>
+  </data>
+  <data name="Log_NasMissingOnPc" xml:space="preserve">
+    <value>Auf dem PC nicht vorhanden, die Kopien auf dem NAS bleiben: {0}</value>
+  </data>
+  <data name="Log_NasNotCopied" xml:space="preserve">
+    <value>{0}: nicht auf das NAS kopiert ({1}) – {2}</value>
+  </data>
+  <data name="Log_NasOnlyOnNas" xml:space="preserve">
+    <value>{0}: nur auf dem NAS, nicht auf dem PC: {1} – {2}</value>
+  </data>
+  <data name="Log_NasParentMissing" xml:space="preserve">
+    <value>{0}: Der Ordner {1} ist nicht vorhanden, deshalb wurde der Stammordner auf dem NAS nicht angelegt – prüfen Sie ihn in den Einstellungen.</value>
+  </data>
+  <data name="Log_NasPart_Backups" xml:space="preserve">
+    <value>Sicherungen: {0}</value>
+  </data>
+  <data name="Log_NasStoppedAnswering" xml:space="preserve">
+    <value>Das NAS ({0}) antwortet nicht mehr; den Rest kopiert die nächste Synchronisierung.</value>
+  </data>
+  <data name="Log_NasSyncDone" xml:space="preserve">
+    <value>Synchronisierung auf das NAS: {0}.</value>
+  </data>
+  <data name="Log_NasUnavailable" xml:space="preserve">
+    <value>Das NAS ({0}) antwortet nicht innerhalb von {1} s; was fehlt, kopiert die nächste Synchronisierung.</value>
+  </data>
+  <data name="Log_NasUpToDate" xml:space="preserve">
+    <value>Synchronisierung auf das NAS: Alles ist gleich wie auf dem PC.</value>
+  </data>
+  <data name="Log_NasWatchFailed" xml:space="preserve">
+    <value>Das Speichern in {0} lässt sich nicht überwachen ({1}) – die automatische Synchronisierung startet nach dem Speichern nicht; verwenden Sie Jetzt synchronisieren.</value>
+  </data>
+  <data name="Log_NoFiles" xml:space="preserve">
+    <value>Noch keine Dateien eingerichtet – fügen Sie sie in den Einstellungen hinzu.</value>
+  </data>
+  <data name="Log_NotMovedToArchive" xml:space="preserve">
+    <value>Nicht ins Archiv verschoben, das geschieht beim nächsten Mal: {0} – {1}</value>
+  </data>
+  <data name="Log_OperationNotStarted" xml:space="preserve">
+    <value>{0} Der Vorgang wurde nicht gestartet – es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Log_OperationRunning" xml:space="preserve">
+    <value>Gerade läuft ein anderer Vorgang – versuchen Sie es gleich noch einmal.</value>
+  </data>
+  <data name="Log_Part_Changed" xml:space="preserve">
+    <value>geändert: {0}</value>
+  </data>
+  <data name="Log_Part_New" xml:space="preserve">
+    <value>neu: {0}</value>
+  </data>
+  <data name="Log_Part_Overwritten" xml:space="preserve">
+    <value>ohne Sicherung überschrieben: {0}</value>
+  </data>
+  <data name="Log_Part_Returned" xml:space="preserve">
+    <value>zurückgebracht: {0}</value>
+  </data>
+  <data name="Log_PathChanged" xml:space="preserve">
+    <value>{0}: Der Pfad hat sich geändert – laden Sie die Datei erneut herunter.</value>
+  </data>
+  <data name="Log_ServerBackupSaved" xml:space="preserve">
+    <value>{0}: Die bisherige Version wurde auf dem Server als „{1}“ in {2} gesichert.</value>
+  </data>
+  <data name="Log_ServerUnavailable" xml:space="preserve">
+    <value>Der Server {0} antwortet nicht innerhalb von {1} s – ist das VPN verbunden?</value>
+  </data>
+  <data name="Log_ServerVersionBackedUp" xml:space="preserve">
+    <value>{0}: Die Version vom Server wurde als „{1}“ in {2} gesichert.</value>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>Die Einstellungen enthalten Fehler. Bis Sie sie in den Einstellungen berichtigen und speichern, wird nichts heruntergeladen, hochgeladen oder synchronisiert.</value>
+  </data>
+  <data name="Log_SettingsSaved" xml:space="preserve">
+    <value>Einstellungen gespeichert.</value>
+  </data>
+  <data name="Log_StateSaveFailed" xml:space="preserve">
+    <value>Der Zustand der Dateien konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Log_Summary_Done" xml:space="preserve">
+    <value>erledigt {0}</value>
+  </data>
+  <data name="Log_Summary_Failed" xml:space="preserve">
+    <value>Fehler {0}</value>
+  </data>
+  <data name="Log_Summary_Skipped" xml:space="preserve">
+    <value>übersprungen {0}</value>
+  </data>
+  <data name="Log_TempLeftover" xml:space="preserve">
+    <value>In {0} sind nach einem abgebrochenen Vorgang temporäre Dateien von {2} geblieben: {1}. Ihr Inhalt ist unvollständig oder unbenutzt – Sie können sie löschen.</value>
+  </data>
+  <data name="Log_TempNotDeleted" xml:space="preserve">
+    <value>Die temporäre Datei ließ sich nicht löschen – Sie können sie löschen: {0}</value>
+  </data>
+  <data name="Log_UnexpectedError" xml:space="preserve">
+    <value>Unerwarteter Fehler: {0}</value>
+  </data>
+  <data name="Log_Unmanaged" xml:space="preserve">
+    <value>{0}, Ordner {1}: nicht verwaltete Dateien ({2}): {3}.</value>
+  </data>
+  <data name="Log_Unmanaged_More" xml:space="preserve">
+    <value>und {0} weitere</value>
+  </data>
+  <data name="Log_UpdateAvailable" xml:space="preserve">
+    <value>Version {0} ist verfügbar. Installieren Sie sie mit Auf {0} aktualisieren… unten rechts.</value>
+  </data>
+  <data name="Log_UpdateCheckFailed" xml:space="preserve">
+    <value>Es konnte nicht festgestellt werden, ob es eine neue Version gibt: {0}</value>
+  </data>
+  <data name="Log_UpdateFailed" xml:space="preserve">
+    <value>Version {0} wurde nicht installiert: {1}</value>
+  </data>
+  <data name="Log_UpdateNotInstalled" xml:space="preserve">
+    <value>Version {0} wurde nicht installiert, es läuft weiterhin Version {1}. Wahrscheinlich hatte ein anderes Programm eine Datei der Anwendung geöffnet. Versuchen Sie es erneut; Einzelheiten stehen in {2}.</value>
+  </data>
+  <data name="Log_Updated" xml:space="preserve">
+    <value>Von {0} auf {1} aktualisiert.</value>
+  </data>
+  <data name="Log_UploadDone" xml:space="preserve">
+    <value>Hochladen in die Firma: {0}.</value>
+  </data>
+  <data name="Log_Upload_Cancelled" xml:space="preserve">
+    <value>Das Hochladen wurde abgebrochen – auf den Server wurde nichts geschrieben.</value>
+  </data>
+  <data name="Log_Upload_Failed" xml:space="preserve">
+    <value>{0}: Hochladen fehlgeschlagen – {1}. Die Datei auf dem Server blieb unverändert.</value>
+  </data>
+  <data name="Log_Upload_HashMismatch" xml:space="preserve">
+    <value>{0}: Die Prüfung der Kopie auf dem Server stimmt nicht – das Hochladen wurde abgebrochen, die Datei auf dem Server blieb unverändert.</value>
+  </data>
+  <data name="Log_Upload_NoAnswer" xml:space="preserve">
+    <value>{0}: nicht hochgeladen (Dateien: {1}) – {2}</value>
+  </data>
+  <data name="Log_Upload_Skipped" xml:space="preserve">
+    <value>{0}: nicht hochgeladen – {1}</value>
+  </data>
+  <data name="Log_Upload_StateNotSaved" xml:space="preserve">
+    <value>{0}: Die Datei ist hochgeladen, aber ihr Ausgangsstand ließ sich nicht speichern ({1}). Prüfen Sie den Server (F5).</value>
+  </data>
+  <data name="Log_Uploaded" xml:space="preserve">
+    <value>Hochgeladen: {0} → {1}</value>
+  </data>
+  <data name="Log_UploadedNew" xml:space="preserve">
+    <value>Als neue Datei hochgeladen: {0} → {1}</value>
+  </data>
+  <data name="Log_WorkingBackedUp" xml:space="preserve">
+    <value>{0}: Die Arbeitskopie wurde als „{1}“ in {2} gesichert.</value>
+  </data>
+  <data name="Main_AvailableFromMilestone" xml:space="preserve">
+    <value>Verfügbar ab Meilenstein {0}.</value>
+  </data>
+  <data name="Main_Backup" xml:space="preserve">
+    <value>Sichern</value>
+  </data>
+  <data name="Main_BackupSection" xml:space="preserve">
+    <value>Lokale Sicherungen</value>
+  </data>
+  <data name="Main_BackupSection_Inactive" xml:space="preserve">
+    <value>Noch nicht aktiv – lokale Sicherungen weiterer Dateien folgen später.</value>
+  </data>
+  <data name="Main_Busy_CheckingLocal" xml:space="preserve">
+    <value>Arbeitsordner werden geprüft… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_CheckingServer" xml:space="preserve">
+    <value>Server wird geprüft… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_CheckingUpdate" xml:space="preserve">
+    <value>Suche nach einer neuen Version…</value>
+  </data>
+  <data name="Main_Busy_ComparingNas" xml:space="preserve">
+    <value>Vergleich mit dem NAS… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_Downloading" xml:space="preserve">
+    <value>Wird heruntergeladen… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_DownloadingUpdate" xml:space="preserve">
+    <value>Version {0} wird heruntergeladen… {1} von {2} MB</value>
+  </data>
+  <data name="Main_Busy_FinalCheck" xml:space="preserve">
+    <value>Prüfung unmittelbar vor dem Schreiben…</value>
+  </data>
+  <data name="Main_Busy_PreparingDownload" xml:space="preserve">
+    <value>Herunterladen wird vorbereitet… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_PreparingUpload" xml:space="preserve">
+    <value>Hochladen wird vorbereitet… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_SavingSettings" xml:space="preserve">
+    <value>Einstellungen werden gespeichert…</value>
+  </data>
+  <data name="Main_Busy_SyncingNas" xml:space="preserve">
+    <value>Synchronisierung auf das NAS… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_Uploading" xml:space="preserve">
+    <value>Wird hochgeladen… {0} von {1}</value>
+  </data>
+  <data name="Main_Busy_WaitingForFile" xml:space="preserve">
+    <value>Warten auf {0}, ein anderes Programm verwendet die Datei…</value>
+  </data>
+  <data name="Main_CheckServer" xml:space="preserve">
+    <value>Server prüfen</value>
+  </data>
+  <data name="Main_CheckServer_ToolTip" xml:space="preserve">
+    <value>Vergleicht jede Datei auf dem Server mit ihrer Arbeitskopie und stellt fest, wer sie geöffnet hat (F5). Es wird nichts geändert.</value>
+  </data>
+  <data name="Main_CloseDuringOperation" xml:space="preserve">
+    <value>Gerade läuft ein Vorgang mit Dateien. {0} trotzdem schließen? Der Vorgang wird abgebrochen.</value>
+  </data>
+  <data name="Main_Download" xml:space="preserve">
+    <value>Von der Firma herunterladen</value>
+  </data>
+  <data name="Main_Download_ToolTip" xml:space="preserve">
+    <value>Lädt die Dateien, die Sie markieren, vom Firmenserver in die Ordner {0} und {1}; die Version vom Server wird auch im Ordner {2} gesichert. Zuerst öffnet sich ein Fenster zur Auswahl der Dateien.</value>
+  </data>
+  <data name="Main_DownloadingFolder" xml:space="preserve">
+    <value>Wird heruntergeladen… {0} {1} von {2}</value>
+  </data>
+  <data name="Main_EmptyHint" xml:space="preserve">
+    <value>Noch keine Dateien eingerichtet. Legen Sie in den Einstellungen (Schaltfläche unten links) eine Ordnergruppe mit ihren Ordnern auf dem Server, auf dem PC und auf dem NAS an und fügen Sie ihr die Dateien hinzu.</value>
+  </data>
+  <data name="Main_FileFolders_Header" xml:space="preserve">
+    <value>{0} in der Gruppe {1}</value>
+  </data>
+  <data name="Main_FileFolders_NasNotSet" xml:space="preserve">
+    <value>NAS: Die Gruppe hat keinen Stammordner auf dem NAS.</value>
+  </data>
+  <data name="Main_FilesGrid_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Main_FilesGrid_File" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Main_FilesGrid_Group" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="Main_FilesGrid_LastSync" xml:space="preserve">
+    <value>Zuletzt</value>
+  </data>
+  <data name="Main_FilesGrid_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Main_FilesGrid_Versions" xml:space="preserve">
+    <value>Version PC / Firma</value>
+  </data>
+  <data name="Main_FilesGrid_Versions_OnNas" xml:space="preserve">
+    <value>Version NAS / Firma</value>
+  </data>
+  <data name="Main_FinalCheckFolder" xml:space="preserve">
+    <value>Prüfung unmittelbar vor dem Schreiben… {0} {1} von {2}</value>
+  </data>
+  <data name="Main_FolderFiles" xml:space="preserve">
+    <value>Dateien im Ordner…</value>
+  </data>
+  <data name="Main_FolderFiles_ToolTip" xml:space="preserve">
+    <value>Zeigt alle Dateien des in der Liste ausgewählten verwalteten Ordners mit ihrem Status (auch per Doppelklick auf die Zeile). Es wird nichts geändert.</value>
+  </data>
+  <data name="Main_FolderRow_ToolTip" xml:space="preserve">
+    <value>Verwalteter Ordner {0} in der Gruppe {1}</value>
+  </data>
+  <data name="Main_LastSync_Downloaded" xml:space="preserve">
+    <value>Heruntergeladen {0}</value>
+  </data>
+  <data name="Main_LastSync_Uploaded" xml:space="preserve">
+    <value>Hochgeladen {0}</value>
+  </data>
+  <data name="Main_LogSection" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Main_NasLastSync" xml:space="preserve">
+    <value>Zuletzt synchronisiert: {0}</value>
+  </data>
+  <data name="Main_NasLastSync_Never" xml:space="preserve">
+    <value>Noch nicht synchronisiert.</value>
+  </data>
+  <data name="Main_NasLastSync_NeverUnavailable" xml:space="preserve">
+    <value>Noch nicht synchronisiert – NAS nicht erreichbar ({0}).</value>
+  </data>
+  <data name="Main_NasLastSync_NotCopied" xml:space="preserve">
+    <value>Zuletzt synchronisiert: {0}, nicht kopiert: {1} (siehe Protokoll)</value>
+  </data>
+  <data name="Main_NasLastSync_Unavailable" xml:space="preserve">
+    <value>Zuletzt synchronisiert: {0} – NAS nicht erreichbar ({1}), der Rest folgt beim nächsten Mal.</value>
+  </data>
+  <data name="Main_NasSection" xml:space="preserve">
+    <value>PC und NAS</value>
+  </data>
+  <data name="Main_NasSection_TemporaryMode" xml:space="preserve">
+    <value>Übergangsmodus</value>
+  </data>
+  <data name="Main_NasStatus_AutoOff" xml:space="preserve">
+    <value>Automatische Synchronisierung aus, Dateien: {0}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOff_Folders" xml:space="preserve">
+    <value>Automatische Synchronisierung aus, Dateien: {0}, Ordner: {1}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOn" xml:space="preserve">
+    <value>Automatische Synchronisierung ein ({0} Min. nach dem Speichern), Dateien: {1}.</value>
+  </data>
+  <data name="Main_NasStatus_AutoOn_Folders" xml:space="preserve">
+    <value>Automatische Synchronisierung ein ({0} Min. nach dem Speichern), Dateien: {1}, Ordner: {2}.</value>
+  </data>
+  <data name="Main_NasStatus_Next" xml:space="preserve">
+    <value>Nächste automatische Synchronisierung: {0}.</value>
+  </data>
+  <data name="Main_NasStatus_NoGroups" xml:space="preserve">
+    <value>Keine Ordnergruppe hat einen Stammordner auf dem NAS.</value>
+  </data>
+  <data name="Main_NasStatus_SettingsInvalid" xml:space="preserve">
+    <value>Die Einstellungen enthalten Fehler (siehe Protokoll) – es wird nichts synchronisiert.</value>
+  </data>
+  <data name="Main_NasStatus_SyncNotUsed" xml:space="preserve">
+    <value>Die Synchronisierung PC → NAS wird nicht verwendet.</value>
+  </data>
+  <data name="Main_NasStatus_WorkingOnNas" xml:space="preserve">
+    <value>Die Arbeitsordner liegen auf dem NAS; die Dateien werden direkt dort geöffnet.</value>
+  </data>
+  <data name="Main_NothingToUpload" xml:space="preserve">
+    <value>Die Arbeitskopien und verwalteten Ordner haben keine Änderungen zum Hochladen.</value>
+  </data>
+  <data name="Main_OpenFolders" xml:space="preserve">
+    <value>Beide Ordner öffnen</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTip" xml:space="preserve">
+    <value>Öffnet im Explorer den Hauptordner auf dem Server und den Ordner {0} der in der Liste ausgewählten Datei.</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder" xml:space="preserve">
+    <value>Bei einem verwalteten Ordner öffnet sie den Ordner auf dem Server und auf dem PC.</value>
+  </data>
+  <data name="Main_OpenFolders_ToolTipFolder_OnNas" xml:space="preserve">
+    <value>Bei einem verwalteten Ordner öffnet sie den Ordner auf dem Server und auf dem NAS.</value>
+  </data>
+  <data name="Main_RestartForLanguage" xml:space="preserve">
+    <value>Die Sprache ändert sich nach einem Neustart von {0}. Möchten Sie {0} jetzt neu starten?</value>
+  </data>
+  <data name="Main_ServerSection" xml:space="preserve">
+    <value>Firmenserver und PC</value>
+  </data>
+  <data name="Main_ServerSection_OnNas" xml:space="preserve">
+    <value>Firmenserver und NAS</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Main_Settings_ToolTip" xml:space="preserve">
+    <value>Ordnergruppen, verwaltete Dateien und Ordner, Ordnernamen, Synchronisierung, Sprache und Updates.</value>
+  </data>
+  <data name="Main_SyncNas" xml:space="preserve">
+    <value>Jetzt synchronisieren</value>
+  </data>
+  <data name="Main_SyncNas_ToolTip" xml:space="preserve">
+    <value>Kopiert auf das NAS, was auf dem PC anders ist: {0}, {1}, fehlende Sicherungen und verwaltete Ordner. Auf dem NAS wird nichts gelöscht.</value>
+  </data>
+  <data name="Main_SyncingNasFolder" xml:space="preserve">
+    <value>Synchronisierung auf das NAS… {0} {1} von {2}</value>
+  </data>
+  <data name="Main_Title_DataFolder" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Main_Update" xml:space="preserve">
+    <value>Auf {0} aktualisieren…</value>
+  </data>
+  <data name="Main_Update_ToolTip" xml:space="preserve">
+    <value>Lädt die neue Version herunter und prüft ihre Signatur. Danach wird {0} geschlossen und die neue Version gestartet. Vor dem Herunterladen werden Sie gefragt.</value>
+  </data>
+  <data name="Main_Upload" xml:space="preserve">
+    <value>In die Firma hochladen</value>
+  </data>
+  <data name="Main_Upload_ToolTip" xml:space="preserve">
+    <value>Lädt die geänderten Arbeitskopien nach Ihrer Bestätigung auf den Firmenserver; die bisherige Version wird vorher im Ordner {0} auf dem Server gesichert.</value>
+  </data>
+  <data name="Main_UploadingFolder" xml:space="preserve">
+    <value>Wird hochgeladen… {0} {1} von {2}</value>
+  </data>
+  <data name="MassChange_Question" xml:space="preserve">
+    <value>Ordner {0}: {1} von {2} Dateien sollen auf einmal ohne Sicherung überschrieben werden.
+Wo: {3}
+
+Wenn Sie nicht wissen, warum sie sich geändert haben, wählen Sie Nein und öffnen Sie zuerst einige davon. Ransomware könnte sie überschrieben haben.
+
+Überschreiben?</value>
+  </data>
+  <data name="Reason_AppearedOnPc" xml:space="preserve">
+    <value>auf dem PC ist inzwischen eine Datei mit demselben Namen entstanden.</value>
+  </data>
+  <data name="Reason_AppearedOnPc_OnNas" xml:space="preserve">
+    <value>auf dem NAS ist inzwischen eine Datei mit demselben Namen entstanden.</value>
+  </data>
+  <data name="Reason_AppearedOnServer" xml:space="preserve">
+    <value>auf dem Server ist inzwischen eine Datei mit demselben Namen entstanden.</value>
+  </data>
+  <data name="Reason_ChangedMeanwhile" xml:space="preserve">
+    <value>die Datei hat sich inzwischen auf dem Server geändert (gespeichert am {0}) – laden Sie die neue Version herunter.</value>
+  </data>
+  <data name="Reason_ChangedWhileReading" xml:space="preserve">
+    <value>die Datei hat sich während des Herunterladens auf dem Server geändert – laden Sie sie erneut herunter.</value>
+  </data>
+  <data name="Reason_Conflict" xml:space="preserve">
+    <value>auf dem Server und auf dem PC geändert, nichts wurde überschrieben.</value>
+  </data>
+  <data name="Reason_Conflict_OnNas" xml:space="preserve">
+    <value>auf dem Server und auf dem NAS geändert, nichts wurde überschrieben.</value>
+  </data>
+  <data name="Reason_FileAppeared" xml:space="preserve">
+    <value>auf dem Server ist inzwischen eine Datei mit demselben Namen entstanden – laden Sie sie zuerst herunter.</value>
+  </data>
+  <data name="Reason_FileDisappeared" xml:space="preserve">
+    <value>die Datei ist inzwischen vom Server verschwunden.</value>
+  </data>
+  <data name="Reason_FolderIsLink" xml:space="preserve">
+    <value>der Ordner {0} ist eine Verknüpfung, die woandershin führen kann; dorthin schreibt StorageFerry nicht.</value>
+  </data>
+  <data name="Reason_HashMismatch" xml:space="preserve">
+    <value>die SHA-256-Prüfsumme der Kopie stimmt nicht mit der Quelle überein.</value>
+  </data>
+  <data name="Reason_InvalidName" xml:space="preserve">
+    <value>der Name ist in Windows kein gültiger Datei- oder Ordnername.</value>
+  </data>
+  <data name="Reason_NasBackupFailed" xml:space="preserve">
+    <value>die abweichende Kopie auf dem NAS ließ sich nicht in {0} sichern und wurde deshalb nicht überschrieben: {1}</value>
+  </data>
+  <data name="Reason_NasCopyChangedElsewhere" xml:space="preserve">
+    <value>die Kopie auf dem NAS wurde anderweitig geändert (gespeichert am {0}) und nicht überschrieben; das Vorgehen steht in der README.</value>
+  </data>
+  <data name="Reason_NasCopyLocked" xml:space="preserve">
+    <value>die Kopie auf dem NAS ist geöffnet (Sperrdatei {0}); sie folgt beim nächsten Mal.</value>
+  </data>
+  <data name="Reason_NasItemSkipped" xml:space="preserve">
+    <value>an dieser Stelle liegt auf dem NAS eine Verknüpfung oder ein ausgeblendetes oder Systemelement; dorthin schreibt StorageFerry nicht.</value>
+  </data>
+  <data name="Reason_NoProgress" xml:space="preserve">
+    <value>seit {0} s keine Antwort.</value>
+  </data>
+  <data name="Reason_NothingToUpload" xml:space="preserve">
+    <value>die Arbeitskopie hat keine Änderungen zum Hochladen.</value>
+  </data>
+  <data name="Reason_PcCopyChanged" xml:space="preserve">
+    <value>die Kopie auf dem PC hat sich inzwischen geändert.</value>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading" xml:space="preserve">
+    <value>die Kopie auf dem PC hat sich beim Lesen geändert.</value>
+  </data>
+  <data name="Reason_PcCopyChangedWhileReading_OnNas" xml:space="preserve">
+    <value>die Kopie auf dem NAS hat sich beim Lesen geändert.</value>
+  </data>
+  <data name="Reason_PcCopyChanged_OnNas" xml:space="preserve">
+    <value>die Kopie auf dem NAS hat sich inzwischen geändert.</value>
+  </data>
+  <data name="Reason_PcCopyInUse" xml:space="preserve">
+    <value>die Kopie auf dem PC ist in einem anderen Programm geöffnet.</value>
+  </data>
+  <data name="Reason_PcCopyInUse_OnNas" xml:space="preserve">
+    <value>die Kopie auf dem NAS ist in einem anderen Programm geöffnet.</value>
+  </data>
+  <data name="Reason_PcCopyMissing" xml:space="preserve">
+    <value>die Kopie auf dem PC ist inzwischen verschwunden.</value>
+  </data>
+  <data name="Reason_PcCopyMissing_OnNas" xml:space="preserve">
+    <value>die Kopie auf dem NAS ist inzwischen verschwunden.</value>
+  </data>
+  <data name="Reason_ServerChangedMeanwhile" xml:space="preserve">
+    <value>die Datei auf dem Server hat sich inzwischen geändert (gespeichert am {0}).</value>
+  </data>
+  <data name="Reason_ServerFolderMissing" xml:space="preserve">
+    <value>der Ordner {0} ist inzwischen vom Server verschwunden.</value>
+  </data>
+  <data name="Reason_TargetInUse" xml:space="preserve">
+    <value>die Datei ist in einem anderen Programm geöffnet und lässt sich nicht ersetzen.</value>
+  </data>
+  <data name="Reason_WorkingChangedMeanwhile" xml:space="preserve">
+    <value>die Arbeitskopie hat sich geändert, nachdem das Fenster geöffnet wurde – laden Sie erneut herunter.</value>
+  </data>
+  <data name="Reason_WorkingChangedWhileReading" xml:space="preserve">
+    <value>die Arbeitskopie hat sich beim Lesen geändert – laden Sie erneut hoch.</value>
+  </data>
+  <data name="Settings_AboutSection" xml:space="preserve">
+    <value>Über die Anwendung</value>
+  </data>
+  <data name="Settings_AddEmptyManagedFolder_ToolTip" xml:space="preserve">
+    <value>Zum Eintippen des Namens eines Ordners, der im Hauptordner auf dem Server liegt.</value>
+  </data>
+  <data name="Settings_AddEmptyRow" xml:space="preserve">
+    <value>Leere Zeile hinzufügen</value>
+  </data>
+  <data name="Settings_AddEmptyRow_ToolTip" xml:space="preserve">
+    <value>Für eine Datei, die noch nicht auf dem Server liegt – das erste Hochladen legt sie an.</value>
+  </data>
+  <data name="Settings_AddFromServer" xml:space="preserve">
+    <value>Dateien vom Server hinzufügen…</value>
+  </data>
+  <data name="Settings_AddFromServer_ToolTip" xml:space="preserve">
+    <value>Wählen Sie Dateien im Hauptordner der Gruppe auf dem Server aus.</value>
+  </data>
+  <data name="Settings_AddGroup" xml:space="preserve">
+    <value>Gruppe hinzufügen</value>
+  </data>
+  <data name="Settings_AddGroup_ToolTip" xml:space="preserve">
+    <value>Fügt eine leere Gruppe hinzu. Wählen Sie ihren Hauptordner auf dem Server mit … neben dem Feld aus.</value>
+  </data>
+  <data name="Settings_AddManagedFolder" xml:space="preserve">
+    <value>Ordner vom Server hinzufügen…</value>
+  </data>
+  <data name="Settings_AddManagedFolder_ToolTip" xml:space="preserve">
+    <value>Wählen Sie einen Ordner direkt im Hauptordner der Gruppe auf dem Server.</value>
+  </data>
+  <data name="Settings_AutoSyncDelayMinutes_After" xml:space="preserve">
+    <value>Min. nach dem letzten Speichern der Datei</value>
+  </data>
+  <data name="Settings_AutoSyncToNas" xml:space="preserve">
+    <value>PC → NAS automatisch synchronisieren</value>
+  </data>
+  <data name="Settings_BrowseNasRoot_ToolTip" xml:space="preserve">
+    <value>Stammordner der Gruppe auf dem NAS auswählen</value>
+  </data>
+  <data name="Settings_BrowsePcRoot_ToolTip" xml:space="preserve">
+    <value>Stammordner der Gruppe auf dem PC auswählen</value>
+  </data>
+  <data name="Settings_BrowseServerRoot_ToolTip" xml:space="preserve">
+    <value>Hauptordner der Gruppe auf dem Server auswählen. Ein leerer Name und leere Stammordner auf dem PC und auf dem NAS werden ergänzt.</value>
+  </data>
+  <data name="Settings_BrowseWorkingRoot_ToolTip" xml:space="preserve">
+    <value>Stammordner der Arbeitsordner auf dem NAS auswählen</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Settings_Cancel_ToolTip" xml:space="preserve">
+    <value>Ohne Speichern schließen (Esc)</value>
+  </data>
+  <data name="Settings_CheckFolders" xml:space="preserve">
+    <value>Erneut prüfen</value>
+  </data>
+  <data name="Settings_CheckFolders_ToolTip" xml:space="preserve">
+    <value>Prüft erneut, ob die Ordner vorhanden sind, z. B. nach dem Verbinden des VPN. Es wird nichts angelegt.</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Nach dem Start nach einer neuen Version suchen (höchstens einmal täglich)</value>
+  </data>
+  <data name="Settings_CheckForUpdates_Hint" xml:space="preserve">
+    <value>{0} liest nur die Versionsliste auf GitHub und sendet nichts über Ihre Dateien oder Einstellungen. Eine neue Version wird nur installiert, wenn Sie im Hauptfenster auf die Schaltfläche klicken.</value>
+  </data>
+  <data name="Settings_CheckNow" xml:space="preserve">
+    <value>Jetzt suchen</value>
+  </data>
+  <data name="Settings_EditInList_ToolTip" xml:space="preserve">
+    <value>Zum Bearbeiten doppelklicken Sie oder drücken Sie F2. Enter oder ein Klick außerhalb bestätigt die Änderung, Esc bricht sie ab.</value>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayNotNumber" xml:space="preserve">
+    <value>Die Verzögerung der automatischen Synchronisierung muss eine ganze Zahl sein (Minuten).</value>
+  </data>
+  <data name="Settings_Error_AutoSyncDelayRange" xml:space="preserve">
+    <value>Die Verzögerung der automatischen Synchronisierung muss zwischen {0} und {1} Minuten liegen.</value>
+  </data>
+  <data name="Settings_Error_AutoSyncInTemporaryMode" xml:space="preserve">
+    <value>Im Übergangsmodus wird die automatische Synchronisierung PC → NAS nicht verwendet – schalten Sie sie aus.</value>
+  </data>
+  <data name="Settings_Error_FileDuplicate" xml:space="preserve">
+    <value>{0}: Die Datei {1} steht mehrmals in der Gruppe.</value>
+  </data>
+  <data name="Settings_Error_FileNameInvalid" xml:space="preserve">
+    <value>{0} – {1}: Der Dateiname darf die Zeichen \ / : * ? " &lt; &gt; | nicht enthalten und nicht mit einem Punkt enden – die Datei liegt direkt im Hauptordner der Gruppe.</value>
+  </data>
+  <data name="Settings_Error_FileNameMissing" xml:space="preserve">
+    <value>{0} – {1}: Geben Sie den Dateinamen mit Erweiterung ein.</value>
+  </data>
+  <data name="Settings_Error_FileNotInServerRoot" xml:space="preserve">
+    <value>Die Datei {0} liegt nicht direkt im Hauptordner der Gruppe ({1}) und wurde nicht hinzugefügt.</value>
+  </data>
+  <data name="Settings_Error_FolderInProgram" xml:space="preserve">
+    <value>{0}: {1} liegt im Ordner der Anwendung. Eine Aktualisierung oder Deinstallation würde die Dateien dort löschen.</value>
+  </data>
+  <data name="Settings_Error_FolderNameInvalid" xml:space="preserve">
+    <value>Der Name des Ordners {0} darf die Zeichen \ / : * ? " &lt; &gt; | nicht enthalten und nicht mit einem Punkt enden.</value>
+  </data>
+  <data name="Settings_Error_FolderNameMissing" xml:space="preserve">
+    <value>Geben Sie den Namen des Ordners {0} ein.</value>
+  </data>
+  <data name="Settings_Error_FolderNamesSame" xml:space="preserve">
+    <value>Die Ordner {0} und {1} auf dem PC und auf dem NAS müssen verschiedene Namen haben.</value>
+  </data>
+  <data name="Settings_Error_FolderNotInServerRoot" xml:space="preserve">
+    <value>Der Ordner {0} liegt nicht direkt im Hauptordner der Gruppe ({1}) und wurde nicht hinzugefügt.</value>
+  </data>
+  <data name="Settings_Error_GroupNameDuplicate" xml:space="preserve">
+    <value>Der Name einer Ordnergruppe kommt mehrmals vor: {0}</value>
+  </data>
+  <data name="Settings_Error_GroupNameMissing" xml:space="preserve">
+    <value>Ordnergruppe Nr. {0}: Geben Sie ihren Namen ein.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderCollides" xml:space="preserve">
+    <value>{0}: Der verwaltete Ordner „{1}“ würde auf dem PC mit dem Ordner {2} zusammenfallen. Wählen Sie einen anderen Ordner oder ändern Sie die Ordnernamen.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderDuplicate" xml:space="preserve">
+    <value>{0}: Der verwaltete Ordner „{1}“ steht zweimal in der Liste.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderEmpty" xml:space="preserve">
+    <value>{0}: Geben Sie den Namen des verwalteten Ordners ein.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderIsServerBackup" xml:space="preserve">
+    <value>{0}: Der verwaltete Ordner „{1}“ ist der Ordner, in dem StorageFerry Sicherungen auf dem Server ablegt. Wählen Sie einen anderen.</value>
+  </data>
+  <data name="Settings_Error_ManagedFolderName" xml:space="preserve">
+    <value>{0}: Der verwaltete Ordner „{1}“ muss ein einzelner Ordner direkt im Hauptordner auf dem Server sein (ein Name ohne \ / : * ? " &lt; &gt; |, der nicht mit einem Punkt endet).</value>
+  </data>
+  <data name="Settings_Error_NasRootInTemporaryMode" xml:space="preserve">
+    <value>{0}: Im Übergangsmodus wird das NAS nicht als Spiegel verwendet – leeren Sie den Stammordner auf dem NAS ({1}).</value>
+  </data>
+  <data name="Settings_Error_NasRootNotFull" xml:space="preserve">
+    <value>{0}: Der Stammordner auf dem NAS muss ein vollständiger Pfad sein (oder lassen Sie ihn leer).</value>
+  </data>
+  <data name="Settings_Error_NasRootOnServer" xml:space="preserve">
+    <value>{0}: Der Stammordner auf dem NAS ({1}) liegt auf dem Server {2}, auf dem der Hauptordner der Gruppe {3} liegt. Die Synchronisierung kopiert dorthin ohne Rückfrage, deshalb darf er nicht auf dem Firmenserver liegen.</value>
+  </data>
+  <data name="Settings_Error_NasServerUnknown" xml:space="preserve">
+    <value>{0}: Es lässt sich nicht feststellen, auf welchem Server {1} liegt, daher kann nicht geprüft werden, dass der Stammordner auf dem NAS nicht auf dem Firmenserver liegt. Geben Sie einen UNC-Pfad ein (\\Server\Ordner) oder verbinden Sie das Laufwerk.</value>
+  </data>
+  <data name="Settings_Error_PcRootNotFull" xml:space="preserve">
+    <value>{0}: Geben Sie den vollständigen Pfad des Stammordners auf dem PC ein.</value>
+  </data>
+  <data name="Settings_Error_PcRootOnNetwork" xml:space="preserve">
+    <value>{0}: Der Stammordner auf dem PC muss auf einem Laufwerk dieses PCs liegen, nicht im Netzwerk ({1}).</value>
+  </data>
+  <data name="Settings_Error_RootsOverlap" xml:space="preserve">
+    <value>Stammordner dürfen nicht gleich sein oder ineinander liegen: {0} – {1} und {2} – {3}</value>
+  </data>
+  <data name="Settings_Error_ServerOfPathUnknown" xml:space="preserve">
+    <value>{0}: Es lässt sich nicht feststellen, auf welchem Server {1} liegt, daher kann nicht geprüft werden, dass die Arbeitsordner nicht auf dem Firmenserver liegen. Geben Sie einen UNC-Pfad ein (\\Server\Ordner) oder verbinden Sie das Laufwerk.</value>
+  </data>
+  <data name="Settings_Error_ServerRootFirst" xml:space="preserve">
+    <value>Tragen Sie zuerst den Hauptordner der Gruppe auf dem Server ein – dort werden die Dateien ausgewählt.</value>
+  </data>
+  <data name="Settings_Error_ServerRootNotFull" xml:space="preserve">
+    <value>{0}: Geben Sie den vollständigen Pfad des Hauptordners auf dem Server ein.</value>
+  </data>
+  <data name="Settings_Error_Unnamed" xml:space="preserve">
+    <value>(ohne Namen)</value>
+  </data>
+  <data name="Settings_Error_WorkingRootOnServer" xml:space="preserve">
+    <value>{0}: Der Stammordner der Arbeitsordner ({1}) liegt auf dem Server {2}, auf dem der Hauptordner der Gruppe {3} liegt. Die Arbeitsordner dürfen nicht auf dem Firmenserver liegen.</value>
+  </data>
+  <data name="Settings_FilesTab" xml:space="preserve">
+    <value>Verwaltete Dateien</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Folders" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Settings_FolderGroupsGrid_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Settings_FolderGroupsSection" xml:space="preserve">
+    <value>Gruppen</value>
+  </data>
+  <data name="Settings_FolderGroupsSection_Hint" xml:space="preserve">
+    <value>Dateien, die dieselben Ordner teilen, gehören zu einer Gruppe.</value>
+  </data>
+  <data name="Settings_FolderName_Archive" xml:space="preserve">
+    <value>Archiv:</value>
+  </data>
+  <data name="Settings_FolderName_Archive_Hint" xml:space="preserve">
+    <value>Ältere Jahre in Unterordnern nach Jahr (z. B. 2025).</value>
+  </data>
+  <data name="Settings_FolderName_Backup" xml:space="preserve">
+    <value>Sicherung:</value>
+  </data>
+  <data name="Settings_FolderName_Backup_Hint" xml:space="preserve">
+    <value>Sicherungskopien der Dateien aus dem neuesten Jahr.</value>
+  </data>
+  <data name="Settings_FolderName_Current" xml:space="preserve">
+    <value>Aktuell:</value>
+  </data>
+  <data name="Settings_FolderName_Current_Hint" xml:space="preserve">
+    <value>Kopie der neuesten Version vom Server; wird nicht bearbeitet.</value>
+  </data>
+  <data name="Settings_FolderName_ServerBackup" xml:space="preserve">
+    <value>Sicherung auf dem Server:</value>
+  </data>
+  <data name="Settings_FolderName_ServerBackup_Hint" xml:space="preserve">
+    <value>Bisherige Versionen der Dateien vor jedem Hochladen; hier kommt nur etwas hinzu.</value>
+  </data>
+  <data name="Settings_FolderName_Working" xml:space="preserve">
+    <value>Arbeit:</value>
+  </data>
+  <data name="Settings_FolderName_Working_Hint" xml:space="preserve">
+    <value>Die Kopie, die Sie öffnen und bearbeiten.</value>
+  </data>
+  <data name="Settings_FolderNamesAndSyncTab" xml:space="preserve">
+    <value>Ordnernamen und Synchronisierung</value>
+  </data>
+  <data name="Settings_FolderNamesSection" xml:space="preserve">
+    <value>Ordnernamen</value>
+  </data>
+  <data name="Settings_FolderNamesSection_Hint" xml:space="preserve">
+    <value>Gelten für alle Gruppen. Ein geänderter Name gilt ab dem Speichern; vorhandene Ordner werden nicht umbenannt.</value>
+  </data>
+  <data name="Settings_GroupFoldersSection" xml:space="preserve">
+    <value>Ordner der Gruppe</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_Group" xml:space="preserve">
+    <value>Ordner der Gruppe {0}</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_Hint" xml:space="preserve">
+    <value>Fehlende Ordner auf dem PC und dem NAS legt der erste Vorgang an, die Sicherung auf dem Server erst das erste Hochladen.</value>
+  </data>
+  <data name="Settings_GroupFoldersSection_HintOnNas" xml:space="preserve">
+    <value>Fehlende Arbeitsordner auf dem NAS legt der erste Vorgang an, die Sicherung auf dem Server erst das erste Hochladen.</value>
+  </data>
+  <data name="Settings_GroupsTab" xml:space="preserve">
+    <value>Ordnergruppen</value>
+  </data>
+  <data name="Settings_LanguageAndUpdatesTab" xml:space="preserve">
+    <value>Sprache und Updates</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings_LanguageSection_Hint" xml:space="preserve">
+    <value>Die Änderung wird nach einem Neustart wirksam.</value>
+  </data>
+  <data name="Settings_ManagedFolderMissing_ToolTip" xml:space="preserve">
+    <value>StorageFerry legt einen verwalteten Ordner auf dem Server nie an – prüfen Sie den Namen.</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview" xml:space="preserve">
+    <value>Ordner {0}</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview_Hint" xml:space="preserve">
+    <value>Einen fehlenden Ordner auf dem PC legt das erste Herunterladen an.</value>
+  </data>
+  <data name="Settings_ManagedFolderOverview_HintOnNas" xml:space="preserve">
+    <value>Einen fehlenden Ordner auf dem NAS legt das erste Herunterladen an.</value>
+  </data>
+  <data name="Settings_ManagedFoldersGrid_Folder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection" xml:space="preserve">
+    <value>Verwaltete Ordner der Gruppe</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Group" xml:space="preserve">
+    <value>Verwaltete Ordner der Gruppe {0}</value>
+  </data>
+  <data name="Settings_ManagedFoldersSection_Hint" xml:space="preserve">
+    <value>Ordner direkt im Hauptordner auf dem Server, die als Ganzes übertragen werden – mit Unterordnern und allen Dateien, ohne Sicherungen. Auf dem PC und dem NAS liegen sie direkt im Stammordner der Gruppe.</value>
+  </data>
+  <data name="Settings_ManagedFoldersTab" xml:space="preserve">
+    <value>Verwaltete Ordner</value>
+  </data>
+  <data name="Settings_NasMirror_ToolTip" xml:space="preserve">
+    <value>Im Übergangsmodus wird das NAS nicht als Spiegel verwendet – lassen Sie das Feld leer.</value>
+  </data>
+  <data name="Settings_NasRoot_ToolTip" xml:space="preserve">
+    <value>Optional – ohne ihn wird das NAS bei dieser Gruppe übersprungen.</value>
+  </data>
+  <data name="Settings_NasUnavailable_ToolTip" xml:space="preserve">
+    <value>Keine Antwort innerhalb von {0} s – ist das NAS eingeschaltet und im Netzwerk erreichbar?</value>
+  </data>
+  <data name="Settings_NoGroupSelected" xml:space="preserve">
+    <value>Fügen Sie eine Ordnergruppe hinzu oder wählen Sie eine in der Liste aus.</value>
+  </data>
+  <data name="Settings_NoManagedFolderSelected" xml:space="preserve">
+    <value>Wählen Sie einen Ordner in der Liste, um zu sehen, wo er auf dem Server, dem PC und dem NAS liegt.</value>
+  </data>
+  <data name="Settings_PcAndNasSection" xml:space="preserve">
+    <value>PC und NAS</value>
+  </data>
+  <data name="Settings_PcUnavailable_ToolTip" xml:space="preserve">
+    <value>Keine Antwort innerhalb von {0} s – ist das Laufwerk angeschlossen?</value>
+  </data>
+  <data name="Settings_PickManagedFolder_Title" xml:space="preserve">
+    <value>Wählen Sie einen Ordner im Hauptordner der Gruppe {0}</value>
+  </data>
+  <data name="Settings_PickNasRoot_Title" xml:space="preserve">
+    <value>Stammordner der Gruppe auf dem NAS auswählen</value>
+  </data>
+  <data name="Settings_PickPcRoot_Title" xml:space="preserve">
+    <value>Stammordner der Gruppe auf dem PC auswählen</value>
+  </data>
+  <data name="Settings_PickServerFiles_Title" xml:space="preserve">
+    <value>Dateien im Hauptordner der Gruppe auf dem Firmenserver auswählen</value>
+  </data>
+  <data name="Settings_PickServerRoot_Title" xml:space="preserve">
+    <value>Hauptordner der Gruppe auf dem Firmenserver auswählen</value>
+  </data>
+  <data name="Settings_PickWorkingRoot_Title" xml:space="preserve">
+    <value>Stammordner der Arbeitsordner der Gruppe auf dem NAS auswählen</value>
+  </data>
+  <data name="Settings_RemoveGroup" xml:space="preserve">
+    <value>Gruppe entfernen</value>
+  </data>
+  <data name="Settings_RemoveGroup_Confirm" xml:space="preserve">
+    <value>Die Gruppe {0} (Dateien: {1}) aus der Liste entfernen? Die Ordner und Dateien auf dem Server, auf dem PC und auf dem NAS werden nicht gelöscht.</value>
+  </data>
+  <data name="Settings_RemoveGroup_ConfirmFolders" xml:space="preserve">
+    <value>Die Gruppe {0} (Dateien: {1}, verwaltete Ordner: {2}) aus der Liste entfernen? Die Ordner und Dateien auf dem Server, auf dem PC und auf dem NAS werden nicht gelöscht.</value>
+  </data>
+  <data name="Settings_RemoveGroup_ToolTip" xml:space="preserve">
+    <value>Entfernt die Gruppe mit ihren Dateien aus der Liste. Die Ordner und Dateien auf dem Server, auf dem PC und auf dem NAS werden nicht gelöscht.</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder" xml:space="preserve">
+    <value>Ausgewählten entfernen</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder_Question" xml:space="preserve">
+    <value>Den verwalteten Ordner {0} aus der Liste entfernen? Ordner und Dateien auf dem Server, dem PC und dem NAS werden nicht gelöscht.</value>
+  </data>
+  <data name="Settings_RemoveManagedFolder_ToolTip" xml:space="preserve">
+    <value>Entfernt den ausgewählten Ordner aus der Liste; auf dem Server, dem PC und dem NAS wird nichts gelöscht.</value>
+  </data>
+  <data name="Settings_RemoveSelected" xml:space="preserve">
+    <value>Ausgewählte entfernen</value>
+  </data>
+  <data name="Settings_RemoveSelected_ToolTip" xml:space="preserve">
+    <value>Entfernt die Datei aus der Liste. Die Datei und ihre Kopien auf dem Server, auf dem PC und auf dem NAS werden nicht gelöscht.</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Settings_SaveFailed" xml:space="preserve">
+    <value>Die Einstellungen konnten nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Settings_Save_ToolTip" xml:space="preserve">
+    <value>Einstellungen speichern (Strg+S)</value>
+  </data>
+  <data name="Settings_SavedTo" xml:space="preserve">
+    <value>Die Einstellungen werden gespeichert in: {0}</value>
+  </data>
+  <data name="Settings_ServerMainMissing_ToolTip" xml:space="preserve">
+    <value>Auf dem Server legt StorageFerry nur die Sicherung an, nicht den Hauptordner – prüfen Sie den Pfad.</value>
+  </data>
+  <data name="Settings_ServerUnavailable_ToolTip" xml:space="preserve">
+    <value>Keine Antwort innerhalb von {0} s – ist das VPN verbunden?</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File" xml:space="preserve">
+    <value>Datei (mit Erweiterung)</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_File_ToolTip" xml:space="preserve">
+    <value>Name der Datei mit Erweiterung, wie auf dem Server.</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Settings_TrackedFilesGrid_Name_ToolTip" xml:space="preserve">
+    <value>Name in der Liste. Bleibt er leer, wird der Dateiname verwendet.</value>
+  </data>
+  <data name="Settings_TrackedFilesSection" xml:space="preserve">
+    <value>Dateien der Gruppe</value>
+  </data>
+  <data name="Settings_TrackedFilesSection_Group" xml:space="preserve">
+    <value>Dateien der Gruppe {0}</value>
+  </data>
+  <data name="Settings_TrackedFilesSection_Hint" xml:space="preserve">
+    <value>Die Dateien liegen direkt im Hauptordner der Gruppe auf dem Server. Inaktive Dateien werden im Hauptfenster nicht angezeigt und nicht synchronisiert.</value>
+  </data>
+  <data name="Settings_UpdatesSection" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas" xml:space="preserve">
+    <value>Arbeitsordner auf dem NAS (vorübergehend)</value>
+  </data>
+  <data name="Settings_WorkingFoldersOnNas_Hint" xml:space="preserve">
+    <value>Gilt für die ganze Anwendung auf diesem Computer. Die Arbeitsordner der Gruppen ({0}, {1}, {2}, {3}) liegen dann auf dem NAS und die Dateien werden direkt dort geöffnet; das NAS als Spiegel und die automatische Synchronisierung werden nicht verwendet.</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Status_ChangedOnServer" xml:space="preserve">
+    <value>Auf dem Server geändert</value>
+  </data>
+  <data name="Status_Conflict" xml:space="preserve">
+    <value>Konflikt</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Status_Locked" xml:space="preserve">
+    <value>In Verwendung</value>
+  </data>
+  <data name="Status_ModifiedNotChecked" xml:space="preserve">
+    <value>Auf dem PC geändert</value>
+  </data>
+  <data name="Status_ModifiedNotChecked_OnNas" xml:space="preserve">
+    <value>Auf dem NAS geändert</value>
+  </data>
+  <data name="Status_ModifiedOnPc" xml:space="preserve">
+    <value>Bereit zum Hochladen</value>
+  </data>
+  <data name="Status_NewOnPc" xml:space="preserve">
+    <value>Neu – nur auf dem PC</value>
+  </data>
+  <data name="Status_NewOnPc_OnNas" xml:space="preserve">
+    <value>Neu – nur auf dem NAS</value>
+  </data>
+  <data name="Status_NotChecked" xml:space="preserve">
+    <value>Nicht geprüft</value>
+  </data>
+  <data name="Status_NotDownloaded" xml:space="preserve">
+    <value>Nicht heruntergeladen</value>
+  </data>
+  <data name="Status_Ok" xml:space="preserve">
+    <value>Unverändert</value>
+  </data>
+  <data name="Status_PcFileMissing" xml:space="preserve">
+    <value>Fehlt auf dem PC</value>
+  </data>
+  <data name="Status_PcFileMissing_OnNas" xml:space="preserve">
+    <value>Fehlt auf dem NAS</value>
+  </data>
+  <data name="Status_ServerFileMissing" xml:space="preserve">
+    <value>Fehlt auf dem Server</value>
+  </data>
+  <data name="Status_ServerUnavailable" xml:space="preserve">
+    <value>Server nicht erreichbar</value>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Disk" xml:space="preserve">
+    <value>Laufwerk nicht erreichbar</value>
+  </data>
+  <data name="Status_WorkingFoldersUnavailable_Nas" xml:space="preserve">
+    <value>NAS nicht erreichbar</value>
+  </data>
+  <data name="Update_BadPackage" xml:space="preserve">
+    <value>Die heruntergeladene Datei stimmt nicht mit der signierten Liste überein und wurde deshalb gelöscht.</value>
+  </data>
+  <data name="Update_BadSignature" xml:space="preserve">
+    <value>Die Versionsliste hat keine gültige Signatur, deshalb wurde nichts heruntergeladen. Installieren Sie die neue Version auch nicht von Hand, bevor der Grund geklärt ist.</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>Sie haben die neueste Version ({0}).</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>{0} hat nicht innerhalb von {1} s geantwortet.</value>
+  </data>
+  <data name="Update_NoKeys" xml:space="preserve">
+    <value>Diese Version enthält die Schlüssel zum Prüfen neuer Versionen nicht und sucht deshalb nicht nach ihnen.</value>
+  </data>
+  <data name="Update_NotPackaged" xml:space="preserve">
+    <value>Diese Kopie lässt sich nicht aus der Anwendung aktualisieren: Sie wurde weder aus der Installation noch aus dem portablen Ordner gestartet.</value>
+  </data>
+  <data name="Update_NotWritable" xml:space="preserve">
+    <value>Sie haben im Ordner der Anwendung ({0}) keine Schreibrechte, daher lässt sie sich dort nicht aktualisieren. Verschieben Sie sie in einen Ordner in Ihrem Profil.</value>
+  </data>
+  <data name="Update_OnNetwork" xml:space="preserve">
+    <value>Die Anwendung läuft aus einem Netzwerkordner ({0}) und lässt sich dort nicht aktualisieren. Kopieren Sie sie in einen Ordner auf diesem Computer.</value>
+  </data>
+  <data name="Update_Question" xml:space="preserve">
+    <value>{0} von {1} auf {2} aktualisieren?
+
+Es werden {3} MB heruntergeladen. Danach wird {0} geschlossen und die neue Version gestartet. Ihre Einstellungen und Dateien bleiben unverändert.</value>
+  </data>
+  <data name="Upload_Blocked_ChangedOnServer" xml:space="preserve">
+    <value>Die Datei wurde am {0} auf dem Server gespeichert, nach Ihrem Herunterladen – laden Sie die neue Version herunter und übertragen Sie Ihre Änderungen.</value>
+  </data>
+  <data name="Upload_Blocked_ContentNotBase" xml:space="preserve">
+    <value>Der Inhalt der Datei auf dem Server entspricht nicht der heruntergeladenen Version – laden Sie die neue Version herunter.</value>
+  </data>
+  <data name="Upload_Blocked_NotDownloaded" xml:space="preserve">
+    <value>Die Anwendung hat die Datei noch nicht heruntergeladen und weiß daher nicht, ob sie sich auf dem Server geändert hat. Laden Sie sie zuerst herunter und übertragen Sie Ihre Änderungen.</value>
+  </data>
+  <data name="Upload_Blocked_ServerLocked" xml:space="preserve">
+    <value>Die Datei auf dem Server ist geöffnet – {0}. Warten Sie, bis sie geschlossen ist.</value>
+  </data>
+  <data name="Upload_Blocked_WorkingLocked" xml:space="preserve">
+    <value>Die Arbeitskopie ist geöffnet – {0}. Speichern und schließen Sie sie, dann laden Sie erneut hoch.</value>
+  </data>
+  <data name="Upload_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Upload_Confirm" xml:space="preserve">
+    <value>Ausgewählte hochladen</value>
+  </data>
+  <data name="Upload_Explanation" xml:space="preserve">
+    <value>Unmittelbar vor dem Schreiben prüft die Anwendung erneut, dass niemand die Datei geöffnet hat und dass sie sich auf dem Server nicht geändert hat. Jede Datei wird zweimal auf den Server geschrieben: Die bisherige Version kommt in den Ordner {0}, dann ersetzt die neue Version die Datei. In den Arbeitsordnern wird die Arbeitskopie im Ordner {1} gesichert, und der Ordner {2} erhält die hochgeladene Version. Dateien, die sich nicht hochladen lassen, sind grau mit dem Grund.</value>
+  </data>
+  <data name="Upload_Folder_Baselines" xml:space="preserve">
+    <value>Für Dateien, die auf beiden Seiten gleich sind, wird der Ausgangsstand gespeichert: {0}.</value>
+  </data>
+  <data name="Upload_Folder_Blocked" xml:space="preserve">
+    <value>Hochladen nicht möglich ({0}):</value>
+  </data>
+  <data name="Upload_Folder_InUseOnPc" xml:space="preserve">
+    <value>Die Kopie auf dem PC ist geöffnet – {0}. Speichern und schließen Sie sie, dann laden Sie erneut hoch.</value>
+  </data>
+  <data name="Upload_Folder_InUseOnPc_OnNas" xml:space="preserve">
+    <value>Die Kopie auf dem NAS ist geöffnet – {0}. Speichern und schließen Sie sie, dann laden Sie erneut hoch.</value>
+  </data>
+  <data name="Upload_Folder_Missing" xml:space="preserve">
+    <value>Der Ordner fehlt auf dem Server – StorageFerry legt ihn nicht an.</value>
+  </data>
+  <data name="Upload_Folder_New" xml:space="preserve">
+    <value>Neue Dateien auf dem Server ({0}):</value>
+  </data>
+  <data name="Upload_Folder_NewSubfolders" xml:space="preserve">
+    <value>Neue Unterordner auf dem Server ({0}):</value>
+  </data>
+  <data name="Upload_Folder_NoBackupWarning" xml:space="preserve">
+    <value>Die bisherigen Versionen dieser Dateien werden nirgends gesichert.</value>
+  </data>
+  <data name="Upload_Folder_Overwritten" xml:space="preserve">
+    <value>Auf dem Server ohne Sicherung überschrieben ({0}):</value>
+  </data>
+  <data name="Upload_Folder_Return" xml:space="preserve">
+    <value>Auf dem Server gelöscht – zurückbringen ({0}):</value>
+  </data>
+  <data name="Upload_Folder_SavedOnPc" xml:space="preserve">
+    <value>auf dem PC gespeichert am {0}</value>
+  </data>
+  <data name="Upload_Folder_SavedOnPc_OnNas" xml:space="preserve">
+    <value>auf dem NAS gespeichert am {0}</value>
+  </data>
+  <data name="Upload_FoldersExplanation" xml:space="preserve">
+    <value>Dateien in verwalteten Ordnern werden ohne Sicherung auf den Server geschrieben: Neue werden angelegt, geänderte überschreiben die Version auf dem Server, die sich seit dem letzten Herunter- oder Hochladen nicht geändert hat. Es wird nichts gelöscht.</value>
+  </data>
+  <data name="Upload_FromInternet" xml:space="preserve">
+    <value>Datei aus dem Internet (die Kennzeichnung wird mitkopiert)</value>
+  </data>
+  <data name="Upload_Header" xml:space="preserve">
+    <value>Die markierten Dateien werden auf den Firmenserver hochgeladen.</value>
+  </data>
+  <data name="Upload_Item_FromInternet" xml:space="preserve">
+    <value>Datei aus dem Internet: Die Kennzeichnung wird mitkopiert.</value>
+  </data>
+  <data name="Upload_Item_NewFile" xml:space="preserve">
+    <value>Neue Datei auf dem Server (Arbeitskopie gespeichert am {1}): {0}</value>
+  </data>
+  <data name="Upload_Item_NewVersion" xml:space="preserve">
+    <value>2. Neue Version (Arbeitskopie gespeichert am {1}): {0}</value>
+  </data>
+  <data name="Upload_Item_ServerBackup" xml:space="preserve">
+    <value>1. Sicherung der bisherigen Version: {0}</value>
+  </data>
+  <data name="Upload_Item_ServerBackupExists" xml:space="preserve">
+    <value>1. Eine Sicherung mit demselben Inhalt ist schon vorhanden, keine neue Kopie: {0}</value>
+  </data>
+  <data name="Upload_Item_Versions" xml:space="preserve">
+    <value>Version: Arbeitskopie {0}, Server {1}</value>
+  </data>
+  <data name="Upload_Summary" xml:space="preserve">
+    <value>Zum Hochladen ausgewählt: {0}, nicht möglich: {1}</value>
+  </data>
+  <data name="Upload_Title" xml:space="preserve">
+    <value>In die Firma hochladen – Bestätigung</value>
+  </data>
+  <data name="WhatsNew_0_4_3" xml:space="preserve">
+    <value>Die erste öffentliche Version, als Installationsprogramm oder als portabler Ordner.
+Updates aus der Anwendung: StorageFerry liest die Versionsliste auf GitHub und installiert eine neue Version nur, wenn Sie auf die Schaltfläche klicken.
+Wenn die Verbindung zum Server mitten in einem verwalteten Ordner abbricht, wird der Rest des Ordners sofort ausgelassen und gemeldet.
+Die Registerkarte Sprache und Updates in den Einstellungen zeigt die Version von .NET, die Lizenz und einen Link zum Quellcode.</value>
+  </data>
+  <data name="WhatsNew_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Was ist neu</value>
+  </data>
+  <data name="WhatsNew_Version" xml:space="preserve">
+    <value>Neu in Version {0}</value>
+  </data>
+</root>

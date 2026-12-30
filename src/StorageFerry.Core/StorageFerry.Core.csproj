@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Models and services of the application: settings and state, check, download, upload, NAS, locks, log.
+    No dependency on WPF.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\StorageFerry.Localization\StorageFerry.Localization.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests reach internal helpers that simulate situations such as a network path that hangs. -->
+    <InternalsVisibleTo Include="StorageFerry.Tests" />
+  </ItemGroup>
+
+</Project>

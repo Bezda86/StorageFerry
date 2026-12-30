@@ -1,0 +1,15 @@
+# Text files are stored with LF in the repository; the working copy uses the platform default.
+* text=auto
+
+# Documentation and tools are edited both in the claude.ai chat (Linux) and in Claude Code (Windows):
+# keep LF everywhere so that diffs stay clean.
+*.md text eol=lf
+*.py text eol=lf
+
+# Visual Studio solution files
+*.sln text eol=crlf
+
+# Binary files
+*.png binary
+*.ico binary
+*.zip binary

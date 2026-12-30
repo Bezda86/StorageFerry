@@ -1,0 +1,19 @@
+<Project>
+
+  <!-- Versions of all NuGet packages in one place (Central Package Management). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      The only external package of the application (docs/rozbor_m5.md): installation and updates, only in StorageFerry.App.
+      Exactly this version; its hash is in packages.lock.json. The tool vpk has the same one (.config/dotnet-tools.json).
+    -->
+    <PackageVersion Include="Velopack" Version="[1.2.161]" />
+
+    <!-- Tests only: xUnit v3 on Microsoft.Testing.Platform v2. -->
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3" />
+  </ItemGroup>
+
+</Project>
